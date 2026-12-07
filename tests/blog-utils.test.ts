@@ -52,6 +52,12 @@ describe("parsePost", () => {
     ).toBe("2024-08-02T09:30:00Z");
   });
 
+  it("accepts an optional updated date, and rejects a bad one", () => {
+    expect(parse(post(valid)).metadata.updated).toBeUndefined();
+    expect(parse(post(`${valid}\nupdated: 2025-01-09`)).metadata.updated).toBe("2025-01-09");
+    expect(() => parse(post(`${valid}\nupdated: "last week"`))).toThrow(InvalidPostError);
+  });
+
   it("accepts https images", () => {
     const { metadata } = parse(post(`${valid}\nimage: "https://example.com/a.png"`));
     expect(metadata.image).toBe("https://example.com/a.png");

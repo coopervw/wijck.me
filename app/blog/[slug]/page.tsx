@@ -1,6 +1,7 @@
 import { formatDate, getBlogPost, getBlogPosts } from "app/blog/utils";
+import { JsonLd } from "app/components/json-ld";
 import { CustomMDX } from "app/components/mdx";
-import { postImageUrl } from "app/lib/metadata";
+import { pageMetadata, personId, postImageUrl, siteOwner } from "app/lib/metadata";
 import { baseUrl } from "app/sitemap";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -22,29 +23,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
     return;
   }
 
-  const { title, publishedAt: publishedTime, summary: description } = post.metadata;
-  const ogImage = postImageUrl(post);
-
-  return {
+  const { title, summary, publishedAt, updated } = post.metadata;
+  const base = pageMetadata({
     title,
-    description,
+    description: summary,
+    path: `/blog/${post.slug}`,
+    image: postImageUrl(post),
+  });
+  return {
+    ...base,
     openGraph: {
-      title,
-      description,
+      ...base.openGraph,
       type: "article",
-      publishedTime,
-      url: `${baseUrl}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
+      publishedTime: publishedAt,
+      modifiedTime: updated ?? publishedAt,
+      authors: [baseUrl],
     },
   };
 }
@@ -59,27 +52,18 @@ export default async function Blog({ params }: Props) {
 
   return (
     <section>
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD has to be inline; < is escaped below
-        dangerouslySetInnerHTML={{
-          // Escape < so frontmatter can never close the script tag early.
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: post.metadata.title,
-            datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
-            description: post.metadata.summary,
-            image: postImageUrl(post),
-            url: `${baseUrl}/blog/${post.slug}`,
-            author: {
-              "@type": "Person",
-              name: "Cooper van Wijck",
-              url: baseUrl,
-            },
-          }).replace(/</g, "\\u003c"),
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.metadata.title,
+          datePublished: post.metadata.publishedAt,
+          dateModified: post.metadata.updated ?? post.metadata.publishedAt,
+          description: post.metadata.summary,
+          image: postImageUrl(post),
+          url: `${baseUrl}/blog/${post.slug}`,
+          mainEntityOfPage: `${baseUrl}/blog/${post.slug}`,
+          author: { "@type": "Person", "@id": personId, name: siteOwner, url: baseUrl },
         }}
       />
       <header className="max-w-4xl pt-16 pb-12">

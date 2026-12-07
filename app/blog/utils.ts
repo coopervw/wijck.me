@@ -6,7 +6,7 @@ import { z } from "zod";
 export const POSTS_DIR = path.join(process.cwd(), "app", "blog", "posts");
 const PUBLIC_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public");
 
-const publishedAt = z.preprocess(
+const isoDate = z.preprocess(
   // YAML 1.1 parsers turn an unquoted 2024-08-02 into a Date; accept both.
   (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
   z
@@ -20,7 +20,9 @@ const publishedAt = z.preprocess(
 
 export const metadataSchema = z.strictObject({
   title: z.string().trim().min(1),
-  publishedAt,
+  publishedAt: isoDate,
+  /** When the post last changed in a way worth telling readers; defaults to publishedAt. */
+  updated: isoDate.optional(),
   summary: z.string().trim().min(1),
   image: z
     .string()

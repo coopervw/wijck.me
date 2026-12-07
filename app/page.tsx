@@ -1,22 +1,27 @@
 import { getBlogPosts } from "app/blog/utils";
 import { Arrow } from "app/components/arrow";
 import { blurbWithLink } from "app/components/blurb";
+import { JsonLd } from "app/components/json-ld";
 import { BlogPosts } from "app/components/posts";
 import { ProjectCard } from "app/components/project-card";
 import { SayHello } from "app/components/say-hello";
 import TypeItComponent from "app/components/typed";
+import { jobTitle, ogImageUrl, pageMetadata, siteGraph, siteOwner } from "app/lib/metadata";
 import { projects } from "app/projects/data";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Home | Cooper van Wijck",
-  description:
-    "The personal website of Cooper van Wijck, AI Engineering Team Lead at HUB24. Explore insights on AI, technology, and practical solutions at the intersection of law and innovation.",
-};
+export const metadata = pageMetadata({
+  title: `${siteOwner}, ${jobTitle}`,
+  absoluteTitle: true,
+  description: `${siteOwner} is an ${jobTitle} at HUB24 with degrees in computer science and law from UNSW. Projects, writing, and what's on now.`,
+  path: "/",
+  image: ogImageUrl(),
+});
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={siteGraph} />
       <section className="pt-16 pb-20 sm:pt-28 sm:pb-28">
         <div className="flex flex-col">
           <h1 className="text-[clamp(2.75rem,13vw,8.5rem)] leading-[0.95] font-medium tracking-tighter">

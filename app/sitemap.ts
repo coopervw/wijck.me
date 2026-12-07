@@ -7,7 +7,7 @@ export const baseUrl = "https://wijck.me";
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
+    lastModified: post.metadata.updated ?? post.metadata.publishedAt,
   }));
 
   const routes = [
@@ -17,10 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/now",
     "/uses",
     ...projects.map((p) => `/projects/${p.slug}`),
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
+    // No lastModified: these pages have no honest date, and a date that is
+    // always today teaches crawlers to ignore the field.
+  ].map((route) => ({ url: `${baseUrl}${route}` }));
 
   return [...routes, ...blogs];
 }
