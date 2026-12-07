@@ -6,7 +6,7 @@ import { postImageUrl } from 'app/lib/metadata'
 import { baseUrl } from 'app/sitemap'
 
 export async function generateStaticParams() {
-  let posts = getBlogPosts()
+  const posts = getBlogPosts()
 
   return posts.map((post) => ({
     slug: post.slug,
@@ -16,14 +16,14 @@ export async function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata | undefined> {
-  let { slug } = await params
-  let post = getBlogPost(slug)
+  const { slug } = await params
+  const post = getBlogPost(slug)
   if (!post) {
     return
   }
 
-  let { title, publishedAt: publishedTime, summary: description } = post.metadata
-  let ogImage = postImageUrl(post)
+  const { title, publishedAt: publishedTime, summary: description } = post.metadata
+  const ogImage = postImageUrl(post)
 
   return {
     title,
@@ -50,8 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
 }
 
 export default async function Blog({ params }: Props) {
-  let { slug } = await params
-  let post = getBlogPost(slug)
+  const { slug } = await params
+  const post = getBlogPost(slug)
 
   if (!post) {
     notFound()
@@ -62,6 +62,7 @@ export default async function Blog({ params }: Props) {
       <script
         type="application/ld+json"
         suppressHydrationWarning
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD has to be inline; < is escaped below
         dangerouslySetInnerHTML={{
           // Escape < so frontmatter can never close the script tag early.
           __html: JSON.stringify({

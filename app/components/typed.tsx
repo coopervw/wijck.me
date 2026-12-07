@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
+import type React from 'react';
+import { useRef, useEffect, useState } from 'react';
 import TypeIt from 'typeit-react';
 
 interface TypeItComponentProps {

@@ -145,8 +145,11 @@ html {
 }
 
 .prose > :first-child {
-  /* Override removing top margin, causing layout shift */
+  /* Override removing top margin, causing layout shift. !important has to beat
+     the heading and paragraph margins above. */
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
   margin-top: 1.25em !important;
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
   margin-bottom: 1.25em !important;
 }
 

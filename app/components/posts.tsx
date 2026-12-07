@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { formatDate, getBlogPosts } from 'app/blog/utils'
 
 export function BlogPosts() {
-  let allBlogs = getBlogPosts()
+  const allBlogs = getBlogPosts()
 
   if (allBlogs.length === 0) {
     return (

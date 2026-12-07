@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image, { type ImageProps } from 'next/image'
 import { MDXRemote, type MDXComponents, type MDXRemoteProps } from 'next-mdx-remote-client/rsc'
 import { highlight } from 'sugar-high'
-import React, { type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from "react"
 
 type TableProps = {
   data: {
@@ -11,13 +11,17 @@ type TableProps = {
   }
 }
 
+// The table is static MDX content, so a cell's position is its identity.
 function Table({ data }: TableProps) {
-  let headers = data.headers.map((header, index) => (
+  const headers = data.headers.map((header, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: static content, see above
     <th key={index}>{header}</th>
   ))
-  let rows = data.rows.map((row, index) => (
+  const rows = data.rows.map((row, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: static content, see above
     <tr key={index}>
       {row.map((cell, cellIndex) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: static content, see above
         <td key={cellIndex}>{cell}</td>
       ))}
     </tr>
@@ -34,7 +38,7 @@ function Table({ data }: TableProps) {
 }
 
 function CustomLink(props: ComponentPropsWithoutRef<'a'>) {
-  let href = props.href ?? ''
+  const href = props.href ?? ''
 
   if (href.startsWith('/')) {
     return (
@@ -56,7 +60,8 @@ function RoundedImage(props: ImageProps) {
 }
 
 function Code({ children, ...props }: ComponentPropsWithoutRef<'code'>) {
-  let codeHTML = highlight(textContent(children))
+  const codeHTML = highlight(textContent(children))
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: sugar-high escapes the source and only adds <span>s
   return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
 }
 
@@ -68,7 +73,7 @@ function textContent(node: ReactNode): string {
   if (Array.isArray(node)) {
     return node.map(textContent).join('')
   }
-  if (React.isValidElement<{ children?: ReactNode }>(node)) {
+  if (isValidElement<{ children?: ReactNode }>(node)) {
     return textContent(node.props.children)
   }
   return ''
@@ -81,39 +86,32 @@ export function slugify(str: string) {
     .trim() // Remove whitespace from both ends of a string
     .replace(/\s+/g, '-') // Replace spaces with -
     .replace(/&/g, '-and-') // Replace & with 'and'
-    .replace(/[^\w\-]+/g, '') // Remove all non-word characters except for -
-    .replace(/\-\-+/g, '-') // Replace multiple - with single -
+    .replace(/[^\w-]+/g, '') // Remove all non-word characters except for -
+    .replace(/--+/g, '-') // Replace multiple - with single -
 }
 
-function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
-  const Heading = ({ children }: { children?: ReactNode }) => {
-    let slug = slugify(textContent(children))
-    return React.createElement(
-      `h${level}`,
-      { id: slug },
-      [
-        React.createElement('a', {
-          href: `#${slug}`,
-          key: `link-${slug}`,
-          className: 'anchor',
-        }),
-      ],
-      children
-    )
-  }
+type HeadingProps = { children?: ReactNode }
 
-  Heading.displayName = `Heading${level}`
-
-  return Heading
+/** A heading with an id and a hover "#" anchor link, for deep-linking. */
+function Heading({ level, children }: HeadingProps & { level: 1 | 2 | 3 | 4 | 5 | 6 }) {
+  const Tag = `h${level}` as const
+  const slug = slugify(textContent(children))
+  return (
+    <Tag id={slug}>
+      {/* biome-ignore lint/a11y/useAnchorContent: decorative "#" shown on hover (CSS adds it); visibility: hidden keeps it out of the a11y tree */}
+      <a href={`#${slug}`} className="anchor" />
+      {children}
+    </Tag>
+  )
 }
 
-let components: MDXComponents = {
-  h1: createHeading(1),
-  h2: createHeading(2),
-  h3: createHeading(3),
-  h4: createHeading(4),
-  h5: createHeading(5),
-  h6: createHeading(6),
+const components: MDXComponents = {
+  h1: (props: HeadingProps) => <Heading level={1} {...props} />,
+  h2: (props: HeadingProps) => <Heading level={2} {...props} />,
+  h3: (props: HeadingProps) => <Heading level={3} {...props} />,
+  h4: (props: HeadingProps) => <Heading level={4} {...props} />,
+  h5: (props: HeadingProps) => <Heading level={5} {...props} />,
+  h6: (props: HeadingProps) => <Heading level={6} {...props} />,
   Image: RoundedImage,
   a: CustomLink,
   code: Code,
