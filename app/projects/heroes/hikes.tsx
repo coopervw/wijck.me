@@ -1,4 +1,5 @@
 import type { Project } from "../data";
+import { PointerVars } from "./pointer-vars";
 import { contours } from "./topo";
 
 const W = 1200;
@@ -23,7 +24,7 @@ export function HikesHero({ project }: { project: Project }) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 -z-10 size-full text-(--fg) opacity-15 transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-105"
+        className="absolute inset-0 -z-10 size-full text-(--fg) opacity-15 [translate:calc(var(--px,0)*-24px)_calc(var(--py,0)*-24px)] transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-105"
         aria-hidden="true"
       >
         {lines.map((d, i) => (
@@ -50,7 +51,7 @@ export function HikesHero({ project }: { project: Project }) {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 size-full text-(--bg)"
+          className="pointer-events-none absolute inset-0 size-full text-(--bg) [translate:calc(var(--px,0)*14px)_calc(var(--py,0)*14px)]"
           aria-hidden="true"
         >
           {lines
@@ -72,7 +73,7 @@ export function HikesHero({ project }: { project: Project }) {
         <svg
           viewBox={`0 0 ${W} 100`}
           preserveAspectRatio="none"
-          className="h-16 w-full"
+          className="h-16 w-full [translate:calc(var(--px,0)*10px)_0]"
           aria-hidden="true"
         >
           <path d={`${profilePath}L${W} 100L0 100Z`} fill="currentColor" opacity={0.12} />
@@ -90,6 +91,7 @@ export function HikesHero({ project }: { project: Project }) {
           <span>18 km</span>
         </div>
       </div>
+      <PointerVars />
     </section>
   );
 }

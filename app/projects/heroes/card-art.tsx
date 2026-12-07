@@ -12,8 +12,10 @@ const lines = contours(W, H, 7);
 function QuotebookArt() {
   return (
     <div className="absolute inset-x-0 top-0 h-[62%] [perspective:900px]" aria-hidden="true">
-      <div className="absolute top-[4.5rem] right-[-3%] w-[88%] origin-bottom-left transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
-        <QuoteTotals className="text-[11px] shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)] sm:p-5" />
+      <div className="absolute top-[4.5rem] right-[-3%] w-[88%] origin-bottom-left [transform-style:preserve-3d] transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
+        <div className="[transform:rotateX(calc(var(--py,0)*-7deg))_rotateY(calc(var(--px,0)*9deg))]">
+          <QuoteTotals className="text-[11px] shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)] sm:p-5" />
+        </div>
       </div>
     </div>
   );
@@ -29,7 +31,7 @@ function HikesArt() {
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
-        className="absolute inset-0 size-full opacity-20 transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-110"
+        className="absolute inset-0 size-full opacity-20 [translate:calc(var(--px,0)*-18px)_calc(var(--py,0)*-18px)] transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-110"
       >
         {lines.map((p, i) => (
           <path
@@ -45,7 +47,7 @@ function HikesArt() {
         viewBox={`0 0 ${W} 100`}
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute inset-x-0 top-[22%] h-24 w-full"
+        className="absolute inset-x-0 top-[22%] h-24 w-full [translate:calc(var(--px,0)*8px)_calc(var(--py,0)*10px)]"
       >
         <path
           d={d}

@@ -1,4 +1,5 @@
 import type { Project } from "../data";
+import { PointerVars } from "./pointer-vars";
 import { QuoteTotals } from "./quote-totals";
 
 /**
@@ -18,9 +19,12 @@ export function QuotebookHero({ project }: { project: Project }) {
         <span className="text-(--pa)">book</span>
       </h1>
 
-      <div className="relative z-10 mx-auto -mt-[11vw] w-[min(26rem,92%)] origin-bottom transition-transform duration-[900ms] ease-out-soft [transform:rotateX(28deg)_rotateZ(-7deg)_translateY(1rem)] group-hover:[transform:rotateX(8deg)_rotateZ(-2deg)_translateY(-0.5rem)] -mb-32 md:-mt-[13rem] md:mr-4 md:ml-auto">
-        <QuoteTotals className="rounded-b-none pb-40 text-[13px] shadow-[0_40px_80px_-24px_rgba(24,22,20,0.35)] sm:pb-44 sm:text-base" />
+      <div className="relative z-10 mx-auto -mt-[11vw] w-[min(26rem,92%)] origin-bottom [transform-style:preserve-3d] transition-transform duration-[900ms] ease-out-soft [transform:rotateX(28deg)_rotateZ(-7deg)_translateY(1rem)] group-hover:[transform:rotateX(8deg)_rotateZ(-2deg)_translateY(-0.5rem)] -mb-32 md:-mt-[13rem] md:mr-4 md:ml-auto">
+        <div className="[transform:rotateX(calc(var(--py,0)*-7deg))_rotateY(calc(var(--px,0)*9deg))]">
+          <QuoteTotals className="rounded-b-none pb-40 text-[13px] shadow-[0_40px_80px_-24px_rgba(24,22,20,0.35)] sm:pb-44 sm:text-base" />
+        </div>
       </div>
+      <PointerVars />
     </section>
   );
 }

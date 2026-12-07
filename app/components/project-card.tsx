@@ -1,5 +1,6 @@
 import type { Project } from "app/projects/data";
 import { CardArt } from "app/projects/heroes/card-art";
+import { PointerVars } from "app/projects/heroes/pointer-vars";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -30,6 +31,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p className="mt-3 text-lg opacity-80">{project.tagline}</p>
       </div>
+      <PointerVars />
     </Link>
   );
 }
