@@ -6,7 +6,7 @@ function Steps({ project }: { project: Project }) {
     <ol className="grid gap-x-8 gap-y-12 md:grid-cols-3">
       {project.features.map((feature, i) => (
         <li key={feature.title} className="border-t border-black pt-5 dark:border-white">
-          <span className="font-serif text-7xl leading-none font-extrabold text-(--pa) italic">
+          <span className="font-serif text-7xl leading-none font-extrabold text-(--bg) italic">
             {i + 1}
           </span>
           <h2 className="mt-6 text-2xl leading-tight font-medium tracking-tight">

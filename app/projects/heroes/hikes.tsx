@@ -79,7 +79,7 @@ export function HikesHero({ project }: { project: Project }) {
           <path
             d={profilePath}
             fill="none"
-            stroke="#b5793b"
+            stroke="#d9a066"
             strokeWidth={2}
             vectorEffect="non-scaling-stroke"
           />

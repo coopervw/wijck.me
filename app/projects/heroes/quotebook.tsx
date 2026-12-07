@@ -8,7 +8,7 @@ const lines = [
 ];
 
 /**
- * Quotebook's own stone and ink, with the Shadeco ring orange. The name is in
+ * The Shadeco ring orange, with Quotebook's own stone and ink. The name is in
  * Kyoto Extrabold Italic, and a sheet of quote paper tilted in 3D that the name runs behind. The paper settles flat on
  * hover, like it's being picked up.
  */
