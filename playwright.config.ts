@@ -29,7 +29,8 @@ export default defineConfig({
   webServer: externalBaseUrl
     ? undefined
     : {
-        command: `pnpm build && pnpm start --port ${port}`,
+        // CI builds in an earlier step and sets E2E_SKIP_BUILD to reuse it.
+        command: `${process.env.E2E_SKIP_BUILD ? "" : "pnpm build && "}pnpm start --port ${port}`,
         url: `http://localhost:${port}`,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
