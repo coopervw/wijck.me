@@ -51,10 +51,10 @@ export default function Footer() {
   return (
     <footer className="mt-auto">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-10 sm:flex-row sm:justify-between">
-        <p className="order-2 font-mono text-xs text-neutral-400 sm:order-1">
+        <p className="order-2 font-mono text-xs text-neutral-600 dark:text-neutral-400 sm:order-1">
           <Clocks /> Self-hosted on a Mac mini.
         </p>
-        <ul className="order-1 -mx-2 flex items-center text-neutral-400 sm:order-2">
+        <ul className="order-1 -mx-2 flex items-center text-neutral-500 sm:order-2">
           {links.map(({ href, label, hover, icon }) => (
             <li key={label}>
               <a

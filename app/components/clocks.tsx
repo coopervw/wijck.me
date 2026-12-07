@@ -49,7 +49,7 @@ export function Clocks() {
         {now ? (
           <>
             , <time className="tabular-nums">{time("Australia/Sydney", now)}</time>
-            <span className="text-neutral-300 dark:text-neutral-600">
+            <span className="text-neutral-400 dark:text-neutral-500">
               {" · "}
               <time className="tabular-nums">{time("Europe/London", now)}</time> in London
             </span>
