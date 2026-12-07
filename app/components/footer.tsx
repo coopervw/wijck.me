@@ -1,4 +1,4 @@
-import { IoIosMailOpen, IoLogoRss } from "react-icons/io";
+import { IoIosMail, IoLogoRss } from "react-icons/io";
 import { SiGithub } from "react-icons/si";
 import { Clocks } from "./clocks";
 
@@ -37,7 +37,7 @@ const links = [
     href: "mailto:cooper@vanwijck.me",
     label: "Email",
     hover: "hover:text-[#ff3b30]",
-    icon: <IoIosMailOpen size={22} aria-hidden="true" />,
+    icon: <IoIosMail size={22} aria-hidden="true" />,
   },
   {
     href: "/rss",

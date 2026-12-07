@@ -7,7 +7,16 @@ import { useEffect, useRef } from "react";
  * It leans toward the pointer, easing rather than snapping. three.js is
  * imported on mount so no other page pays for it.
  */
-export function Enclosure({ color, className = "" }: { color: string; className?: string }) {
+export function Enclosure({
+  color,
+  className = "",
+  spin: spinning = true,
+}: {
+  color: string;
+  className?: string;
+  /** Turn slowly on its own. Off, it holds its angle and only leans to the pointer. */
+  spin?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -85,7 +94,7 @@ export function Enclosure({ color, className = "" }: { color: string; className?
       let spin = -0.7;
       let frame = 0;
       const tick = () => {
-        if (!still) spin += 0.0035;
+        if (spinning && !still) spin += 0.0035;
         // Ease toward the pointer: close a tenth of the gap each frame.
         pivot.rotation.z += (spin + target.x - pivot.rotation.z) * 0.08;
         pivot.rotation.x += (-Math.PI / 2 + 0.45 + target.y - pivot.rotation.x) * 0.08;
@@ -109,7 +118,7 @@ export function Enclosure({ color, className = "" }: { color: string; className?
       disposed = true;
       cleanup();
     };
-  }, [color]);
+  }, [color, spinning]);
 
   return <div ref={ref} className={className} aria-hidden="true" />;
 }

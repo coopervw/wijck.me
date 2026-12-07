@@ -56,7 +56,6 @@ function HikesArt() {
         aria-hidden="true"
         className="absolute inset-x-0 top-[22%] h-24 w-full"
       >
-        <path d={`${d}L${W} 100L0 100Z`} fill="currentColor" opacity={0.1} />
         <path
           d={d}
           fill="none"
@@ -69,9 +68,15 @@ function HikesArt() {
   );
 }
 
-/** The real enclosure, turning in the top of the card. */
+/** The real enclosure, held still in the top of the card; it spins in the hero. */
 function MeshboxArt({ project }: { project: Project }) {
-  return <Enclosure color={project.theme.accent} className="absolute inset-x-0 top-0 h-[64%]" />;
+  return (
+    <Enclosure
+      color={project.theme.accent}
+      spin={false}
+      className="absolute inset-x-0 top-0 h-[64%]"
+    />
+  );
 }
 
 /** Each project's hero, without its type, for the cards on the home page. */
