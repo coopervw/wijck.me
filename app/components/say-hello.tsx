@@ -47,8 +47,6 @@ export function SayHello() {
     }
   };
 
-  const swap = "col-start-1 row-start-1 transition-[opacity,translate] duration-300 ease-out-soft";
-
   return (
     <div className="mt-8 inline-flex max-w-full items-center rounded-full border border-neutral-200 p-1 text-base dark:border-neutral-800 sm:text-lg">
       <a
@@ -63,23 +61,32 @@ export function SayHello() {
         onClick={copy}
         title="Copy address"
         aria-label={`Copy ${email}`}
-        className="group grid min-w-0 rounded-full py-2.5 px-3.5 text-neutral-500 sm:px-4 transition-colors duration-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+        className="group inline-flex min-w-0 items-center gap-2 rounded-full py-2.5 px-3.5 text-neutral-500 sm:px-4 transition-colors duration-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
       >
-        <span
-          className={`${swap} inline-flex min-w-0 items-center gap-2 ${copied ? "-translate-y-1 opacity-0" : ""}`}
-        >
-          <span className="truncate">{email}</span>
+        <span className="truncate">{email}</span>
+        {/* The copy icon shrinks away and a tick draws itself in its place. */}
+        <span className="grid shrink-0 place-items-center">
           <Icon
             d={icon.copy}
-            className="shrink-0 opacity-50 transition-opacity group-hover:opacity-100"
+            className={`col-start-1 row-start-1 transition-[opacity,scale] duration-200 ease-out-soft ${copied ? "scale-50 opacity-0" : "opacity-50 group-hover:opacity-100"}`}
           />
-        </span>
-        <span
-          aria-hidden={!copied}
-          className={`${swap} inline-flex items-center justify-center gap-1.5 text-accent ${copied ? "" : "translate-y-1 opacity-0"}`}
-        >
-          <Icon d={icon.tick} />
-          Copied
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className={`col-start-1 row-start-1 size-4 text-accent transition-opacity duration-150 ${copied ? "opacity-100" : "opacity-0"}`}
+          >
+            <path
+              d={icon.tick}
+              pathLength={1}
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={1}
+              className={`transition-[stroke-dashoffset] ease-out-soft ${copied ? "duration-[400ms] delay-100 [stroke-dashoffset:0]" : "duration-0 [stroke-dashoffset:1]"}`}
+            />
+          </svg>
         </span>
         <span className="sr-only" aria-live="polite">
           {copied ? "Address copied" : ""}
