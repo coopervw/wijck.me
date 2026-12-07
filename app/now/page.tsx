@@ -1,7 +1,10 @@
-export const metadata = {
+import { PageHeader } from "app/components/page-header";
+import { pageMetadata } from "app/lib/metadata";
+export const metadata = pageMetadata({
   title: "Now",
   description: "What Cooper van Wijck is doing now.",
-};
+  path: "/now",
+});
 
 // DRAFT COPY: Cooper to rewrite in his own words.
 const updated = "2026-12-07";
@@ -15,11 +18,8 @@ const items = [
 
 export default function Page() {
   return (
-    <section className="max-w-3xl pt-16">
-      <h1 className="font-display text-[clamp(3.5rem,16vw,8rem)] leading-[0.9] tracking-tight">
-        Now
-      </h1>
-      <p className="mt-4 font-mono text-sm text-neutral-500">
+    <section className="max-w-3xl">
+      <PageHeader title="Now">
         Updated {updated}
         {/* The nod to nownownow.com, hidden in plain sight: a pixel asterisk. */}
         <a
@@ -30,8 +30,8 @@ export default function Page() {
         >
           *
         </a>
-      </p>
-      <ul className="mt-12 space-y-5 text-2xl leading-snug tracking-tight">
+      </PageHeader>
+      <ul className="space-y-5 text-2xl leading-snug tracking-tight">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}

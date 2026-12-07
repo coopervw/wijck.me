@@ -1,6 +1,5 @@
 import { formatDate, getBlogPosts, type Post } from "app/blog/utils";
 import Link from "next/link";
-import { Arrow } from "./arrow";
 
 /** A plain index of posts: date in mono, title in the voice face. */
 export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
@@ -23,11 +22,8 @@ export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
               {formatDate(post.metadata.publishedAt, false)}
             </time>
             <span className="min-w-0">
-              <span className="transition-interactive inline-flex items-baseline gap-2 text-xl font-medium tracking-tight group-hover:text-accent">
-                <span className="transition-[translate] duration-slow ease-out-soft group-hover:translate-x-1">
-                  {post.metadata.title}
-                </span>
-                <Arrow />
+              <span className="transition-interactive block text-xl font-medium tracking-tight group-hover:text-accent">
+                {post.metadata.title}
               </span>
               <span className="mt-1 block text-neutral-500">{post.metadata.summary}</span>
             </span>

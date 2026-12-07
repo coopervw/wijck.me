@@ -1,5 +1,6 @@
 import { getBlogPosts } from "app/blog/utils";
 import { BlogPosts } from "app/components/posts";
+import { ogImageUrl, pageMetadata } from "app/lib/metadata";
 import { getProject, type Project, projects } from "app/projects/data";
 import { HikesHero } from "app/projects/heroes/hikes";
 import { MeshboxHero } from "app/projects/heroes/meshbox";
@@ -24,7 +25,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: project.name, description: project.summary };
+  return pageMetadata({
+    title: project.name,
+    description: project.summary,
+    path: `/projects/${project.slug}`,
+    image: ogImageUrl(undefined, project.slug),
+  });
 }
 
 export default async function Page({ params }: Props) {

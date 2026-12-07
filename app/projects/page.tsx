@@ -1,17 +1,18 @@
+import { PageHeader } from "app/components/page-header";
 import { ProjectCard } from "app/components/project-card";
+import { pageMetadata } from "app/lib/metadata";
 import { projects } from "./data";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description: "Things Cooper van Wijck has built outside work.",
-};
+  path: "/projects",
+});
 
 export default function Page() {
   return (
-    <section className="pt-16">
-      <h1 className="mb-12 font-display text-[clamp(3.5rem,16vw,8rem)] leading-[0.9] tracking-tight">
-        Projects
-      </h1>
+    <section>
+      <PageHeader title="Projects">Things I've built outside work.</PageHeader>
       <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />

@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   },
   description: blurb,
   openGraph: {
-    title: "wijck.me | Cooper van Wijck's Portfolio",
+    title: "Cooper van Wijck",
     description: blurb,
     url: baseUrl,
-    siteName: "wijck.me | Cooper van Wijck's Portfolio and Blog",
+    siteName: "wijck.me",
     locale: "en_AU",
     type: "website",
-    images: [{ url: ogImageUrl(), ...OG_IMAGE_SIZE }],
+    images: [{ url: ogImageUrl(), ...OG_IMAGE_SIZE, alt: "Cooper van Wijck" }],
   },
   twitter: {
     card: "summary_large_image",

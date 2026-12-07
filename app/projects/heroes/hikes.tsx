@@ -6,7 +6,7 @@ const H = 720;
 const lines = contours(W, H);
 
 // A rough profile of a big descent and climb, for the strip along the bottom.
-const profile = [
+export const profile = [
   0, 4, 10, 22, 40, 62, 80, 92, 97, 99, 98, 94, 88, 84, 86, 80, 70, 58, 50, 46, 48, 44, 38, 30, 26,
 ];
 

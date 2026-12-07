@@ -41,8 +41,8 @@ export const projects: Project[] = [
     status: "In use every day",
     theme: {
       bg: "#f76006",
-      fg: "#1b1a18",
-      accent: "#f4f3f1",
+      fg: "#ffffff",
+      accent: "#1b1a18",
       link: "#c84d04",
       display: "font-serif italic font-extrabold",
     },
@@ -124,8 +124,8 @@ export const projects: Project[] = [
     theme: {
       bg: "#0b0b0b",
       fg: "#ffffff",
-      accent: "#ff4f1a",
-      link: "#ff4f1a",
+      accent: "#8a5cff",
+      link: "#6236ff",
       display: "font-bit",
     },
     layout: "sheet",

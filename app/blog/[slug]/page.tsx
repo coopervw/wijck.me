@@ -82,13 +82,14 @@ export default async function Blog({ params }: Props) {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <h1 className="title font-semibold text-2xl tracking-tighter">{post.metadata.title}</h1>
-      <div className="flex flex-col justify-between items-start mt-2 mb-8 text-sm">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          {formatDate(post.metadata.publishedAt)}
+      <header className="max-w-4xl pt-16 pb-12">
+        <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] font-medium tracking-tight">
+          {post.metadata.title}
+        </h1>
+        <p className="mt-4 font-mono text-sm text-neutral-500">
+          {formatDate(post.metadata.publishedAt)} · Cooper van Wijck
         </p>
-        <p className="font-bold">By Cooper van Wijck</p>
-      </div>
+      </header>
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>

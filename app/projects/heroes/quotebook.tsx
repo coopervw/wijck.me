@@ -1,7 +1,7 @@
 import type { Project } from "../data";
 
 // An illustration, not a real quote: the shape of what the app sends.
-const lines = [
+export const quoteLines = [
   ["Roller blind, blockout", "1210 × 1840", "$412.00"],
   ["Roman blind, linen", "900 × 1500", "$538.00"],
   ["Plantation shutter", "1500 × 1200", "$1,164.00"],
@@ -33,7 +33,7 @@ export function QuotebookHero({ project }: { project: Project }) {
           <span className="font-mono text-xs text-neutral-500">Sample</span>
         </div>
         <div className="mt-6 divide-y divide-black/10 border-y border-black/10 font-mono text-[0.7rem] sm:text-xs">
-          {lines.map(([item, size, price]) => (
+          {quoteLines.map(([item, size, price]) => (
             <div
               key={item}
               className="grid grid-cols-[1fr_auto] gap-3 py-2.5 sm:grid-cols-[1fr_auto_auto]"

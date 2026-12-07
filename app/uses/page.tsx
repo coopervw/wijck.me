@@ -1,7 +1,10 @@
-export const metadata = {
+import { PageHeader } from "app/components/page-header";
+import { pageMetadata } from "app/lib/metadata";
+export const metadata = pageMetadata({
   title: "Uses",
   description: "The hardware and software Cooper van Wijck uses.",
-};
+  path: "/uses",
+});
 
 // DRAFT COPY: Cooper to fill in and correct.
 const groups: { name: string; items: { name: string; note: string }[] }[] = [
@@ -29,11 +32,9 @@ const groups: { name: string; items: { name: string; note: string }[] }[] = [
 
 export default function Page() {
   return (
-    <section className="pt-16">
-      <h1 className="font-display text-[clamp(3.5rem,16vw,8rem)] leading-[0.9] tracking-tight">
-        Uses
-      </h1>
-      <div className="mt-16 space-y-16">
+    <section>
+      <PageHeader title="Uses">The kit, the software and the type.</PageHeader>
+      <div className="space-y-16">
         {groups.map((group) => (
           <div key={group.name} className="grid gap-6 md:grid-cols-[14rem_1fr]">
             <h2 className="text-2xl font-medium tracking-tight">{group.name}</h2>

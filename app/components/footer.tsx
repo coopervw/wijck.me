@@ -24,25 +24,25 @@ const links = [
     href: "https://www.linkedin.com/in/cooper-van-wijck/",
     label: "LinkedIn",
     hover: "hover:text-[#0a66c2]",
-    icon: <LinkedInIcon />,
+    icon: <LinkedInIcon size={20} />,
   },
   {
     href: "https://github.com/coopervw",
     label: "GitHub",
     hover: "hover:text-[#2da44e]",
-    icon: <SiGithub size={22} aria-hidden="true" />,
+    icon: <SiGithub size={20} aria-hidden="true" />,
   },
   {
     href: "mailto:cooper@vanwijck.me",
     label: "Email",
     hover: "hover:text-[#ff3b30]",
-    icon: <IoIosMailOpen size={24} aria-hidden="true" />,
+    icon: <IoIosMailOpen size={22} aria-hidden="true" />,
   },
   {
     href: "/rss",
     label: "RSS",
     hover: "hover:text-[#ff9500]",
-    icon: <IoLogoRss size={22} aria-hidden="true" />,
+    icon: <IoLogoRss size={20} aria-hidden="true" />,
   },
 ];
 
@@ -51,9 +51,16 @@ export default function Footer() {
     <footer className="mt-auto">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-10 sm:flex-row sm:justify-between">
         <p className="order-2 font-mono text-xs text-neutral-400 sm:order-1">
-          Sydney. Self-hosted on a Mac mini.
+          <span className="sr-only">Sydney and London.</span>
+          {/* Sydney, and every few seconds London rolls up in its place. */}
+          <span aria-hidden="true" className="places">
+            <span>Sydney.</span>
+            <span>London.</span>
+            <span>Sydney.</span>
+          </span>{" "}
+          Self-hosted on a Mac mini.
         </p>
-        <ul className="order-1 flex items-center gap-1 rounded-full bg-panel p-1.5 text-neutral-400 sm:order-2 dark:bg-panel-dark">
+        <ul className="order-1 -mx-2 flex items-center text-neutral-400 sm:order-2">
           {links.map(({ href, label, hover, icon }) => (
             <li key={label}>
               <a
@@ -63,7 +70,7 @@ export default function Footer() {
                 {...(href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className={`pressable transition-interactive flex size-10 items-center justify-center rounded-full hover:-translate-y-0.5 hover:bg-white dark:hover:bg-black ${hover}`}
+                className={`pressable transition-interactive flex size-10 items-center justify-center hover:-translate-y-0.5 ${hover}`}
               >
                 {icon}
               </a>

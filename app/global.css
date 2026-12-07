@@ -319,31 +319,61 @@ h3 {
   text-wrap: balance;
 }
 
-/* The signature writes itself in once on load, and again on hover. */
+/* The signature's stroke is dashed so it can be drawn in; signature.tsx
+   drives the animation, so a hover loop can finish its stroke on leave. */
 .signature path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: sign 1.4s var(--ease-smooth) 0.2s both;
 }
-.group:hover .signature path {
-  animation: resign 1.1s var(--ease-smooth) both;
+
+/* Footer: "Sydney." rolls over to "London." and back, every few seconds. */
+.places {
+  display: inline-grid;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: bottom;
 }
-@keyframes sign {
-  from {
-    stroke-dashoffset: 1;
-  }
+.places > span {
+  animation: places 7s var(--ease-smooth) infinite;
 }
-@keyframes resign {
-  0% {
-    stroke-dashoffset: 0;
-  }
+@keyframes places {
+  0%,
   40% {
-    stroke-dashoffset: -1;
+    transform: translateY(0);
   }
-  40.01% {
-    stroke-dashoffset: 1;
+  50%,
+  90% {
+    transform: translateY(-100%);
   }
   100% {
-    stroke-dashoffset: 0;
+    transform: translateY(-200%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .places > span {
+    animation: none;
+  }
+}
+
+/* The prompt cursor after the typed name: solid while typing, then blinking. */
+.prompt-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.78em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  background: currentColor;
+}
+.prompt-cursor.is-idle {
+  animation: blink 1.1s steps(1, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prompt-cursor.is-idle {
+    animation: none;
   }
 }
