@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
 import { formatDate, getBlogPost, getBlogPosts } from 'app/blog/utils'
+import { postImageUrl } from 'app/lib/metadata'
 import { baseUrl } from 'app/sitemap'
 
 export async function generateStaticParams() {
@@ -21,15 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
     return
   }
 
-  let {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post.metadata
-  let ogImage = image
-    ? image
-    : `${baseUrl}/og?title=${encodeURIComponent(title)}`
+  let { title, publishedAt: publishedTime, summary: description } = post.metadata
+  let ogImage = postImageUrl(post)
 
   return {
     title,
@@ -77,9 +71,7 @@ export default async function Blog({ params }: Props) {
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${baseUrl}${post.metadata.image}`
-              : `${baseUrl}/og?title=${encodeURIComponent(post.metadata.title)}`,
+            image: postImageUrl(post),
             url: `${baseUrl}/blog/${post.slug}`,
             author: {
               '@type': 'Person',

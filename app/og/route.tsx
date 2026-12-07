@@ -1,10 +1,12 @@
 import { ImageResponse } from "next/og";
+import { OG_IMAGE_SIZE, OG_TITLE_MAX } from "app/lib/metadata";
+
+const DEFAULT_TITLE = "Cooper van Wijck | AI Engineering Lead and Legal Technologist";
 
 export function GET(request: Request) {
   let url = new URL(request.url);
-  let title =
-    url.searchParams.get("title") ||
-    "Cooper van Wijck | AI Engineering Lead and Legal Technologist";
+  // Cap the length so the endpoint can't be used to render arbitrary essays.
+  let title = (url.searchParams.get("title") || DEFAULT_TITLE).slice(0, OG_TITLE_MAX);
 
   return new ImageResponse(
     <div tw="flex flex-col w-full h-full items-center justify-center bg-white">
@@ -14,9 +16,6 @@ export function GET(request: Request) {
         </h2>
       </div>
     </div>,
-    {
-      width: 1200,
-      height: 630,
-    },
+    OG_IMAGE_SIZE,
   );
 }

@@ -5,6 +5,7 @@ import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
 import { baseUrl } from "./sitemap";
 import { blurb } from "./components/blurb";
+import { OG_IMAGE_SIZE, ogImageUrl } from "./lib/metadata";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,6 +23,14 @@ export const metadata: Metadata = {
     siteName: "wijck.me | Cooper van Wijck's Portfolio and Blog",
     locale: "en_AU",
     type: "website",
+    images: [{ url: ogImageUrl(), ...OG_IMAGE_SIZE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [ogImageUrl()],
+  },
+  alternates: {
+    types: { "application/rss+xml": `${baseUrl}/rss` },
   },
   robots: {
     index: true,
