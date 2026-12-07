@@ -97,6 +97,7 @@ export function sortPosts(posts: readonly Post[]): Post[] {
 
 type GetBlogPostsOptions = {
   dir?: string
+  publicDir?: string
   /** Drafts show in `next dev` and tests, never in a production build. */
   includeDrafts?: boolean
 }
@@ -104,6 +105,7 @@ type GetBlogPostsOptions = {
 /** Every post in the posts directory, validated and sorted newest first. */
 export function getBlogPosts({
   dir = POSTS_DIR,
+  publicDir = PUBLIC_DIR,
   includeDrafts = process.env.NODE_ENV !== 'production',
 }: GetBlogPostsOptions = {}): Post[] {
   // The posts directory is shipped via outputFileTracingIncludes in next.config.ts,
@@ -113,7 +115,7 @@ export function getBlogPosts({
     .filter((name) => path.extname(name) === '.mdx')
     .map((name) => {
       const file = path.join(/*turbopackIgnore: true*/ dir, name)
-      return parsePost(fs.readFileSync(/*turbopackIgnore: true*/ file, 'utf-8'), file)
+      return parsePost(fs.readFileSync(/*turbopackIgnore: true*/ file, 'utf-8'), file, publicDir)
     })
     .filter((post) => includeDrafts || !post.metadata.draft)
 
