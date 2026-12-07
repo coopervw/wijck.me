@@ -1,28 +1,19 @@
 import type { Project } from "../data";
 import { Enclosure } from "./enclosure";
 import { profile } from "./hikes";
-import { quoteLines } from "./quotebook";
+import { QuoteTotals } from "./quote-totals";
 import { contours } from "./topo";
 
 const W = 600;
 const H = 640;
 const lines = contours(W, H, 7);
 
-/** The quote sheet from the Quotebook hero, tilted and settling on hover. */
+/** Quotebook's real Totals panel, tilted, settling on hover. */
 function QuotebookArt() {
   return (
     <div className="absolute inset-x-0 top-0 h-[62%] [perspective:900px]" aria-hidden="true">
-      <div className="absolute top-[4.5rem] right-[-12%] w-[78%] origin-bottom-left rounded-xl bg-white p-5 text-black shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)] transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
-        <div className="h-2 w-16 rounded-full bg-black/80" />
-        <div className="mt-4 divide-y divide-black/10 border-y border-black/10 font-mono text-[0.6rem]">
-          {quoteLines.map(([item, , price]) => (
-            <div key={item} className="flex justify-between gap-3 py-2">
-              <span className="truncate">{item}</span>
-              <span className="tabular-nums">{price}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 flex justify-end font-mono text-[0.6rem] tabular-nums">$2,114.00</div>
+      <div className="absolute top-[4.5rem] right-[-3%] w-[88%] origin-bottom-left transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
+        <QuoteTotals className="text-[11px] shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)] sm:p-5" />
       </div>
     </div>
   );
