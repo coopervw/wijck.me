@@ -4,11 +4,11 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: wijck.me
+    restart: always
     ports:
-      - "6530:3000"
+      - "127.0.0.1:6530:3000"
     networks:
       - caddy
-    restart: always
 networks:
   caddy:
     external: true
