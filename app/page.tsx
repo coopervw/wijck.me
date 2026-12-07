@@ -1,6 +1,6 @@
+import { blurbWithLink } from "app/components/blurb";
 import { BlogPosts } from "app/components/posts";
 import TypeItComponent from "app/components/typed";
-import { blurbWithLink } from "app/components/blurb";
 
 export const metadata = {
   title: "Home | Cooper van Wijck", // This will use the template to become "Home | Cooper van Wijck"

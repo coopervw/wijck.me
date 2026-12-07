@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Define the navigation items structure
 const navItems = {
@@ -30,7 +30,7 @@ export function Navbar() {
     // Handle exact match for '/' and prefix match for others
     const activePath =
       Object.keys(navItems).find((path) =>
-        path === "/" ? pathname === "/" : pathname.startsWith(path)
+        path === "/" ? pathname === "/" : pathname.startsWith(path),
       ) || "/"; // Default to '/' if no match (adjust if needed)
 
     const activeItem = itemRefs.current[activePath];
@@ -85,8 +85,7 @@ export function Navbar() {
         {/* Navigation Links */}
         {Object.entries(navItems).map(([path, { name }]) => {
           // Determine if the current link is active
-          const isActive =
-            path === "/" ? pathname === "/" : pathname.startsWith(path);
+          const isActive = path === "/" ? pathname === "/" : pathname.startsWith(path);
 
           return (
             <Link

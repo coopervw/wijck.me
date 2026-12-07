@@ -1,29 +1,29 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { CustomMDX } from 'app/components/mdx'
-import { formatDate, getBlogPost, getBlogPosts } from 'app/blog/utils'
-import { postImageUrl } from 'app/lib/metadata'
-import { baseUrl } from 'app/sitemap'
+import { formatDate, getBlogPost, getBlogPosts } from "app/blog/utils";
+import { CustomMDX } from "app/components/mdx";
+import { postImageUrl } from "app/lib/metadata";
+import { baseUrl } from "app/sitemap";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
-  const posts = getBlogPosts()
+  const posts = getBlogPosts();
 
   return posts.map((post) => ({
     slug: post.slug,
-  }))
+  }));
 }
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata | undefined> {
-  const { slug } = await params
-  const post = getBlogPost(slug)
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) {
-    return
+    return;
   }
 
-  const { title, publishedAt: publishedTime, summary: description } = post.metadata
-  const ogImage = postImageUrl(post)
+  const { title, publishedAt: publishedTime, summary: description } = post.metadata;
+  const ogImage = postImageUrl(post);
 
   return {
     title,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
     openGraph: {
       title,
       description,
-      type: 'article',
+      type: "article",
       publishedTime,
       url: `${baseUrl}/blog/${post.slug}`,
       images: [
@@ -41,20 +41,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
       ],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title,
       description,
       images: [ogImage],
     },
-  }
+  };
 }
 
 export default async function Blog({ params }: Props) {
-  const { slug } = await params
-  const post = getBlogPost(slug)
+  const { slug } = await params;
+  const post = getBlogPost(slug);
 
   if (!post) {
-    notFound()
+    notFound();
   }
 
   return (
@@ -66,8 +66,8 @@ export default async function Blog({ params }: Props) {
         dangerouslySetInnerHTML={{
           // Escape < so frontmatter can never close the script tag early.
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
             headline: post.metadata.title,
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
@@ -75,16 +75,14 @@ export default async function Blog({ params }: Props) {
             image: postImageUrl(post),
             url: `${baseUrl}/blog/${post.slug}`,
             author: {
-              '@type': 'Person',
-              name: 'Cooper van Wijck',
+              "@type": "Person",
+              name: "Cooper van Wijck",
               url: baseUrl,
             },
-          }).replace(/</g, '\\u003c'),
+          }).replace(/</g, "\\u003c"),
         }}
       />
-      <h1 className="title font-semibold text-2xl tracking-tighter">
-        {post.metadata.title}
-      </h1>
+      <h1 className="title font-semibold text-2xl tracking-tighter">{post.metadata.title}</h1>
       <div className="flex flex-col justify-between items-start mt-2 mb-8 text-sm">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {formatDate(post.metadata.publishedAt)}
@@ -95,5 +93,5 @@ export default async function Blog({ params }: Props) {
         <CustomMDX source={post.content} />
       </article>
     </section>
-  )
+  );
 }

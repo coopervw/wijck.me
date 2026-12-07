@@ -4,8 +4,8 @@ import {
   getBlogPost,
   getBlogPosts,
   InvalidPostError,
-  parsePost,
   type Post,
+  parsePost,
   sortPosts,
 } from "app/blog/utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -85,7 +85,9 @@ describe("parsePost", () => {
   });
 
   it("lets drafts be empty and point at images that don't exist yet", () => {
-    const { metadata, content } = parse(post(`${valid}\nimage: "/images/todo.webp"\ndraft: true`, ""));
+    const { metadata, content } = parse(
+      post(`${valid}\nimage: "/images/todo.webp"\ndraft: true`, ""),
+    );
     expect(metadata.draft).toBe(true);
     expect(content).toBe("");
   });

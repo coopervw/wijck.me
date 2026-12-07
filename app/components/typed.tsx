@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import type React from 'react';
-import { useRef, useEffect, useState } from 'react';
-import TypeIt from 'typeit-react';
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import TypeIt from "typeit-react";
 
 interface TypeItComponentProps {
   children: string;
@@ -10,15 +10,19 @@ interface TypeItComponentProps {
   className?: string;
 }
 
-const TypeItComponent: React.FC<TypeItComponentProps> = ({ children, speed = 50, className = '' }) => {
+const TypeItComponent: React.FC<TypeItComponentProps> = ({
+  children,
+  speed = 50,
+  className = "",
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerHeight, setContainerHeight] = useState<number | null>(null);
 
   useEffect(() => {
     if (containerRef.current) {
-      const tempDiv = document.createElement('div');
-      tempDiv.style.visibility = 'hidden';
-      tempDiv.style.position = 'absolute';
+      const tempDiv = document.createElement("div");
+      tempDiv.style.visibility = "hidden";
+      tempDiv.style.position = "absolute";
       tempDiv.style.width = `${containerRef.current.clientWidth}px`;
       tempDiv.textContent = children;
       document.body.appendChild(tempDiv);
@@ -31,21 +35,21 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({ children, speed = 50,
   }, [children]);
 
   return (
-      <div
-          ref={containerRef}
-          style={{ minHeight: containerHeight ? `${containerHeight}px` : 'auto' }}
-          className={className}
-      >
-        <TypeIt
-            options={{
-              strings: [children],
-              speed: speed,
-              waitUntilVisible: true,
-              lifeLike: true,
-              cursor: false,
-            }}
-        />
-      </div>
+    <div
+      ref={containerRef}
+      style={{ minHeight: containerHeight ? `${containerHeight}px` : "auto" }}
+      className={className}
+    >
+      <TypeIt
+        options={{
+          strings: [children],
+          speed: speed,
+          waitUntilVisible: true,
+          lifeLike: true,
+          cursor: false,
+        }}
+      />
+    </div>
   );
 };
 

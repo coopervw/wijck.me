@@ -20,36 +20,36 @@ function LinkedInIcon({ size = 24 }: { size?: number }) {
 
 export default function Footer() {
   return (
-      <footer className="text-gray-400 py-4 bg-white dark:bg-black mt-auto">
-        <div className="container mx-auto flex justify-center">
-          <div className="flex items-center px-5 py-2 bg-gray-100 dark:bg-gray-800 rounded-full">
-            <a
-                href="https://www.linkedin.com/in/cooper-van-wijck/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-blue-400 transition-colors px-2 py-0 rounded-full flex items-center"
-            >
-              <LinkedInIcon size={24} />
-            </a>
-            <a
-                href="https://github.com/coopervw"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="hover:text-green-300 transition-colors px-2 py-0 rounded-full flex items-center"
-            >
-              <SiGithub size={24} aria-hidden="true" />
-            </a>
-            <a
-                href="mailto:cooper@vanwijck.me"
-                aria-label="Email"
-                className="hover:text-red-400 transition-colors px-2 py-0 rounded-full flex items-center"
-            >
-              <IoIosMailOpen size={24} aria-hidden="true" />
-            </a>
-          </div>
+    <footer className="text-gray-400 py-4 bg-white dark:bg-black mt-auto">
+      <div className="container mx-auto flex justify-center">
+        <div className="flex items-center px-5 py-2 bg-gray-100 dark:bg-gray-800 rounded-full">
+          <a
+            href="https://www.linkedin.com/in/cooper-van-wijck/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-blue-400 transition-colors px-2 py-0 rounded-full flex items-center"
+          >
+            <LinkedInIcon size={24} />
+          </a>
+          <a
+            href="https://github.com/coopervw"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="hover:text-green-300 transition-colors px-2 py-0 rounded-full flex items-center"
+          >
+            <SiGithub size={24} aria-hidden="true" />
+          </a>
+          <a
+            href="mailto:cooper@vanwijck.me"
+            aria-label="Email"
+            className="hover:text-red-400 transition-colors px-2 py-0 rounded-full flex items-center"
+          >
+            <IoIosMailOpen size={24} aria-hidden="true" />
+          </a>
         </div>
-      </footer>
+      </div>
+    </footer>
   );
 }

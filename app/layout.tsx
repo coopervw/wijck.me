@@ -1,11 +1,11 @@
 import "./global.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Navbar } from "./components/nav";
-import Footer from "./components/footer";
-import { baseUrl } from "./sitemap";
 import { blurb } from "./components/blurb";
+import Footer from "./components/footer";
+import { Navbar } from "./components/nav";
 import { OG_IMAGE_SIZE, ogImageUrl } from "./lib/metadata";
+import { baseUrl } from "./sitemap";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -45,13 +45,10 @@ export const metadata: Metadata = {
   },
 };
 
-const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(" ");
+const cx = (...classes: Array<string | false | null | undefined>) =>
+  classes.filter(Boolean).join(" ");
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"

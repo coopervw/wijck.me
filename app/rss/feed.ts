@@ -1,36 +1,36 @@
-import type { Post } from 'app/blog/utils'
-import { baseUrl } from 'app/sitemap'
+import type { Post } from "app/blog/utils";
+import { baseUrl } from "app/sitemap";
 
 const XML_ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&apos;',
-}
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&apos;",
+};
 
 export function escapeXml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => XML_ESCAPES[char])
+  return value.replace(/[&<>"']/g, (char) => XML_ESCAPES[char]);
 }
 
 function publishedDate(publishedAt: string): Date {
-  return new Date(publishedAt.includes('T') ? publishedAt : `${publishedAt}T00:00:00Z`)
+  return new Date(publishedAt.includes("T") ? publishedAt : `${publishedAt}T00:00:00Z`);
 }
 
 /** RSS 2.0 feed for the given posts, in the order given. */
 export function buildRssFeed(posts: readonly Post[]): string {
   const items = posts
     .map((post) => {
-      const url = `${baseUrl}/blog/${post.slug}`
+      const url = `${baseUrl}/blog/${post.slug}`;
       return `    <item>
       <title>${escapeXml(post.metadata.title)}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <description>${escapeXml(post.metadata.summary)}</description>
       <pubDate>${publishedDate(post.metadata.publishedAt).toUTCString()}</pubDate>
-    </item>`
+    </item>`;
     })
-    .join('\n')
+    .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -43,5 +43,5 @@ export function buildRssFeed(posts: readonly Post[]): string {
 ${items}
   </channel>
 </rss>
-`
+`;
 }

@@ -15,11 +15,9 @@ export const blurbWithLink = (
     >
       HUB24
     </a>
-    , one of Australia's largest wealth platforms. I hold degrees in both
-    Computer Science and Law from UNSW, a combination I use deliberately,
-    building AI systems that are technically rigorous and regulation-aware. I
-    work across the full stack, from infrastructure to application layer, with a
-    focus on solutions that are genuinely useful in complex, regulated
-    environments.
+    , one of Australia's largest wealth platforms. I hold degrees in both Computer Science and Law
+    from UNSW, a combination I use deliberately, building AI systems that are technically rigorous
+    and regulation-aware. I work across the full stack, from infrastructure to application layer,
+    with a focus on solutions that are genuinely useful in complex, regulated environments.
   </>
 );
