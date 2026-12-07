@@ -1,4 +1,29 @@
 @import "tailwindcss";
+@import "./fonts.css";
+
+/*
+ * Type system. Neue Montreal is the voice of the site; Air Mono carries specs,
+ * dates and code; Neue Gstaad is display only; Kyoto breaks up the sans for
+ * pull quotes; NeueBit, Mondwest and Supply Mono are seasoning, used once each.
+ */
+@theme {
+  --font-sans:
+    "PP Neue Montreal", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "PP Air Mono", "PP Neue Montreal Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "PP Neue Gstaad", "PP Neue Montreal", ui-sans-serif, system-ui, sans-serif;
+  --font-display-compressed:
+    "PP Neue Gstaad Compressed", "PP Neue Gstaad", ui-sans-serif, sans-serif;
+  --font-display-wide: "PP Neue Gstaad Wide", "PP Neue Gstaad", ui-sans-serif, sans-serif;
+  --font-serif: "PP Kyoto", ui-serif, Georgia, serif;
+  --font-bit: "PP NeueBit", ui-monospace, monospace;
+  --font-pixel: "PP Mondwest", ui-serif, serif;
+  --font-supply: "PP Supply Mono", ui-monospace, monospace;
+
+  /* NASA worm red, for one accent at a time. */
+  --color-signal: #fc3d21;
+  --color-panel: #f2f2f2;
+  --color-panel-dark: #141414;
+}
 
 /*
  * Pin the palette shades this site uses to the hex values Tailwind 4.0 alpha
@@ -30,8 +55,8 @@
 }
 
 ::selection {
-  background-color: #47a3f3;
-  color: #fefefe;
+  background-color: var(--color-signal);
+  color: #fff;
 }
 
 :root {
@@ -71,7 +96,7 @@ html {
  */
 @layer base {
   a:focus-visible {
-    outline: 2px solid var(--color-blue-400);
+    outline: 2px solid var(--color-signal);
     outline-offset: 2px;
   }
 }
@@ -111,7 +136,7 @@ html {
 }
 
 .prose a {
-  @apply underline transition-all decoration-blue-300 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+  @apply underline transition-all decoration-neutral-300 hover:decoration-current dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
 }
 
 .prose .anchor:after {
@@ -147,11 +172,15 @@ html {
 }
 
 .prose p {
-  @apply my-4 text-neutral-800 dark:text-neutral-200;
+  @apply my-4 text-lg leading-relaxed text-neutral-800 dark:text-neutral-200;
+}
+
+.prose blockquote {
+  @apply my-8 font-serif italic text-3xl leading-tight text-black dark:text-white;
 }
 
 .prose h1 {
-  @apply text-4xl font-medium tracking-tight mt-6 mb-2;
+  @apply font-display text-5xl leading-none tracking-tight mt-6 mb-4;
 }
 
 .prose h2 {

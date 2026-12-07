@@ -7,11 +7,9 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <section>
-      <h1 className="font-semibold text-8xl mb-8 tracking-tighter text-center">Blog</h1>
-      <div className="flex justify-center h-3/4">
-        <BlogPosts />
-      </div>
+    <section className="pt-16">
+      <h1 className="mb-12 font-display text-7xl leading-none tracking-tight sm:text-9xl">Blog</h1>
+      <BlogPosts />
     </section>
   );
 }

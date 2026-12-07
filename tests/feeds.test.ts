@@ -32,13 +32,19 @@ beforeEach(() => {
 });
 
 describe("sitemap", () => {
-  it("lists the home page, the blog index and every post, all on https://wijck.me", () => {
+  it("lists every page, every project and every post, all on https://wijck.me", () => {
     const entries = sitemap();
 
     expect(baseUrl).toBe("https://wijck.me");
     expect(entries.map((e) => e.url)).toEqual([
       "https://wijck.me",
       "https://wijck.me/blog",
+      "https://wijck.me/projects",
+      "https://wijck.me/now",
+      "https://wijck.me/uses",
+      "https://wijck.me/projects/quotebook",
+      "https://wijck.me/projects/hikes",
+      "https://wijck.me/projects/meshbox",
       "https://wijck.me/blog/tools-and-tricks",
       "https://wijck.me/blog/hello",
     ]);

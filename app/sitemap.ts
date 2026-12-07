@@ -1,4 +1,5 @@
 import { getBlogPosts } from "app/blog/utils";
+import { projects } from "app/projects/data";
 import type { MetadataRoute } from "next";
 
 export const baseUrl = "https://wijck.me";
@@ -9,7 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: post.metadata.publishedAt,
   }));
 
-  const routes = ["", "/blog"].map((route) => ({
+  const routes = [
+    "",
+    "/blog",
+    "/projects",
+    "/now",
+    "/uses",
+    ...projects.map((p) => `/projects/${p.slug}`),
+  ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));

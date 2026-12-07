@@ -27,6 +27,11 @@ export const metadataSchema = z.strictObject({
     .regex(/^(\/|https:\/\/)/, "must be a /public path or an https URL")
     .optional(),
   draft: z.boolean().default(false),
+  /** Slug of the project this post writes up, shown on its product page. */
+  project: z.string().optional(),
+  /** Posts in a series share a name and are ordered by part. */
+  series: z.string().optional(),
+  part: z.number().int().positive().optional(),
 });
 
 export type Metadata = z.infer<typeof metadataSchema>;

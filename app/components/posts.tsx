@@ -1,53 +1,41 @@
-import { formatDate, getBlogPosts } from "app/blog/utils";
-import Image from "next/image";
+import { formatDate, getBlogPosts, type Post } from "app/blog/utils";
 import Link from "next/link";
 
-export function BlogPosts() {
-  const allBlogs = getBlogPosts();
-
-  if (allBlogs.length === 0) {
-    return (
-      <div className="flex h-full">
-        <p className="text-neutral-500 dark:text-neutral-100">
-          Nothing here yet! Check back soon...
-        </p>
-      </div>
-    );
+/** A plain index of posts: date in mono, title in the voice face. */
+export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
+  if (posts.length === 0) {
+    return <p className="text-neutral-500">Nothing here yet.</p>;
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {allBlogs.map((post) => (
-        <Link key={post.slug} className="group block" href={`/blog/${post.slug}`}>
-          <div className="rounded-md shadow-xs bg-gray-100 dark:bg-gray-800 overflow-hidden transition-transform duration-300 group-hover:scale-103">
-            <div className="relative w-full pt-[75%]">
-              {post.metadata.image ? (
-                <Image
-                  src={post.metadata.image}
-                  alt={post.metadata.summary}
-                  fill
-                  className="absolute inset-0 object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                  <span className="text-gray-400 dark:text-gray-500 text-lg font-semibold">
-                    No Image Available
-                  </span>
-                </div>
-              )}
-            </div>
-            <div className="p-3 h-24 flex flex-col justify-between">
-              <p className="text-neutral-900 dark:text-neutral-100 tracking-tight font-bold font-mono">
+    <ul className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+      {posts.map((post) => (
+        <li key={post.slug}>
+          <Link
+            href={`/blog/${post.slug}`}
+            className="group grid gap-1 py-5 sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:gap-6"
+          >
+            <time
+              dateTime={post.metadata.publishedAt}
+              className="font-mono text-sm text-neutral-500 tabular-nums"
+            >
+              {formatDate(post.metadata.publishedAt, false)}
+            </time>
+            <span>
+              <span className="text-xl font-medium tracking-tight group-hover:underline group-hover:decoration-signal group-hover:underline-offset-4">
                 {post.metadata.title}
-              </p>
-              <p className="text-neutral-600 dark:text-neutral-400 tabular-nums">
-                {formatDate(post.metadata.publishedAt, false)}
-              </p>
-            </div>
-          </div>
-        </Link>
+              </span>
+              <span className="mt-1 block text-neutral-500">{post.metadata.summary}</span>
+            </span>
+            {post.metadata.series ? (
+              <span className="font-mono text-xs text-neutral-500">
+                {post.metadata.series}
+                {post.metadata.part ? `, part ${post.metadata.part}` : ""}
+              </span>
+            ) : null}
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

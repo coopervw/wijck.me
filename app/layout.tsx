@@ -1,13 +1,10 @@
 import "./global.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { blurb } from "./components/blurb";
 import Footer from "./components/footer";
 import { Navbar } from "./components/nav";
 import { OG_IMAGE_SIZE, ogImageUrl } from "./lib/metadata";
 import { baseUrl } from "./sitemap";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -50,16 +47,10 @@ const cx = (...classes: Array<string | false | null | undefined>) =>
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={cx(
-        "text-black bg-white dark:text-white dark:bg-black",
-        inter.className, // Apply Inter font to the whole site
-      )}
-    >
-      <body className="antialiased flex flex-col min-h-screen max-w-5xl mx-auto px-4">
+    <html lang="en" className={cx("font-sans text-black bg-white dark:text-white dark:bg-black")}>
+      <body className="antialiased flex flex-col min-h-screen">
         <Navbar />
-        <main className="grow mt-4 mb-8">{children}</main>
+        <main className="grow w-full max-w-6xl mx-auto px-5 mt-6 mb-16">{children}</main>
         <Footer />
       </body>
     </html>
