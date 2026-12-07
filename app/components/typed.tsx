@@ -2,7 +2,6 @@
 
 import { useReducedMotion } from "app/lib/use-reduced-motion";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
 import TypeIt from "typeit-react";
 
 interface TypeItComponentProps {
@@ -17,31 +16,10 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({
   className = "",
 }) => {
   const reducedMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerHeight, setContainerHeight] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      const tempDiv = document.createElement("div");
-      tempDiv.style.visibility = "hidden";
-      tempDiv.style.position = "absolute";
-      tempDiv.style.width = `${containerRef.current.clientWidth}px`;
-      tempDiv.textContent = children;
-      document.body.appendChild(tempDiv);
-
-      const height = tempDiv.clientHeight;
-      setContainerHeight(height);
-
-      document.body.removeChild(tempDiv);
-    }
-  }, [children]);
-
   return (
-    <div
-      ref={containerRef}
-      style={{ minHeight: containerHeight ? `${containerHeight}px` : "auto" }}
-      className={className}
-    >
+    // The caller reserves the line's height (min-h) so nothing below jumps
+    // while the text types out.
+    <div className={className}>
       {reducedMotion ? (
         children
       ) : (

@@ -16,6 +16,16 @@ export type Project = {
   year: string;
   status: string;
   specs: Spec[];
+  /** Each project has its own colours and display face; see the heroes. */
+  /** `link` is the colour links and hovers take on the project page. */
+  theme: { bg: string; fg: string; accent: string; link: string; display: string };
+  /**
+   * How the feature section is laid out, so each page has its own shape:
+   * numbered steps, a bento of big numbers, or a ruled spec sheet.
+   */
+  layout: "steps" | "bento" | "sheet";
+  /** Big numbers for the bento layout. */
+  stats?: { value: string; label: string }[];
   /** Short feature panels under the hero. */
   features: { title: string; body: string }[];
 };
@@ -29,6 +39,14 @@ export const projects: Project[] = [
       "My parents run a blinds business. Quotes used to be handwritten, priced from a stack of manufacturer pricebooks and retyped into a PDF. Now Dad measures on his phone on site and Mum sends the quote from the office the same day.",
     year: "2025",
     status: "In use every day",
+    theme: {
+      bg: "#2438ff",
+      fg: "#ffffff",
+      accent: "#ffd84d",
+      link: "#2438ff",
+      display: "font-serif italic font-extrabold",
+    },
+    layout: "steps",
     specs: [
       { label: "Backend", value: "Rust, Axum" },
       { label: "Clients", value: "Web, iPhone, CarPlay" },
@@ -59,6 +77,20 @@ export const projects: Project[] = [
       "A planner that rates every track for the dates you pick, from season, the 16-day forecast, five years of climate data and fire danger. Then a native app to take it offline on the trail.",
     year: "2026",
     status: "Building",
+    theme: {
+      bg: "#123a2c",
+      fg: "#e9f5d0",
+      accent: "#c4f04a",
+      link: "#1f7a4d",
+      display: "font-display-compressed",
+    },
+    layout: "bento",
+    stats: [
+      { value: "4,900", label: "track sections from NPWS" },
+      { value: "16", label: "days of forecast" },
+      { value: "5", label: "years of climate data" },
+      { value: "$0", label: "a month to run" },
+    ],
     specs: [
       { label: "Tracks", value: "~4,900 NPWS sections" },
       { label: "Cloud", value: "Workers, D1, R2" },
@@ -89,6 +121,14 @@ export const projects: Project[] = [
       "A handheld mesh radio for walks out of phone range. Two VHF/UHF modules, a Meshtastic fork, ESP32 firmware and a printed case, modelled before a single part was bought.",
     year: "2026",
     status: "Prototype",
+    theme: {
+      bg: "#0b0b0b",
+      fg: "#ffffff",
+      accent: "#ff4f1a",
+      link: "#ff4f1a",
+      display: "font-bit",
+    },
+    layout: "sheet",
     specs: [
       { label: "Radio", value: "2 × SA818 VHF/UHF" },
       { label: "Firmware", value: "ESP32, Meshtastic fork" },

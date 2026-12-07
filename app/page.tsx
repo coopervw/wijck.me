@@ -1,4 +1,5 @@
 import { getBlogPosts } from "app/blog/utils";
+import { Arrow } from "app/components/arrow";
 import { blurbWithLink } from "app/components/blurb";
 import { BlogPosts } from "app/components/posts";
 import { ProjectCard } from "app/components/project-card";
@@ -17,17 +18,17 @@ export default function Page() {
     <>
       <section className="pt-16 pb-20 sm:pt-28 sm:pb-28">
         <div className="flex flex-col">
-          <h1 className="text-6xl font-medium tracking-tighter sm:text-8xl lg:text-9xl">
+          <h1 className="text-[clamp(2.75rem,13vw,8.5rem)] leading-[0.95] font-medium tracking-tighter">
             Hi my name&apos;s
           </h1>
           <TypeItComponent
             speed={200}
-            className="min-h-[1.2em] font-mono text-6xl tracking-[-0.08em] sm:text-8xl lg:text-9xl"
+            className="min-h-[1.15em] font-mono text-[clamp(2.75rem,13vw,8.5rem)] leading-[1.1] tracking-[-0.08em] text-accent"
           >
             Cooper.
           </TypeItComponent>
         </div>
-        <p className="mt-10 max-w-2xl text-xl leading-relaxed text-neutral-600 dark:text-neutral-400 [&_a]:text-black [&_a]:underline [&_a]:decoration-neutral-300 dark:[&_a]:text-white">
+        <p className="mt-10 max-w-2xl text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
           {blurbWithLink}
         </p>
       </section>
@@ -37,9 +38,9 @@ export default function Page() {
           <h2 className="text-3xl font-medium tracking-tight">Things I&apos;ve built</h2>
           <Link
             href="/projects"
-            className="text-neutral-500 hover:text-black dark:hover:text-white"
+            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 hover:text-accent"
           >
-            All projects
+            All projects <Arrow />
           </Link>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -52,8 +53,11 @@ export default function Page() {
       <section>
         <div className="mb-6 flex items-baseline justify-between">
           <h2 className="text-3xl font-medium tracking-tight">Blog</h2>
-          <Link href="/blog" className="text-neutral-500 hover:text-black dark:hover:text-white">
-            Everything
+          <Link
+            href="/blog"
+            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 hover:text-accent"
+          >
+            Everything <Arrow />
           </Link>
         </div>
         <BlogPosts posts={getBlogPosts().slice(0, 5)} />

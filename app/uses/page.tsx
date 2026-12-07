@@ -30,7 +30,9 @@ const groups: { name: string; items: { name: string; note: string }[] }[] = [
 export default function Page() {
   return (
     <section className="pt-16">
-      <h1 className="font-display text-7xl leading-none tracking-tight sm:text-9xl">Uses</h1>
+      <h1 className="font-display text-[clamp(3.5rem,16vw,8rem)] leading-[0.9] tracking-tight">
+        Uses
+      </h1>
       <div className="mt-16 space-y-16">
         {groups.map((group) => (
           <div key={group.name} className="grid gap-6 md:grid-cols-[14rem_1fr]">

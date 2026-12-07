@@ -1,5 +1,6 @@
 import { formatDate, getBlogPosts, type Post } from "app/blog/utils";
 import Link from "next/link";
+import { Arrow } from "./arrow";
 
 /** A plain index of posts: date in mono, title in the voice face. */
 export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
@@ -8,12 +9,12 @@ export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
   }
 
   return (
-    <ul className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+    <ul className="border-t border-black/10 dark:border-white/10">
       {posts.map((post) => (
-        <li key={post.slug}>
+        <li key={post.slug} className="border-b border-black/10 dark:border-white/10">
           <Link
             href={`/blog/${post.slug}`}
-            className="group grid gap-1 py-5 sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:gap-6"
+            className="group grid gap-1 py-5 sm:grid-cols-[9.5rem_1fr_auto] sm:items-baseline sm:gap-6"
           >
             <time
               dateTime={post.metadata.publishedAt}
@@ -21,9 +22,12 @@ export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
             >
               {formatDate(post.metadata.publishedAt, false)}
             </time>
-            <span>
-              <span className="text-xl font-medium tracking-tight group-hover:underline group-hover:decoration-signal group-hover:underline-offset-4">
-                {post.metadata.title}
+            <span className="min-w-0">
+              <span className="transition-interactive inline-flex items-baseline gap-2 text-xl font-medium tracking-tight group-hover:text-accent">
+                <span className="transition-[translate] duration-slow ease-out-soft group-hover:translate-x-1">
+                  {post.metadata.title}
+                </span>
+                <Arrow />
               </span>
               <span className="mt-1 block text-neutral-500">{post.metadata.summary}</span>
             </span>

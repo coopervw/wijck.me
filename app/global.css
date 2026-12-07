@@ -19,8 +19,18 @@
   --font-pixel: "PP Mondwest", ui-serif, serif;
   --font-supply: "PP Supply Mono", ui-monospace, monospace;
 
-  /* NASA worm red, for one accent at a time. */
-  --color-signal: #fc3d21;
+  /* The accent lives in one variable (see :root below) so it can be swapped
+     in one line. Projects override it on their own pages. */
+  --color-accent: var(--accent);
+
+  /* Motion, shared with Hikes and Quotebook. ease-out-soft for anything
+     entering or growing (the default), ease-smooth for movement that starts
+     and ends on screen, ease-fade for opacity so fades don't read as pops. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 220ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --color-panel: #f2f2f2;
   --color-panel-dark: #141414;
 }
@@ -54,8 +64,70 @@
   --color-red-400: #f87171;
 }
 
+/* Plain custom properties, not @theme: Tailwind has no --duration-* namespace. */
+:root {
+  --accent: #0a50ff;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-slower: 600ms;
+}
+
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+@utility duration-slower {
+  transition-duration: var(--duration-slower);
+}
+
+/* The one class an interactive surface needs: curve, duration and an explicit
+   property list (never `all`, so layout changes stay instant). */
+@utility transition-interactive {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity,
+    transform, translate, scale, rotate, filter;
+  transition-timing-function: var(--ease-out-soft);
+  transition-duration: var(--duration-base);
+}
+
+/* Something that fades (and maybe drifts) in on hover. */
+@utility transition-fade {
+  transition-property: opacity, translate;
+  transition-timing-function: var(--ease-fade);
+  transition-duration: var(--duration-slow);
+}
+
+/* Press feedback: the press itself is immediate, the release eases. */
+@utility pressable {
+  &:active {
+    transition-duration: var(--duration-fast);
+    scale: 0.97;
+  }
+}
+
+/* An inline link: accent colour, an underline that eases in from nothing. */
+@utility link {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: transparent;
+  transition-property: color, text-decoration-color;
+  transition-timing-function: var(--ease-out-soft);
+  transition-duration: var(--duration-base);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
 ::selection {
-  background-color: var(--color-signal);
+  background-color: var(--accent);
   color: #fff;
 }
 
@@ -96,7 +168,7 @@ html {
  */
 @layer base {
   a:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
@@ -136,7 +208,7 @@ html {
 }
 
 .prose a {
-  @apply underline transition-all decoration-neutral-300 hover:decoration-current dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+  @apply link;
 }
 
 .prose .anchor:after {
@@ -240,6 +312,38 @@ table {
   white-space: nowrap;
 }
 
-.title {
+.title,
+h1,
+h2,
+h3 {
   text-wrap: balance;
+}
+
+/* The signature writes itself in once on load, and again on hover. */
+.signature path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sign 1.4s var(--ease-smooth) 0.2s both;
+}
+.group:hover .signature path {
+  animation: resign 1.1s var(--ease-smooth) both;
+}
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes resign {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  40% {
+    stroke-dashoffset: -1;
+  }
+  40.01% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
 }

@@ -7,12 +7,7 @@ useful in complex, regulated environments.`;
 export const blurbWithLink = (
   <>
     I'm an AI Engineering Team Lead at{" "}
-    <a
-      href="https://hub24.com.au"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-300 hover:underline"
-    >
+    <a href="https://hub24.com.au" target="_blank" rel="noopener noreferrer" className="link">
       HUB24
     </a>
     , one of Australia's largest wealth platforms. I hold degrees in both Computer Science and Law
