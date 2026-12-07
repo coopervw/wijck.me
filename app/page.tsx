@@ -5,7 +5,7 @@ import { blurb, blurbWithLink } from "app/components/blurb";
 export const metadata = {
   title: "Home | Cooper van Wijck", // This will use the template to become "Home | Cooper van Wijck"
   description:
-    "The personal website of Cooper van Wijck, AI Engineer and Team Lead at HUB24. Explore insights on AI, technology, and practical solutions at the intersection of law and innovation.",
+    "The personal website of Cooper van Wijck, AI Engineering Team Lead at HUB24. Explore insights on AI, technology, and practical solutions at the intersection of law and innovation.",
 };
 
 export default function Page() {
