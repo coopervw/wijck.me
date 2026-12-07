@@ -1,5 +1,6 @@
 import { IoIosMailOpen, IoLogoRss } from "react-icons/io";
 import { SiGithub } from "react-icons/si";
+import { Clocks } from "./clocks";
 
 // Simple Icons dropped the LinkedIn mark at LinkedIn's request, so no icon
 // library ships it any more. This is the same path the site has always used.
@@ -51,14 +52,7 @@ export default function Footer() {
     <footer className="mt-auto">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-10 sm:flex-row sm:justify-between">
         <p className="order-2 font-mono text-xs text-neutral-400 sm:order-1">
-          <span className="sr-only">Sydney and London.</span>
-          {/* Sydney, and every few seconds London rolls up in its place. */}
-          <span aria-hidden="true" className="places">
-            <span>Sydney.</span>
-            <span>London.</span>
-            <span>Sydney.</span>
-          </span>{" "}
-          Self-hosted on a Mac mini.
+          <Clocks /> Self-hosted on a Mac mini.
         </p>
         <ul className="order-1 -mx-2 flex items-center text-neutral-400 sm:order-2">
           {links.map(({ href, label, hover, icon }) => (

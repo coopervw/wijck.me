@@ -326,35 +326,6 @@ h3 {
   stroke-dashoffset: 0;
 }
 
-/* Footer: "Sydney." rolls over to "London." and back, every few seconds. */
-.places {
-  display: inline-grid;
-  height: 1lh;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-.places > span {
-  animation: places 7s var(--ease-smooth) infinite;
-}
-@keyframes places {
-  0%,
-  40% {
-    transform: translateY(0);
-  }
-  50%,
-  90% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(-200%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .places > span {
-    animation: none;
-  }
-}
-
 /* The prompt cursor after the typed name: solid while typing, then blinking. */
 .prompt-cursor {
   display: inline-block;
