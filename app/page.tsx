@@ -31,6 +31,14 @@ export default function Page() {
         <p className="mt-10 max-w-2xl text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
           {blurbWithLink}
         </p>
+        <a
+          href="mailto:cooper@vanwijck.me"
+          className="group transition-interactive mt-6 inline-flex items-center gap-1 text-xl"
+        >
+          <span className="text-accent">Say hello</span>
+          <span className="ml-2 text-neutral-400 dark:text-neutral-500">cooper@vanwijck.me</span>
+          <Arrow className="text-accent" />
+        </a>
       </section>
 
       <section className="pb-24">
