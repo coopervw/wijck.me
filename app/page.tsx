@@ -31,14 +31,26 @@ export default function Page() {
         <p className="mt-10 max-w-2xl text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
           {blurbWithLink}
         </p>
-        <a
-          href="mailto:cooper@vanwijck.me"
-          className="group transition-interactive mt-6 inline-flex items-center gap-1 text-xl"
-        >
-          <span className="text-accent">Say hello</span>
-          <span className="ml-2 text-neutral-400 dark:text-neutral-500">cooper@vanwijck.me</span>
-          <Arrow className="text-accent" />
-        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href="mailto:cooper@vanwijck.me"
+            className="transition-interactive inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-lg font-medium text-white hover:bg-accent active:scale-[0.98] dark:bg-white dark:text-neutral-900 dark:hover:bg-accent dark:hover:text-white"
+          >
+            Say hello
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="size-4">
+              <path
+                d="M3 8h9M8.5 4l4 4-4 4"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+          <span className="text-lg text-neutral-400 select-all dark:text-neutral-500">
+            cooper@vanwijck.me
+          </span>
+        </div>
       </section>
 
       <section className="pb-24">
