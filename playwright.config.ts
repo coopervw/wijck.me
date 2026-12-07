@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Smoke tests against a production build (`next build && next start`).
+ * Smoke tests against the production build, served from the standalone output
+ * the same way the Docker image runs it (see scripts/start-standalone.mjs).
  *
  *   pnpm test:e2e                                  build, start on :3123, test
  *   BASE_URL=http://localhost:6530 pnpm test:e2e   test an already-running server
@@ -30,7 +31,8 @@ export default defineConfig({
     ? undefined
     : {
         // CI builds in an earlier step and sets E2E_SKIP_BUILD to reuse it.
-        command: `${process.env.E2E_SKIP_BUILD ? "" : "pnpm build && "}pnpm start --port ${port}`,
+        command: `${process.env.E2E_SKIP_BUILD ? "" : "pnpm build && "}pnpm start:standalone`,
+        env: { PORT: String(port) },
         url: `http://localhost:${port}`,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
