@@ -8,8 +8,8 @@ const lines = [
 ];
 
 /**
- * Ink-blue panel, the name in Kyoto Extrabold Italic, and a sheet of quote
- * paper tilted in 3D that the name runs behind. The paper settles flat on
+ * Quotebook's own stone and ink, with the Shadeco ring orange. The name is in
+ * Kyoto Extrabold Italic, and a sheet of quote paper tilted in 3D that the name runs behind. The paper settles flat on
  * hover, like it's being picked up.
  */
 export function QuotebookHero({ project }: { project: Project }) {
@@ -25,7 +25,7 @@ export function QuotebookHero({ project }: { project: Project }) {
       </h1>
 
       <div
-        className="relative z-10 mx-auto -mt-[11vw] mb-0 w-[min(32rem,92%)] origin-bottom rounded-t-xl bg-white p-6 pb-12 text-black shadow-[0_40px_80px_-20px_rgba(0,0,30,0.55)] transition-[rotate,translate,transform] duration-[900ms] ease-out-soft [transform:rotateX(28deg)_rotateZ(-7deg)_translateY(1rem)] group-hover:[transform:rotateX(8deg)_rotateZ(-2deg)_translateY(-0.5rem)] sm:p-8 sm:pb-14 md:-mt-[13rem] md:mr-4 md:ml-auto"
+        className="relative z-10 mx-auto -mt-[11vw] mb-0 w-[min(32rem,92%)] origin-bottom rounded-t-xl bg-white p-6 pb-12 text-black shadow-[0_40px_80px_-24px_rgba(24,22,20,0.35)] ring-1 ring-black/5 transition-[rotate,translate,transform] duration-[900ms] ease-out-soft [transform:rotateX(28deg)_rotateZ(-7deg)_translateY(1rem)] group-hover:[transform:rotateX(8deg)_rotateZ(-2deg)_translateY(-0.5rem)] sm:p-8 sm:pb-14 md:-mt-[13rem] md:mr-4 md:ml-auto"
         aria-hidden="true"
       >
         <div className="flex items-baseline justify-between">

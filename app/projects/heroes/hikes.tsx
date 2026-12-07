@@ -11,9 +11,9 @@ const profile = [
 ];
 
 /**
- * Eucalypt panel, the name in Neue Gstaad Compressed, and contour lines that
- * cross it. The top layer of lines uses `difference` blending, so they flip
- * colour where they pass over the letters: the map and the type are one.
+ * The Hikes app's sage palette, the name in Neue Gstaad Compressed, and contour
+ * lines that cross it. The top layer of lines is drawn in the page colour, so
+ * they cut through the letters like a map printed over the type.
  */
 export function HikesHero({ project }: { project: Project }) {
   const step = W / (profile.length - 1);
@@ -23,7 +23,7 @@ export function HikesHero({ project }: { project: Project }) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 -z-10 size-full text-(--fg) opacity-25 transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-105"
+        className="absolute inset-0 -z-10 size-full text-(--fg) opacity-15 transition-[scale] duration-[2000ms] ease-out-soft group-hover:scale-105"
         aria-hidden="true"
       >
         {lines.map((d, i) => (
@@ -50,7 +50,7 @@ export function HikesHero({ project }: { project: Project }) {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 size-full text-white mix-blend-difference"
+          className="pointer-events-none absolute inset-0 size-full text-(--bg)"
           aria-hidden="true"
         >
           {lines
@@ -62,7 +62,7 @@ export function HikesHero({ project }: { project: Project }) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.1}
-                opacity={0.55}
+                opacity={0.8}
               />
             ))}
         </svg>
@@ -79,7 +79,7 @@ export function HikesHero({ project }: { project: Project }) {
           <path
             d={profilePath}
             fill="none"
-            stroke="var(--pa)"
+            stroke="#b5793b"
             strokeWidth={2}
             vectorEffect="non-scaling-stroke"
           />

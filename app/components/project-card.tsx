@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.name}
         </h3>
         <p className="mt-3 text-lg opacity-80">{project.tagline}</p>
-        <span className="transition-interactive mt-6 inline-flex items-center gap-1.5 rounded-full bg-(--fg) py-1.5 pr-3 pl-4 text-sm text-(--bg) group-hover:bg-(--pa) group-hover:text-black">
+        <span className="transition-interactive mt-6 inline-flex items-center gap-1.5 rounded-full bg-(--fg) py-1.5 pr-3 pl-4 text-sm text-(--bg) group-hover:bg-(--pa) group-hover:text-(--bg)">
           Take a look
           <Arrow />
         </span>
