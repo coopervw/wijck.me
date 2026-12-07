@@ -1,10 +1,17 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { MDXRemote } from 'next-mdx-remote-client/rsc'
+import Image, { type ImageProps } from 'next/image'
+import { MDXRemote, type MDXComponents, type MDXRemoteProps } from 'next-mdx-remote-client/rsc'
 import { highlight } from 'sugar-high'
-import React from 'react'
+import React, { type ComponentPropsWithoutRef, type ReactNode } from 'react'
 
-function Table({ data }) {
+type TableProps = {
+  data: {
+    headers: ReactNode[]
+    rows: ReactNode[][]
+  }
+}
+
+function Table({ data }: TableProps) {
   let headers = data.headers.map((header, index) => (
     <th key={index}>{header}</th>
   ))
@@ -26,8 +33,8 @@ function Table({ data }) {
   )
 }
 
-function CustomLink(props) {
-  let href = props.href
+function CustomLink(props: ComponentPropsWithoutRef<'a'>) {
+  let href = props.href ?? ''
 
   if (href.startsWith('/')) {
     return (
@@ -44,16 +51,30 @@ function CustomLink(props) {
   return <a target="_blank" rel="noopener noreferrer" {...props} />
 }
 
-function RoundedImage(props) {
-  return <Image alt={props.alt} className="rounded-lg" {...props} />
+function RoundedImage(props: ImageProps) {
+  return <Image className="rounded-lg" {...props} alt={props.alt} />
 }
 
-function Code({ children, ...props }) {
-  let codeHTML = highlight(children)
+function Code({ children, ...props }: ComponentPropsWithoutRef<'code'>) {
+  let codeHTML = highlight(textContent(children))
   return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
 }
 
-function slugify(str) {
+/** The plain text inside a React node, e.g. a heading that contains `code`. */
+function textContent(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node)
+  }
+  if (Array.isArray(node)) {
+    return node.map(textContent).join('')
+  }
+  if (React.isValidElement<{ children?: ReactNode }>(node)) {
+    return textContent(node.props.children)
+  }
+  return ''
+}
+
+export function slugify(str: string) {
   return str
     .toString()
     .toLowerCase()
@@ -64,9 +85,9 @@ function slugify(str) {
     .replace(/\-\-+/g, '-') // Replace multiple - with single -
 }
 
-function createHeading(level) {
-  const Heading = ({ children }) => {
-    let slug = slugify(children)
+function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
+  const Heading = ({ children }: { children?: ReactNode }) => {
+    let slug = slugify(textContent(children))
     return React.createElement(
       `h${level}`,
       { id: slug },
@@ -86,7 +107,7 @@ function createHeading(level) {
   return Heading
 }
 
-let components = {
+let components: MDXComponents = {
   h1: createHeading(1),
   h2: createHeading(2),
   h3: createHeading(3),
@@ -99,7 +120,7 @@ let components = {
   Table,
 }
 
-export function CustomMDX(props) {
+export function CustomMDX(props: MDXRemoteProps) {
   return (
     <MDXRemote
       {...props}

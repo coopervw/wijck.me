@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
 import { formatDate, getBlogPost, getBlogPosts } from 'app/blog/utils'
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata | undefined> {
   let { slug } = await params
   let post = getBlogPost(slug)
   if (!post) {
@@ -68,6 +69,7 @@ export default async function Blog({ params }: Props) {
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
+          // Escape < so frontmatter can never close the script tag early.
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
@@ -84,7 +86,7 @@ export default async function Blog({ params }: Props) {
               name: 'Cooper van Wijck',
               url: baseUrl,
             },
-          }),
+          }).replace(/</g, '\\u003c'),
         }}
       />
       <h1 className="title font-semibold text-2xl tracking-tighter">

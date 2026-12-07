@@ -1,36 +1,13 @@
-import { baseUrl } from 'app/sitemap'
 import { getBlogPosts } from 'app/blog/utils'
+import { buildRssFeed } from './feed'
 
-export async function GET() {
-  let allBlogs = getBlogPosts()
+// Posts only change on deploy, so render the feed once at build time.
+export const dynamic = 'force-static'
 
-  const itemsXml = allBlogs
-    .map(
-      (post) =>
-        `<item>
-          <title>${post.metadata.title}</title>
-          <link>${baseUrl}/blog/${post.slug}</link>
-          <description>${post.metadata.summary || ''}</description>
-          <pubDate>${new Date(
-            post.metadata.publishedAt
-          ).toUTCString()}</pubDate>
-        </item>`
-    )
-    .join('\n')
-
-  const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
-  <rss version="2.0">
-    <channel>
-        <title>Cooper van Wijck</title>
-        <link>${baseUrl}</link>
-        <description>Writing by Cooper van Wijck on AI, engineering, law and the things I build.</description>
-        ${itemsXml}
-    </channel>
-  </rss>`
-
-  return new Response(rssFeed, {
+export function GET() {
+  return new Response(buildRssFeed(getBlogPosts()), {
     headers: {
-      'Content-Type': 'text/xml',
+      'Content-Type': 'text/xml; charset=utf-8',
     },
   })
 }

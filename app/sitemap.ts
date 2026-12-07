@@ -1,8 +1,9 @@
+import type { MetadataRoute } from 'next'
 import { getBlogPosts } from 'app/blog/utils'
 
 export const baseUrl = 'https://wijck.me'
 
-export default async function sitemap() {
+export default function sitemap(): MetadataRoute.Sitemap {
   let blogs = getBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.metadata.publishedAt,

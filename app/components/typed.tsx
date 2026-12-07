@@ -1,10 +1,10 @@
 'use client';
 
-import React, { ReactNode, useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import TypeIt from 'typeit-react';
 
 interface TypeItComponentProps {
-  children: ReactNode;
+  children: string;
   speed?: number;
   className?: string;
 }
@@ -19,7 +19,7 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({ children, speed = 50,
       tempDiv.style.visibility = 'hidden';
       tempDiv.style.position = 'absolute';
       tempDiv.style.width = `${containerRef.current.clientWidth}px`;
-      tempDiv.innerHTML = children as string;
+      tempDiv.textContent = children;
       document.body.appendChild(tempDiv);
 
       const height = tempDiv.clientHeight;
@@ -37,7 +37,7 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({ children, speed = 50,
       >
         <TypeIt
             options={{
-              strings: [children as string],
+              strings: [children],
               speed: speed,
               waitUntilVisible: true,
               lifeLike: true,

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: '404',
+  title: 'Page not found',
   description: 'Page not found.',
 }
 
