@@ -19,31 +19,32 @@ function LinkedInIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-// Each icon eases to its own colour, as the old footer did.
+// Each icon eases to its own colour, as the old footer did. Sizes differ so
+// the drawn marks match (~19px); the mail and RSS glyphs carry inner padding.
 const links = [
   {
     href: "https://www.linkedin.com/in/cooper-van-wijck/",
     label: "LinkedIn",
     hover: "hover:text-[#0a66c2]",
-    icon: <LinkedInIcon size={20} />,
+    icon: <LinkedInIcon size={19} />,
   },
   {
     href: "https://github.com/coopervw",
     label: "GitHub",
     hover: "hover:text-[#2da44e]",
-    icon: <SiGithub size={20} aria-hidden="true" />,
+    icon: <SiGithub size={19} aria-hidden="true" />,
   },
   {
     href: "mailto:cooper@vanwijck.me",
     label: "Email",
     hover: "hover:text-[#ff3b30]",
-    icon: <IoIosMail size={22} aria-hidden="true" />,
+    icon: <IoIosMail size={27} aria-hidden="true" />,
   },
   {
     href: "/rss",
     label: "RSS",
     hover: "hover:text-[#ff9500]",
-    icon: <IoLogoRss size={20} aria-hidden="true" />,
+    icon: <IoLogoRss size={25} aria-hidden="true" />,
   },
 ];
 
