@@ -9,3 +9,5 @@ README.md
 coverage
 playwright-report
 test-results
+.env
+.env.*

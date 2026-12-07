@@ -51,7 +51,7 @@ export function SayHello() {
     <div className="mt-8 inline-flex max-w-full items-center rounded-full border border-neutral-200 p-1 text-base dark:border-neutral-800 sm:text-lg">
       <a
         href={`mailto:${email}`}
-        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-900 px-4 py-2.5 sm:px-5 font-medium text-white transition-[background-color,color,scale] duration-200 hover:bg-accent active:scale-[0.97] dark:bg-white dark:text-neutral-900 dark:hover:bg-accent dark:hover:text-white"
+        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-900 px-4 py-2.5 sm:px-5 font-medium text-white transition-[background-color,color,scale] duration-200 hover:bg-accent active:scale-[0.97] dark:bg-white dark:text-neutral-900 dark:hover:bg-accent dark:hover:text-black"
       >
         Say hello
         <Icon d={icon.arrow} />
@@ -68,7 +68,7 @@ export function SayHello() {
         <span className="grid shrink-0 place-items-center">
           <Icon
             d={icon.copy}
-            className={`col-start-1 row-start-1 transition-[opacity,scale] duration-200 ease-out-soft ${copied ? "scale-50 opacity-0" : "opacity-50 group-hover:opacity-100"}`}
+            className={`col-start-1 row-start-1 transition-[opacity,scale] duration-200 ease-out-soft ${copied ? "scale-50 opacity-0" : ""}`}
           />
           <svg
             viewBox="0 0 16 16"

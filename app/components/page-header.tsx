@@ -13,7 +13,9 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
       <h1 className="-ml-[0.07em] pb-[0.2em] font-display text-[clamp(3.5rem,16vw,8rem)] leading-[0.9] tracking-tight">
         {title}
       </h1>
-      {children ? <p className="mt-4 font-mono text-sm text-neutral-500">{children}</p> : null}
+      {children ? (
+        <p className="mt-4 font-mono text-sm text-neutral-500 dark:text-neutral-400">{children}</p>
+      ) : null}
     </header>
   );
 }

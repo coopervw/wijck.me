@@ -134,17 +134,23 @@
 :root {
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
-  --sh-sign: #8996a3;
+  --sh-sign: #66717d; /* the light values here all reach 4.5:1 on the code block */
   --sh-string: #007f7a;
   --sh-keyword: #e02518;
-  --sh-comment: #a19595;
+  --sh-comment: #7a6e6e; /* 4.6:1 on the code block */
   --sh-jsxliterals: #6266d1;
-  --sh-property: #e25a1c;
-  --sh-entity: #e25a1c;
+  --sh-property: #c2410c;
+  --sh-entity: #c2410c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* #0a50ff is 3.6:1 on black; this lighter blue is 5.8:1, so links pass. */
+    --accent: #4d7fff;
+    --sh-comment: #a19595;
+    --sh-sign: #8996a3;
+    --sh-property: #e25a1c;
+    --sh-entity: #e25a1c;
     --sh-class: #4c97f8;
     --sh-identifier: white;
     --sh-keyword: #f47067;
@@ -160,14 +166,20 @@ html {
 }
 
 /*
- * Keyboard focus: one ring for every link, instead of the browser default on
+ * Keyboard focus: one ring for every link and control, instead of the browser default on
  * some and nothing consistent on others. An outline rather than a box-shadow
  * ring so it never fights an element's own shadow, and browsers only draw it
  * for :focus-visible (keyboard), never on click. In the base layer, so a
  * component with its own focus style (the nav pills) still wins.
  */
 @layer base {
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -212,7 +224,7 @@ html {
 }
 
 .prose .anchor:after {
-  @apply text-neutral-300 dark:text-neutral-700;
+  @apply text-neutral-500 dark:text-neutral-400;
   content: "#";
 }
 

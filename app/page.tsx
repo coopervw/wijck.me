@@ -7,6 +7,7 @@ import { ProjectCard } from "app/components/project-card";
 import { SayHello } from "app/components/say-hello";
 import { TypedText } from "app/components/typed";
 import { jobTitle, ogImageUrl, pageMetadata, siteGraph, siteOwner } from "app/lib/metadata";
+import { preloadFonts } from "app/lib/preload-fonts";
 import { projects } from "app/projects/data";
 import Link from "next/link";
 
@@ -19,6 +20,8 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
+  // The typed name in the hero.
+  preloadFonts("PPAir-MediumMono.woff2");
   return (
     <>
       <JsonLd data={siteGraph} />
@@ -43,7 +46,7 @@ export default function Page() {
           <h2 className="text-3xl font-medium tracking-tight">Things I&apos;ve built</h2>
           <Link
             href="/projects"
-            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 hover:text-accent"
+            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 dark:text-neutral-400 hover:text-accent"
           >
             All projects <Arrow />
           </Link>
@@ -60,7 +63,7 @@ export default function Page() {
           <h2 className="text-3xl font-medium tracking-tight">Blog</h2>
           <Link
             href="/blog"
-            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 hover:text-accent"
+            className="group transition-interactive inline-flex items-center gap-1 text-neutral-500 dark:text-neutral-400 hover:text-accent"
           >
             Everything <Arrow />
           </Link>

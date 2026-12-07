@@ -9,17 +9,17 @@ import type { CSSProperties } from "react";
  * without the type. On hover it lifts, its shadow eases in and the art moves.
  */
 export function ProjectCard({ project }: { project: Project }) {
-  const { bg, fg, accent, display } = project.theme;
+  const { bg, fg, ink, accent, display } = project.theme;
   return (
     <Link
       href={`/projects/${project.slug}`}
-      style={{ "--bg": bg, "--fg": fg, "--pa": accent } as CSSProperties}
+      style={{ "--bg": bg, "--fg": fg, "--ink": ink, "--pa": accent } as CSSProperties}
       className="group pressable relative isolate flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl bg-(--bg) p-6 text-(--fg) shadow-[0_0_0_rgba(0,0,0,0)] transition-[translate,box-shadow,scale] duration-slower ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] sm:p-7"
     >
       <div className="absolute inset-0 -z-10">
         <CardArt project={project} />
       </div>
-      <div className="relative flex items-center justify-between gap-4 font-mono text-xs opacity-70">
+      <div className="relative flex items-center justify-between gap-4 font-mono text-xs text-(--ink)">
         <span>{project.year}</span>
         <span>{project.status}</span>
       </div>
@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
         >
           {project.name}
         </h3>
-        <p className="mt-3 text-lg opacity-80">{project.tagline}</p>
+        <p className="mt-3 text-lg text-(--ink)">{project.tagline}</p>
       </div>
       <PointerVars />
     </Link>

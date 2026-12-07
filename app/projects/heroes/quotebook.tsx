@@ -10,7 +10,7 @@ import { QuoteTotals } from "./quote-totals";
 export function QuotebookHero({ project }: { project: Project }) {
   return (
     <section className="group relative isolate overflow-hidden rounded-[2rem] bg-(--bg) px-6 pt-10 pb-0 text-(--fg) [perspective:1400px] sm:px-10 sm:pt-14">
-      <p className="font-mono text-sm opacity-70">
+      <p className="font-mono text-sm text-(--ink)">
         {project.year} · {project.status}
       </p>
       <h1 className="relative z-0 mt-2 font-serif text-[clamp(4.5rem,21vw,17rem)] leading-[0.85] font-extrabold tracking-[-0.03em] italic">

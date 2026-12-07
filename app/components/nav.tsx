@@ -51,7 +51,7 @@ export function Navbar() {
         >
           <Signature className="h-6 w-auto sm:h-7" />
           <PenDivider className="hidden h-5 w-auto text-neutral-300 sm:block dark:text-neutral-700" />
-          <span className="hidden font-bit text-2xl leading-none tracking-tight text-neutral-500 transition-interactive group-hover:text-accent sm:inline">
+          <span className="hidden font-bit text-2xl leading-none tracking-tight text-neutral-600 transition-interactive dark:text-neutral-400 group-hover:text-accent sm:inline">
             wijck.me
           </span>
         </Link>
@@ -85,7 +85,9 @@ export function Navbar() {
                   onBlur={() => setHovered(null)}
                   aria-current={isActive ? "page" : undefined}
                   className={`pressable transition-interactive relative block rounded-full px-2.5 py-1.5 sm:px-3.5 ${
-                    isActive || hovered === href ? "text-black dark:text-white" : "text-neutral-500"
+                    isActive || hovered === href
+                      ? "text-black dark:text-white"
+                      : "text-neutral-600 dark:text-neutral-400"
                   }`}
                 >
                   {name}

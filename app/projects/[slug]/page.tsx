@@ -37,7 +37,7 @@ export default async function Page({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const Hero = heroes[project.slug];
-  const { bg, fg, accent, link } = project.theme;
+  const { bg, fg, ink, accent, link } = project.theme;
 
   const writeUps = getBlogPosts()
     .filter((post) => post.metadata.project === project.slug)
@@ -47,7 +47,9 @@ export default async function Page({ params }: Props) {
     // The project's colours, and its accent stands in for the site's here.
     <article
       className="-mx-2 sm:mx-0"
-      style={{ "--bg": bg, "--fg": fg, "--pa": accent, "--accent": link } as CSSProperties}
+      style={
+        { "--bg": bg, "--fg": fg, "--ink": ink, "--pa": accent, "--accent": link } as CSSProperties
+      }
     >
       {/* The product bit. */}
       {Hero ? <Hero project={project} /> : null}
@@ -55,7 +57,7 @@ export default async function Page({ params }: Props) {
       <section className="mx-2 py-20 sm:mx-0 sm:py-28">
         <p className="max-w-4xl text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.1] font-medium tracking-tight">
           {project.tagline}{" "}
-          <span className="text-neutral-400 dark:text-neutral-500">{project.summary}</span>
+          <span className="text-neutral-500 dark:text-neutral-400">{project.summary}</span>
         </p>
       </section>
 
@@ -71,7 +73,7 @@ export default async function Page({ params }: Props) {
               key={spec.label}
               className="grid gap-1 border-b border-black/10 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6 dark:border-white/10"
             >
-              <dt className="text-neutral-500">{spec.label}</dt>
+              <dt className="text-neutral-500 dark:text-neutral-400">{spec.label}</dt>
               <dd className="font-mono">{spec.value}</dd>
             </div>
           ))}
@@ -84,7 +86,9 @@ export default async function Page({ params }: Props) {
         {writeUps.length > 0 ? (
           <BlogPosts posts={writeUps} />
         ) : (
-          <p className="font-serif text-3xl text-neutral-400 italic">Coming soon.</p>
+          <p className="font-serif text-3xl text-neutral-500 dark:text-neutral-400 italic">
+            Coming soon.
+          </p>
         )}
       </section>
     </article>

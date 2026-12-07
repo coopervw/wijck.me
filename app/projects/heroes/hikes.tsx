@@ -39,7 +39,7 @@ export function HikesHero({ project }: { project: Project }) {
       </svg>
 
       <div className="relative px-6 pt-10 sm:px-10 sm:pt-14">
-        <div className="flex justify-between font-mono text-sm opacity-70">
+        <div className="flex justify-between font-mono text-sm text-(--ink)">
           <span>
             {project.year} · {project.status}
           </span>
@@ -85,7 +85,7 @@ export function HikesHero({ project }: { project: Project }) {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <div className="mt-2 flex justify-between font-mono text-xs opacity-70">
+        <div className="mt-2 flex justify-between font-mono text-xs text-(--ink)">
           <span>0 km</span>
           <span>Elevation, a big day out</span>
           <span>18 km</span>

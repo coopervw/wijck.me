@@ -26,7 +26,7 @@ export default function Page() {
           href="https://nownownow.com/about"
           title="What's a now page?"
           aria-label="What's a now page?"
-          className="transition-interactive ml-0.5 align-super font-pixel text-[0.7em] text-neutral-300 hover:text-accent dark:text-neutral-700"
+          className="transition-interactive ml-0.5 align-super font-pixel text-[0.7em] text-neutral-500 dark:text-neutral-400 hover:text-accent"
         >
           *
         </a>

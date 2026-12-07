@@ -5,7 +5,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install dev build start typecheck lint fmt test test-e2e test-docker \
-        check ci up down logs
+        check ci up invalidate down logs
 
 help: ## List all targets
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage: make \033[36m<target>\033[0m\n\n"} \
@@ -55,8 +55,12 @@ ci: check build ## Everything CI runs: check, build, then smoke tests on that bu
 
 # ── Docker (as deployed on the Mac mini, behind Caddy) ───────────────────────
 
-up: ## Build the image and start the container on 127.0.0.1:6530 (needs the external "caddy" network)
+up: ## Build and start the container on 127.0.0.1:6530 (needs the "caddy" network), then refresh Cloudflare
 	docker compose up --build -d
+	./scripts/invalidate-cloudflare.sh
+
+invalidate: ## Mark Cloudflare's cached pages stale so visitors get the current build
+	./scripts/invalidate-cloudflare.sh
 
 down: ## Stop and remove the container
 	docker compose down

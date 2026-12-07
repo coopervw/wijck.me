@@ -42,7 +42,7 @@ export default function Page() {
               {group.items.map((item) => (
                 <div key={item.name} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
                   <dt className="font-medium">{item.name}</dt>
-                  <dd className="text-neutral-500">{item.note}</dd>
+                  <dd className="text-neutral-500 dark:text-neutral-400">{item.note}</dd>
                 </div>
               ))}
             </dl>

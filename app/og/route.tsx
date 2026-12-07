@@ -41,6 +41,12 @@ const projectFace: Record<string, { family: string; style?: "italic"; size: numb
   meshbox: { family: "Bit", size: 260 },
 };
 
+// The card for a given URL never changes between deploys, and deploys
+// invalidate Cloudflare's copy, so browsers and the edge can keep it a day.
+const cacheHeaders = {
+  "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+};
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
   // Cap the length so the endpoint can't be used to render arbitrary essays.
@@ -77,7 +83,7 @@ export async function GET(request: Request) {
           <div tw="mt-6 text-5xl opacity-80">{project.tagline}</div>
         </div>
       </div>,
-      { ...OG_IMAGE_SIZE, fonts },
+      { ...OG_IMAGE_SIZE, fonts, headers: cacheHeaders },
     );
   }
 
@@ -113,6 +119,6 @@ export async function GET(request: Request) {
         </div>
       </div>
     </div>,
-    { ...OG_IMAGE_SIZE, fonts },
+    { ...OG_IMAGE_SIZE, fonts, headers: cacheHeaders },
   );
 }

@@ -70,7 +70,7 @@ export default async function Blog({ params }: Props) {
         <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] font-medium tracking-tight">
           {post.metadata.title}
         </h1>
-        <p className="mt-4 font-mono text-sm text-neutral-500">
+        <p className="mt-4 font-mono text-sm text-neutral-500 dark:text-neutral-400">
           {formatDate(post.metadata.publishedAt)} · Cooper van Wijck
         </p>
       </header>

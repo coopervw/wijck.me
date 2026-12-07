@@ -4,7 +4,7 @@ import Link from "next/link";
 /** A plain index of posts: date in mono, title in the voice face. */
 export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
   if (posts.length === 0) {
-    return <p className="text-neutral-500">Nothing here yet.</p>;
+    return <p className="text-neutral-500 dark:text-neutral-400">Nothing here yet.</p>;
   }
 
   return (
@@ -17,7 +17,7 @@ export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
           >
             <time
               dateTime={post.metadata.publishedAt}
-              className="font-mono text-sm text-neutral-500 tabular-nums"
+              className="font-mono text-sm text-neutral-500 dark:text-neutral-400 tabular-nums"
             >
               {formatDate(post.metadata.publishedAt, false)}
             </time>
@@ -25,10 +25,12 @@ export function BlogPosts({ posts = getBlogPosts() }: { posts?: Post[] }) {
               <span className="transition-interactive block text-xl font-medium tracking-tight group-hover:text-accent">
                 {post.metadata.title}
               </span>
-              <span className="mt-1 block text-neutral-500">{post.metadata.summary}</span>
+              <span className="mt-1 block text-neutral-500 dark:text-neutral-400">
+                {post.metadata.summary}
+              </span>
             </span>
             {post.metadata.series ? (
-              <span className="font-mono text-xs text-neutral-500">
+              <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
                 {post.metadata.series}
                 {post.metadata.part ? `, part ${post.metadata.part}` : ""}
               </span>

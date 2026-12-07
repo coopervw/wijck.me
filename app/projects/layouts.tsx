@@ -39,7 +39,7 @@ function Bento({ project }: { project: Project }) {
             {stat.value}
           </span>
           <span
-            className={`mt-4 font-mono text-sm ${i === 0 ? "text-(--fg)" : "text-neutral-500"}`}
+            className={`mt-4 font-mono text-sm ${i === 0 ? "text-(--fg)" : "text-neutral-600 dark:text-neutral-400"}`}
           >
             {stat.label}
           </span>
@@ -71,7 +71,9 @@ function Sheet({ project }: { project: Project }) {
             key={feature.title}
             className="grid grid-cols-[3rem_1fr] gap-4 border-b border-black/15 py-6 dark:border-white/15"
           >
-            <span className="font-mono text-sm text-(--pa)">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-sm text-(--accent) dark:text-(--pa)">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <div>
               <h3 className="text-2xl leading-tight font-medium tracking-tight">{feature.title}</h3>
               <p className="mt-2 text-lg text-neutral-600 dark:text-neutral-400">{feature.body}</p>

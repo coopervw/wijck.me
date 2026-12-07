@@ -18,7 +18,8 @@ export type Project = {
   specs: Spec[];
   /** Each project has its own colours and display face; see the heroes. */
   /** `link` is the colour links and hovers take on the project page. */
-  theme: { bg: string; fg: string; accent: string; link: string; display: string };
+  /** `ink` is for small type on `bg` (dates, status, taglines): at least 4.5:1. */
+  theme: { bg: string; fg: string; ink: string; accent: string; link: string; display: string };
   /**
    * How the feature section is laid out, so each page has its own shape:
    * numbered steps, a bento of big numbers, or a ruled spec sheet.
@@ -42,6 +43,7 @@ export const projects: Project[] = [
     theme: {
       bg: "#f76006",
       fg: "#ffffff",
+      ink: "#1b1a18", // white is 3.2:1 on this orange; the app's own ink is 5.4:1
       accent: "#1b1a18",
       link: "#c84d04",
       display: "font-serif italic font-extrabold",
@@ -80,6 +82,7 @@ export const projects: Project[] = [
     theme: {
       bg: "#4a664b",
       fg: "#f4f8f1",
+      ink: "#dae2d8", // fg softened, as the old opacity-70 was, but kept at 4.8:1
       accent: "#dde7d8",
       link: "#4a664b",
       display: "font-display-compressed",
@@ -124,6 +127,7 @@ export const projects: Project[] = [
     theme: {
       bg: "#0b0b0b",
       fg: "#ffffff",
+      ink: "#b6b6b6", // fg at 70%, as before: 9.7:1
       accent: "#8a5cff",
       link: "#6236ff",
       display: "font-bit",
