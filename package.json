@@ -1,28 +1,30 @@
 {
   "private": true,
   "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
   },
   "dependencies": {
-    "@icons-pack/react-simple-icons": "^9.6.0",
-    "@tailwindcss/postcss": "4.0.0-alpha.13",
-    "@types/node": "20.11.17",
-    "@types/react": "18.2.55",
-    "@types/react-dom": "18.2.19",
-    "geist": "1.2.2",
-    "lucide-react": "^0.417.0",
-    "next": "16.2.6",
-    "next-mdx-remote": "^4.4.1",
-    "postcss": "^8.4.40",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "react-icons": "^5.2.1",
-    "sugar-high": "^0.6.1",
-    "tailwindcss": "4.0.0-alpha.13",
-    "typeit-react": "^2.7.2",
-    "typescript": "6.0.3"
+    "next": "16.5.0",
+    "next-mdx-remote-client": "2.1.14",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0",
+    "sugar-high": "2.7.0",
+    "typeit-react": "2.7.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
   }
 }

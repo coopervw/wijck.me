@@ -1,7 +1,33 @@
 @import 'tailwindcss';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+/*
+ * Pin the palette shades this site uses to the hex values Tailwind 4.0 alpha
+ * shipped (the v3 palette). Tailwind 4 stable moved to OKLCH, which renders
+ * noticeably more saturated on wide-gamut screens. The redesign can drop this.
+ */
+@theme {
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-green-300: #86efac;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-red-400: #f87171;
+}
 
 ::selection {
   background-color: #47a3f3;

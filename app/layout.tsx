@@ -1,14 +1,12 @@
 import "./global.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
 import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
 import { baseUrl } from "./sitemap";
 import { blurb } from "./components/blurb";
 
 const inter = Inter({ subsets: ["latin"] });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -55,7 +53,7 @@ export default function RootLayout({
     >
       <body className="antialiased flex flex-col min-h-screen max-w-5xl mx-auto px-4">
         <Navbar />
-        <main className="flex-grow mt-4 mb-8">{children}</main>
+        <main className="grow mt-4 mb-8">{children}</main>
         <Footer />
       </body>
     </html>

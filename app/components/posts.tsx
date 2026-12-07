@@ -32,7 +32,7 @@ export function BlogPosts() {
                     className="group block"
                     href={`/blog/${post.slug}`}
                 >
-                  <div className="rounded-md shadow-sm bg-gray-100 dark:bg-gray-800 overflow-hidden transition-transform duration-300 group-hover:scale-103">
+                  <div className="rounded-md shadow-xs bg-gray-100 dark:bg-gray-800 overflow-hidden transition-transform duration-300 group-hover:scale-103">
                     <div className="relative w-full pt-[75%]">
                       {post.metadata.image ? (
                           <Image
