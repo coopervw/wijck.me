@@ -44,6 +44,17 @@ test("home page renders the intro and the blog list", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("the name is shown straight away instead of being typed out", async ({ page }) => {
+    await page.goto("/");
+    const intro = page.locator("h1 + div");
+    await expect(intro).toHaveText("Cooper.");
+    await expect(intro.locator("[data-typeit-id]")).toHaveCount(0);
+  });
+});
+
 test("every post in the sitemap returns 200 and has a heading", async ({ page, request }) => {
   const errors = trackErrors(page);
 

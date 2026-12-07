@@ -62,6 +62,40 @@ html {
   min-width: 360px;
 }
 
+/*
+ * Keyboard focus: one ring for every link, instead of the browser default on
+ * some and nothing consistent on others. An outline rather than a box-shadow
+ * ring so it never fights an element's own shadow, and browsers only draw it
+ * for :focus-visible (keyboard), never on click. In the base layer, so a
+ * component with its own focus style (the nav pills) still wins.
+ */
+@layer base {
+  a:focus-visible {
+    outline: 2px solid var(--color-blue-400);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Reduced motion: visitors who ask for less motion get none of the decorative
+ * kind, site-wide, without each component re-checking the media query. The
+ * typing intro reads the same preference via useReducedMotion().
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must override every component's own timing */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    scroll-behavior: auto !important;
+  }
+}
+
 .prose .anchor {
   @apply absolute invisible no-underline;
 

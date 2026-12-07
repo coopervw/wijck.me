@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "app/lib/use-reduced-motion";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import TypeIt from "typeit-react";
@@ -15,6 +16,7 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({
   speed = 50,
   className = "",
 }) => {
+  const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerHeight, setContainerHeight] = useState<number | null>(null);
 
@@ -40,15 +42,19 @@ const TypeItComponent: React.FC<TypeItComponentProps> = ({
       style={{ minHeight: containerHeight ? `${containerHeight}px` : "auto" }}
       className={className}
     >
-      <TypeIt
-        options={{
-          strings: [children],
-          speed: speed,
-          waitUntilVisible: true,
-          lifeLike: true,
-          cursor: false,
-        }}
-      />
+      {reducedMotion ? (
+        children
+      ) : (
+        <TypeIt
+          options={{
+            strings: [children],
+            speed: speed,
+            waitUntilVisible: true,
+            lifeLike: true,
+            cursor: false,
+          }}
+        />
+      )}
     </div>
   );
 };
