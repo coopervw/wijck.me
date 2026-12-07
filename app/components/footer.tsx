@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="container mx-auto flex justify-center">
           <div className="flex items-center px-5 py-2 bg-gray-100 dark:bg-gray-800 rounded-full">
             <a
-                href="https://www.linkedin.com/in/cooper-van-wijck-6a0a08257/"
+                href="https://www.linkedin.com/in/cooper-van-wijck/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-blue-400 transition-colors px-2 py-0 rounded-full flex items-center"
