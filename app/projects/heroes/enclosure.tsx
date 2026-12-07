@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * The Meshbox enclosure, loaded from the real CAD export and turning slowly.
- * It leans toward the pointer, easing rather than snapping. three.js is
+ * It leans toward the pointer while it's over its panel, easing rather than
+ * snapping. three.js is
  * imported on mount so no other page pays for it.
  */
 export function Enclosure({
@@ -83,12 +84,21 @@ export function Enclosure({
       const observer = new ResizeObserver(resize);
       observer.observe(host);
 
+      // Only the panel it sits in (the card's link or the hero's section)
+      // steers it; anywhere else on the page, it eases back to rest.
+      const panel = host.closest<HTMLElement>("a, section") ?? host;
       const target = { x: 0, y: 0 };
       const onMove = (e: PointerEvent) => {
-        target.x = (e.clientX / window.innerWidth - 0.5) * 0.6;
-        target.y = (e.clientY / window.innerHeight - 0.5) * 0.4;
+        const r = panel.getBoundingClientRect();
+        target.x = ((e.clientX - r.left) / r.width - 0.5) * 0.6;
+        target.y = ((e.clientY - r.top) / r.height - 0.5) * 0.4;
       };
-      window.addEventListener("pointermove", onMove);
+      const onLeave = () => {
+        target.x = 0;
+        target.y = 0;
+      };
+      panel.addEventListener("pointermove", onMove);
+      panel.addEventListener("pointerleave", onLeave);
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let spin = -0.7;
@@ -106,7 +116,8 @@ export function Enclosure({
       cleanup = () => {
         cancelAnimationFrame(frame);
         observer.disconnect();
-        window.removeEventListener("pointermove", onMove);
+        panel.removeEventListener("pointermove", onMove);
+        panel.removeEventListener("pointerleave", onLeave);
         for (const geometry of parts) geometry.dispose();
         material.dispose();
         renderer.dispose();
