@@ -3,15 +3,44 @@
 // and shadow, ink at #1b1a18. The figures are the ones in the app's docs
 // screenshot, a sample job, not a real client.
 const rows: [string, string][] = [
-  ["Internal cost (wholesale, ex GST)", "$911"],
-  ["Markup", "$911"],
-  ["Installation", "$100"],
-  ["GST", "$192.20"],
+  ["Internal cost (wholesale, ex GST)", "911.00"],
+  ["Markup", "911.00"],
+  ["Installation", "100.00"],
+  ["GST", "192.20"],
 ];
 const after: [string, string][] = [
-  ["Deposit (one third)", "$704.73"],
-  ["Balance on installation", "$1,409.47"],
+  ["Deposit (one third)", "704.73"],
+  ["Balance on installation", "1,409.47"],
 ];
+
+const muted = "text-[#52525b]";
+const rule = "border-t border-[rgba(24,22,20,0.08)] pt-2 mt-1";
+
+/**
+ * Laid out accounting style: one grid for every row, so the dollar signs sit
+ * in a column of their own and the amounts, all to two places in tabular
+ * figures, right-align on the decimal point. The total keeps the same size as
+ * the rows so its figures stay in line too; weight and a rule set it apart.
+ */
+function Row({
+  label,
+  value,
+  className = "",
+  labelClass = muted,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+  labelClass?: string;
+}) {
+  return (
+    <div className="contents">
+      <dt className={`min-w-0 truncate ${labelClass} ${className}`}>{label}</dt>
+      <dd className={`pr-1 pl-3 ${className}`}>$</dd>
+      <dd className={`text-right ${className}`}>{value}</dd>
+    </div>
+  );
+}
 
 export function QuoteTotals({ className = "" }: { className?: string }) {
   return (
@@ -20,22 +49,18 @@ export function QuoteTotals({ className = "" }: { className?: string }) {
       className={`rounded-2xl border border-[rgba(24,22,20,0.08)] bg-[#fbfaf9] p-5 font-[system-ui,sans-serif] text-[#1b1a18] shadow-[0_1px_2px_rgba(24,22,20,0.04),0_12px_32px_-16px_rgba(24,22,20,0.18)] sm:p-6 ${className}`}
     >
       <p className="text-[1.05em] font-semibold">Totals</p>
-      <dl className="mt-3 flex flex-col gap-1.5 text-[0.875em] tabular-nums">
-        {rows.map(([label, value], i) => (
-          <div key={label} className="flex justify-between gap-3">
-            <dt className="truncate text-[#52525b]">{label}</dt>
-            <dd className={i === 0 ? "font-medium" : undefined}>{value}</dd>
-          </div>
+      <dl className="mt-3 grid grid-cols-[1fr_auto_auto] gap-y-1.5 text-[0.875em] tabular-nums">
+        {rows.map(([label, value]) => (
+          <Row key={label} label={label} value={value} />
         ))}
-        <div className="mt-1 flex justify-between gap-3 border-t border-[rgba(24,22,20,0.08)] pt-2 text-[1.14em] font-semibold">
-          <dt className="whitespace-nowrap">Customer total (inc GST)</dt>
-          <dd>$2,114.20</dd>
-        </div>
+        <Row
+          label="Customer total (inc GST)"
+          value="2,114.20"
+          labelClass=""
+          className={`font-semibold ${rule}`}
+        />
         {after.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-3">
-            <dt className="truncate text-[#52525b]">{label}</dt>
-            <dd>{value}</dd>
-          </div>
+          <Row key={label} label={label} value={value} />
         ))}
       </dl>
     </div>
