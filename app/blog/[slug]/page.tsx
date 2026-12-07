@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
-import { formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getBlogPost, getBlogPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 
 export async function generateStaticParams() {
@@ -15,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   let { slug } = await params
-  let post = getBlogPosts().find((post) => post.slug === slug)
+  let post = getBlogPost(slug)
   if (!post) {
     return
   }
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Blog({ params }: Props) {
   let { slug } = await params
-  let post = getBlogPosts().find((post) => post.slug === slug)
+  let post = getBlogPost(slug)
 
   if (!post) {
     notFound()
