@@ -1,52 +1,48 @@
-"use client";
-
-import { useReducedMotion } from "app/lib/use-reduced-motion";
-import type React from "react";
-import { useState } from "react";
-import TypeIt from "typeit-react";
-
-interface TypeItComponentProps {
-  children: string;
-  speed?: number;
-  className?: string;
-}
+import type { CSSProperties } from "react";
 
 /**
- * Types the text out like a prompt: a block cursor that stays solid while the
- * letters land, then blinks once it's done. No window or chrome around it.
+ * Types the text out like a prompt, in CSS alone: every letter is in the
+ * server's HTML (so the heading reads in full to crawlers and screen readers)
+ * but starts at font-size 0 and snaps to full size on its own beat, uneven
+ * like a person typing. The block cursor rides after the last letter shown,
+ * solid while typing, then blinks. Reduced motion shows it all at once.
  */
-const TypeItComponent: React.FC<TypeItComponentProps> = ({
+export function TypedText({
   children,
-  speed = 50,
+  speed = 200,
+  startDelay = 350,
   className = "",
-}) => {
-  const reducedMotion = useReducedMotion();
-  const [done, setDone] = useState(false);
+}: {
+  children: string;
+  speed?: number;
+  startDelay?: number;
+  className?: string;
+}) {
+  let at = startDelay;
+  const letters = [...children].map((char, i) => {
+    const delay = at;
+    // A fixed, uneven rhythm: between 0.6 and 1.2 times the speed.
+    at += Math.round(speed * (0.6 + ((i * 37 + 11) % 7) / 10));
+    return { char, delay };
+  });
+
   return (
-    // The caller reserves the line's height (min-h) so nothing below jumps
-    // while the text types out.
-    <div className={className}>
-      {reducedMotion ? (
-        children
-      ) : (
-        <TypeIt
-          as="span"
-          options={{
-            strings: [children],
-            speed: speed,
-            waitUntilVisible: true,
-            lifeLike: true,
-            cursor: false,
-            afterComplete: () => setDone(true),
-          }}
-        />
-      )}
+    <span className={className}>
+      {letters.map(({ char, delay }, i) => (
+        <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: letters repeat and never reorder
+          key={i}
+          className="typed-letter"
+          style={{ animationDelay: `${delay}ms` }}
+        >
+          {char}
+        </span>
+      ))}
       <span
         aria-hidden="true"
-        className={`prompt-cursor ${done || reducedMotion ? "is-idle" : ""}`}
+        className="prompt-cursor"
+        style={{ "--typed-done": `${at}ms` } as CSSProperties}
       />
-    </div>
+    </span>
   );
-};
-
-export default TypeItComponent;
+}

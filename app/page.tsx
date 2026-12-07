@@ -5,7 +5,7 @@ import { JsonLd } from "app/components/json-ld";
 import { BlogPosts } from "app/components/posts";
 import { ProjectCard } from "app/components/project-card";
 import { SayHello } from "app/components/say-hello";
-import TypeItComponent from "app/components/typed";
+import { TypedText } from "app/components/typed";
 import { jobTitle, ogImageUrl, pageMetadata, siteGraph, siteOwner } from "app/lib/metadata";
 import { projects } from "app/projects/data";
 import Link from "next/link";
@@ -23,17 +23,15 @@ export default function Page() {
     <>
       <JsonLd data={siteGraph} />
       <section className="pt-16 pb-20 sm:pt-28 sm:pb-28">
-        <div className="flex flex-col">
-          <h1 className="text-[clamp(2.75rem,13vw,8.5rem)] leading-[0.95] font-medium tracking-tighter">
+        {/* One heading, the name in it from the first byte; only the look is typed. */}
+        <h1 className="flex flex-col font-medium">
+          <span className="text-[clamp(2.75rem,13vw,8.5rem)] leading-[0.95] tracking-tighter">
             Hi my name&apos;s
-          </h1>
-          <TypeItComponent
-            speed={200}
-            className="min-h-[1.15em] font-mono text-[clamp(2.75rem,13vw,8.5rem)] leading-[1.1] tracking-[-0.08em] text-accent"
-          >
+          </span>{" "}
+          <TypedText className="min-h-[1.15em] font-mono text-[clamp(2.75rem,13vw,8.5rem)] leading-[1.1] font-normal tracking-[-0.08em] text-accent">
             Cooper.
-          </TypeItComponent>
-        </div>
+          </TypedText>
+        </h1>
         <p className="mt-10 max-w-2xl text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
           {blurbWithLink}
         </p>
