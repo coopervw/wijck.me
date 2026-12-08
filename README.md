@@ -31,7 +31,8 @@ published post is empty or points at a missing image.
 
 On the Mac mini, `git pull` then `make up`: it rebuilds the container and marks
 Cloudflare's cached pages stale. That needs `CLOUDFLARE_API_TOKEN` (Zone >
-Cache Purge on wijck.me only) in `.env`.
+Cache Purge on wijck.me only) in `.env`. If the container isn't published on
+127.0.0.1:6530, add `SITE_ORIGIN=http://<address>:6530` there too.
 
 The home page shows HUB24's share price from the last close. Cloudflare holds
 pages until they're marked stale, so the Mac mini does that each weekday after
