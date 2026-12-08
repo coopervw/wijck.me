@@ -14,12 +14,20 @@ export type Project = {
   tagline: string;
   summary: string;
   year: string;
+  /** The day work began (first commit), YYYY-MM-DD. Projects list newest first by it. */
+  started: string;
   status: string;
   specs: Spec[];
   /** Each project has its own colours and display face; see the heroes. */
   /** `link` is the colour links and hovers take on the project page. */
   /** `ink` is for small type on `bg` (dates, status, taglines): at least 4.5:1. */
   theme: { bg: string; fg: string; ink: string; accent: string; link: string; display: string };
+  /**
+   * The name's width in its display face, in em (its width at 1px font size).
+   * Cards cap the name's size with it, so it always fits, hover scale included.
+   * Change the name and this needs measuring again.
+   */
+  nameEm: number;
   /**
    * How the feature section is laid out, so each page has its own shape:
    * numbered steps, a bento of big numbers, or a ruled spec sheet.
@@ -31,54 +39,17 @@ export type Project = {
   features: { title: string; body: string }[];
 };
 
-export const projects: Project[] = [
-  {
-    slug: "quotebook",
-    name: "Quotebook",
-    tagline: "A family business, off paper.",
-    summary:
-      "My parents run a blinds business. Quotes used to be handwritten, priced from a stack of manufacturer pricebooks and retyped into a PDF. Now Dad measures on his phone on site and Mum sends the quote from the office the same day.",
-    year: "2025",
-    status: "In use every day",
-    theme: {
-      bg: "#f76006",
-      fg: "#ffffff",
-      ink: "#1b1a18", // white is 3.2:1 on this orange; the app's own ink is 5.4:1
-      accent: "#1b1a18",
-      link: "#c84d04",
-      display: "font-serif italic font-extrabold",
-    },
-    layout: "steps",
-    specs: [
-      { label: "Backend", value: "Rust, Axum" },
-      { label: "Clients", value: "Web, iPhone, CarPlay" },
-      { label: "Pricing", value: "Deterministic, from pricebooks" },
-      { label: "Integrations", value: "Xero, R2" },
-      { label: "Decisions", value: "17 ADRs" },
-    ],
-    features: [
-      {
-        title: "Priced like the pricebook says",
-        body: "Every manufacturer table becomes data, so the same measurements always give the same price, and you can see why.",
-      },
-      {
-        title: "The same PDF they always sent",
-        body: "The server fills the business's existing AcroForm, so customers get the quote they're used to.",
-      },
-      {
-        title: "Two users, real architecture",
-        body: "Small app, serious habits: decision records, a security review, self-hosted behind my homelab.",
-      },
-    ],
-  },
+const all: Project[] = [
   {
     slug: "hikes",
     name: "Hikes",
-    tagline: "Which walk, this weekend?",
+    tagline: "Which walk, which weekend?",
     summary:
-      "A planner that rates every track for the dates you pick, from season, the 16-day forecast, five years of climate data and fire danger. Then a native app to take it offline on the trail.",
+      "A hiking planner which rates every track for the dates you pick, from season, forecast, five years of climate data and fire danger. Plus a native app to take it offline on the trail.",
     year: "2026",
+    started: "2026-11-21",
     status: "Building",
+    nameEm: 1.69,
     theme: {
       bg: "#4a664b",
       fg: "#f4f8f1",
@@ -95,35 +66,39 @@ export const projects: Project[] = [
       { value: "$0", label: "a month to run" },
     ],
     specs: [
-      { label: "Tracks", value: "~4,900 NPWS sections" },
-      { label: "Cloud", value: "Workers, D1, R2" },
-      { label: "App", value: "SwiftUI, offline MapLibre" },
-      { label: "Elevation", value: "Barometer-fused" },
-      { label: "Cost", value: "Free tier" },
+      { label: "Frontend", value: "React, Vite, Tailwind, MapLibre" },
+      { label: "Backend", value: "Hono" },
+      { label: "Data", value: "Cloudflare D1 and R2" },
+      { label: "Clients", value: "Web, iOS" },
+      { label: "Integrations", value: "Open-Meteo, NSW RFS, NPWS alerts, BRouter" },
+      { label: "Infrastructure", value: "Cloudflare, Terraform" },
+      { label: "CI/CD", value: "GitHub Actions" },
     ],
     features: [
       {
-        title: "A walking time that's actually mine",
-        body: "The time model is calibrated on my own Kedumba Pass trip, not a guidebook average.",
+        title: "A walking time that stays realistic",
+        body: "The time model is calibrated from real data from previous trips.",
       },
       {
         title: "Weather that looks ahead",
-        body: "Forecast where there is one, climatology where there isn't, and RFS fire danger over the top.",
+        body: "Forecasts where available, water levels and RFS fire danger at the tap of a button.",
       },
       {
         title: "Works with no signal",
-        body: "Maps, tracks and elevation all live on the phone.",
+        body: "Multiple map layers, forecasts, routes and more all available to operate offline.",
       },
     ],
   },
   {
     slug: "meshbox",
     name: "Meshbox",
-    tagline: "A trail radio, from scratch.",
+    tagline: "A custom hiking black box and radio.",
     summary:
-      "A handheld mesh radio for walks out of phone range. Two VHF/UHF modules, a Meshtastic fork, ESP32 firmware and a printed case, modelled before a single part was bought.",
+      "A handheld mesh radio and black box for hiking. Two VHF/UHF modules, a Meshtastic fork, ESP32 firmware and a 3D printed case, all modelled before a single part was bought.",
     year: "2026",
+    started: "2026-11-30",
     status: "Prototype",
+    nameEm: 2.67,
     theme: {
       bg: "#0b0b0b",
       fg: "#ffffff",
@@ -134,28 +109,77 @@ export const projects: Project[] = [
     },
     layout: "sheet",
     specs: [
-      { label: "Radio", value: "2 × SA818 VHF/UHF" },
-      { label: "Firmware", value: "ESP32, Meshtastic fork" },
-      { label: "Testing", value: "Host simulator, unit tests" },
-      { label: "Analysis", value: "Thermal, RF coexistence" },
-      { label: "Enclosure", value: "Printed, parametric CAD" },
+      { label: "Radio", value: "2 × NiceRF SA818S, 2 m and 70 cm, 1 W" },
+      { label: "Mesh", value: "RAK4631 (nRF52840, SX1262), Meshtastic fork, 915 MHz" },
+      { label: "Co-processor", value: "ESP32-S3: Bluetooth push-to-talk, APRS modem" },
+      { label: "Sensors", value: "GNSS, temperature, humidity, pressure, accelerometer" },
+      { label: "Battery", value: "21700 cell" },
+      { label: "Enclosure", value: "Sealed PA12, 3D printed" },
+      { label: "Analysis", value: "Thermal (CalculiX), RF coexistence, audio levels" },
+      { label: "Firmware", value: "C++, PlatformIO, host simulator" },
     ],
     features: [
       {
-        title: "Modelled before it was bought",
-        body: "Thermal and RF coexistence analysis first, so the parts list came from numbers.",
+        title: "Sweat the little things",
+        body: "Thermal, radio frequency and electrical engineering analysis, so the parts list came from real data.",
       },
       {
         title: "Firmware with tests",
-        body: "A host simulator runs the firmware on my laptop, so most bugs never reach the radio.",
+        body: "A host simulator runs the firmware on my laptop, so design flaws can be caught early.",
       },
       {
         title: "Licence-aware",
-        body: "Transmit profiles match each amateur licence class.",
+        body: "Radio profiles match each amateur licence class.",
+      },
+    ],
+  },
+  {
+    slug: "quotebook",
+    name: "Quotebook",
+    tagline: "The family business, online.",
+    summary:
+      "My parents run a business selling awnings, blinds and shutters. Quotes used to be handwritten and priced from a stack of manufacturer pricebooks, then retyped into a PDF. Now they measure on site and send the quote immediately.",
+    year: "2025",
+    started: "2024-09-03",
+    status: "Live",
+    nameEm: 5.05,
+    theme: {
+      bg: "#f76006",
+      fg: "#ffffff",
+      ink: "#1b1a18", // white is 3.2:1 on this orange; the app's own ink is 5.4:1
+      accent: "#1b1a18",
+      link: "#c84d04",
+      display: "font-serif italic font-extrabold",
+    },
+    layout: "steps",
+    specs: [
+      { label: "Frontend", value: "Next.js, React, Tailwind" },
+      { label: "Backend", value: "Rust, Axum, Tokio" },
+      { label: "Data", value: "MongoDB, Cloudflare R2" },
+      { label: "Clients", value: "Web, mobile, CarPlay" },
+      { label: "Integrations", value: "Xero, Auth0, AcroForm" },
+      { label: "Infrastructure", value: "Docker Compose on homelab, Terraform" },
+      { label: "CI/CD", value: "GitHub Actions" },
+    ],
+    features: [
+      {
+        title: "Priced correctly",
+        body: "Every manufacturer table is extracted and loaded into the database, so the same measurements always give the same price.",
+      },
+      {
+        title: "The same PDF they already used",
+        body: "The server fills the business' existing AcroForm, so customers get the quote they're used to.",
+      },
+      {
+        title: "Cloud native, self-hosted",
+        body: "Runs on my Homelab but connected to cloud backups and S3 compatible storage to achieve rigourous uptime guarantees and RPO/RTO.",
       },
     ],
   },
 ];
+
+/** Every project, newest first. */
+export const projects = all.toSorted((a, b) => b.started.localeCompare(a.started));
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

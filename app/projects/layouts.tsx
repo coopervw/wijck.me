@@ -12,7 +12,9 @@ function Steps({ project }: { project: Project }) {
           <h2 className="mt-6 text-2xl leading-tight font-medium tracking-tight">
             {feature.title}
           </h2>
-          <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-400">{feature.body}</p>
+          <p className="mt-3 text-lg whitespace-pre-line text-neutral-600 dark:text-neutral-400">
+            {feature.body}
+          </p>
         </li>
       ))}
     </ol>
@@ -51,7 +53,9 @@ function Bento({ project }: { project: Project }) {
           className="col-span-2 rounded-3xl bg-panel p-6 md:col-span-2 lg:col-span-1 dark:bg-panel-dark"
         >
           <h2 className="text-xl leading-tight font-medium tracking-tight">{feature.title}</h2>
-          <p className="mt-2 text-neutral-600 dark:text-neutral-400">{feature.body}</p>
+          <p className="mt-2 whitespace-pre-line text-neutral-600 dark:text-neutral-400">
+            {feature.body}
+          </p>
         </div>
       ))}
     </div>
@@ -76,7 +80,9 @@ function Sheet({ project }: { project: Project }) {
             </span>
             <div>
               <h3 className="text-2xl leading-tight font-medium tracking-tight">{feature.title}</h3>
-              <p className="mt-2 text-lg text-neutral-600 dark:text-neutral-400">{feature.body}</p>
+              <p className="mt-2 text-lg whitespace-pre-line text-neutral-600 dark:text-neutral-400">
+                {feature.body}
+              </p>
             </div>
           </li>
         ))}

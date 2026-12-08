@@ -33,7 +33,7 @@ test("home page renders the intro and the blog list", async ({ page }) => {
 
   expect(res?.status()).toBe(200);
   await expect(page).toHaveTitle("Home | Cooper van Wijck");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hi my name");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hi, my name");
   await expect(page.getByText("Cooper.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
   await expect(page.locator('main a[href^="/blog/"]').first()).toBeVisible();

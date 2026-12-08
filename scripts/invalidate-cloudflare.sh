@@ -1,7 +1,9 @@
 #!/bin/sh
 # After a deploy, mark every cached wijck.me page at Cloudflare as stale, so
-# the next visitor gets the new build. Invalidate, not purge: the old copy is
-# kept, so if the origin is down Cloudflare can still serve it.
+# the next visitor gets the new build. Also run each weekday after the ASX
+# closes (see the README), so the blurb's share price moves on. Invalidate,
+# not purge: the old copy is kept, so if the origin is down Cloudflare can
+# still serve it.
 #
 # Needs CLOUDFLARE_API_TOKEN (a token with only Zone > Cache Purge on
 # wijck.me) in the environment or in .env beside the Makefile. Never commit it.
@@ -30,6 +32,12 @@ until curl -fsS -o /dev/null http://127.0.0.1:6530/; do
   fi
   sleep 1
 done
+
+# The home page keeps HUB24's share price for 15 minutes. A request after that
+# gets the old page and starts a fresh render in the background, so ask once
+# and give it a moment: the copy Cloudflare fetches next then has today's price.
+curl -fsS -o /dev/null http://127.0.0.1:6530/
+sleep 5
 
 response=$(curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/invalidate_cache" \
   -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \

@@ -6,6 +6,9 @@ import { HikesHero } from "app/projects/heroes/hikes";
 import { MeshboxHero } from "app/projects/heroes/meshbox";
 import { QuotebookHero } from "app/projects/heroes/quotebook";
 import { Features } from "app/projects/layouts";
+import { HikesShowcase } from "app/projects/showcase/hikes";
+import { MeshboxShowcase } from "app/projects/showcase/meshbox";
+import { QuotebookShowcase } from "app/projects/showcase/quotebook";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -16,6 +19,13 @@ const heroes: Record<string, (props: { project: Project }) => React.ReactNode> =
   quotebook: QuotebookHero,
   hikes: HikesHero,
   meshbox: MeshboxHero,
+};
+
+// More of the product, under its features, for the projects that have it.
+const showcases: Record<string, () => React.ReactNode> = {
+  hikes: HikesShowcase,
+  meshbox: MeshboxShowcase,
+  quotebook: QuotebookShowcase,
 };
 
 export function generateStaticParams() {
@@ -37,6 +47,7 @@ export default async function Page({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const Hero = heroes[project.slug];
+  const Showcase = showcases[project.slug];
   const { bg, fg, ink, accent, link } = project.theme;
 
   const writeUps = getBlogPosts()
@@ -57,13 +68,17 @@ export default async function Page({ params }: Props) {
       <section className="mx-2 py-20 sm:mx-0 sm:py-28">
         <p className="max-w-4xl text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.1] font-medium tracking-tight">
           {project.tagline}{" "}
-          <span className="text-neutral-500 dark:text-neutral-400">{project.summary}</span>
+          <span className="whitespace-pre-line text-neutral-500 dark:text-neutral-400">
+            {project.summary}
+          </span>
         </p>
       </section>
 
       <section className="mx-2 pb-24 sm:mx-0">
         <Features project={project} />
       </section>
+
+      {Showcase ? <Showcase /> : null}
 
       <section className="mx-2 pb-24 sm:mx-0">
         <h2 className="mb-6 text-3xl font-medium tracking-tight">Tech specs</h2>
@@ -82,7 +97,7 @@ export default async function Page({ params }: Props) {
 
       {/* The write-ups, under the product bit. */}
       <section className="mx-2 sm:mx-0">
-        <h2 className="mb-6 text-3xl font-medium tracking-tight">The write-up</h2>
+        <h2 className="mb-6 text-3xl font-medium tracking-tight">More on this idea</h2>
         {writeUps.length > 0 ? (
           <BlogPosts posts={writeUps} />
         ) : (

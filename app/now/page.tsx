@@ -6,14 +6,13 @@ export const metadata = pageMetadata({
   path: "/now",
 });
 
-// DRAFT COPY: Cooper to rewrite in his own words.
 const updated = "2026-12-07";
 const items = [
-  "Leading the AI engineering team at HUB24.",
-  "Studying for the TOGAF exam.",
-  "Building Meshbox, a mesh radio for walks out of phone range.",
-  "Moving my homelab off a Raspberry Pi with a dying USB stick.",
-  "Redesigning this site.",
+  "Leading the AI Engineering team at HUB24.",
+  "Learning more about leadership.",
+  "Preparing for London.",
+  "Building Hikes and Meshbox.",
+  "Moving some homelab bits off a Raspberry Pi with a dying USB stick.",
 ];
 
 export default function Page() {

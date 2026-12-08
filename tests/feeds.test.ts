@@ -42,9 +42,9 @@ describe("sitemap", () => {
       "https://wijck.me/projects",
       "https://wijck.me/now",
       "https://wijck.me/uses",
-      "https://wijck.me/projects/quotebook",
-      "https://wijck.me/projects/hikes",
       "https://wijck.me/projects/meshbox",
+      "https://wijck.me/projects/hikes",
+      "https://wijck.me/projects/quotebook",
       "https://wijck.me/blog/tools-and-tricks",
       "https://wijck.me/blog/hello",
     ]);

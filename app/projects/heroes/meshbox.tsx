@@ -29,7 +29,7 @@ export function MeshboxHero({ project }: { project: Project }) {
 
       <div className="absolute inset-x-0 bottom-0 z-30 flex justify-between px-6 pb-6 font-mono text-xs text-(--ink) sm:px-10 sm:pb-8 sm:text-sm">
         <span>enclosure_body.stl</span>
-        <span className="hidden [@media(hover:hover)]:inline">Move your cursor</span>
+        <span className="hidden [@media(hover:hover)]:inline">ESP32-S3 · RAK4631 · 21700</span>
       </div>
     </section>
   );

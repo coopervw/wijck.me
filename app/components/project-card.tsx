@@ -1,5 +1,5 @@
 import type { Project } from "app/projects/data";
-import { CardArt } from "app/projects/heroes/card-art";
+import { CardArt, CardFigure } from "app/projects/heroes/card-art";
 import { PointerVars } from "app/projects/heroes/pointer-vars";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -13,8 +13,16 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      style={{ "--bg": bg, "--fg": fg, "--ink": ink, "--pa": accent } as CSSProperties}
-      className="group pressable relative isolate flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl bg-(--bg) p-6 text-(--fg) shadow-[0_0_0_rgba(0,0,0,0)] transition-[translate,box-shadow,scale] duration-slower ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] sm:p-7"
+      style={
+        {
+          "--bg": bg,
+          "--fg": fg,
+          "--ink": ink,
+          "--pa": accent,
+          "--name-em": project.nameEm,
+        } as CSSProperties
+      }
+      className="@container group pressable relative isolate flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl bg-(--bg) p-6 text-(--fg) shadow-[0_0_0_rgba(0,0,0,0)] transition-[translate,box-shadow,scale] duration-slower ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] sm:p-7"
     >
       <div className="absolute inset-0 -z-10">
         <CardArt project={project} />
@@ -23,13 +31,16 @@ export function ProjectCard({ project }: { project: Project }) {
         <span>{project.year}</span>
         <span>{project.status}</span>
       </div>
+      <div className="relative -z-10 mb-5 flex-1">
+        <CardFigure project={project} />
+      </div>
       <div className="relative">
         <h3
-          className={`${display} origin-left text-[clamp(2.75rem,11vw,4rem)] leading-[0.9] tracking-tight transition-[scale] duration-slower ease-out-soft group-hover:scale-[1.04] md:text-[clamp(2.5rem,4.5vw,4rem)]`}
+          className={`${display} origin-left text-[min(clamp(2.75rem,11vw,4rem),var(--name-fit))] leading-[0.9] [--name-fit:calc(100cqi/var(--name-em)/1.06)] tracking-tight transition-[scale] duration-slower ease-out-soft group-hover:scale-[1.04] md:text-[min(clamp(2.5rem,4.5vw,4rem),var(--name-fit))]`}
         >
           {project.name}
         </h3>
-        <p className="mt-3 text-lg text-(--ink)">{project.tagline}</p>
+        <p className="mt-3 text-lg whitespace-pre-line text-(--ink)">{project.tagline}</p>
       </div>
       <PointerVars />
     </Link>

@@ -2,19 +2,29 @@ import type { Project } from "../data";
 import { Enclosure } from "./enclosure";
 import { profile } from "./hikes";
 import { QuoteTotals } from "./quote-totals";
+import { ShadecoRings } from "./rings";
 import { contours } from "./topo";
 
 const W = 600;
 const H = 640;
 const lines = contours(W, H, 7);
 
-/** Quotebook's real Totals panel, tilted, settling on hover. */
+/**
+ * Quotebook's real Totals panel, tilted, settling on hover. It sits in the
+ * card's own slot between the year and the title, pinned to the slot's bottom
+ * by its lowest corner. Everything in it is sized in em, and the em follows
+ * the slot's height (cqh), so the tilted panel always fits the slot with room
+ * to spare above and below: it can't reach the status line or the title.
+ */
 function QuotebookArt() {
   return (
-    <div className="absolute inset-x-0 top-0 h-[62%] [perspective:900px]" aria-hidden="true">
-      <div className="absolute top-[4.5rem] right-[-3%] w-[88%] origin-bottom-left [transform-style:preserve-3d] transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
+    <div className="absolute inset-0 [container-type:size] [perspective:900px]" aria-hidden="true">
+      <div className="absolute right-[-4%] bottom-0 w-[23em] max-w-[90%] origin-bottom-left text-[min(11px,calc((100cqh-1.25rem)/20))] [transform-style:preserve-3d] transition-transform duration-[900ms] ease-out-soft [transform:rotateX(24deg)_rotateZ(-9deg)] group-hover:[transform:rotateX(8deg)_rotateZ(-4deg)_translateY(-0.4rem)]">
         <div className="[transform:rotateX(calc(var(--py,0)*-7deg))_rotateY(calc(var(--px,0)*9deg))]">
-          <QuoteTotals className="text-[11px] shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)] sm:p-5" />
+          <QuoteTotals
+            padding="p-[1.6em]"
+            className="shadow-[0_30px_60px_-20px_rgba(60,20,0,0.45)]"
+          />
         </div>
       </div>
     </div>
@@ -61,13 +71,17 @@ function HikesArt() {
   );
 }
 
-/** The real enclosure, held still in the top of the card; it spins in the hero. */
+/**
+ * The real enclosure, antennas and all, held still and fitted to the card's
+ * slot between the year and the title; it spins in the hero.
+ */
 function MeshboxArt({ project }: { project: Project }) {
   return (
     <Enclosure
       color={project.theme.accent}
       spin={false}
-      className="absolute inset-x-0 top-0 h-[64%]"
+      frame="fill"
+      className="absolute inset-0"
     />
   );
 }
@@ -76,9 +90,25 @@ function MeshboxArt({ project }: { project: Project }) {
 export function CardArt({ project }: { project: Project }) {
   switch (project.slug) {
     case "quotebook":
-      return <QuotebookArt />;
+      // The rings behind the whole card, as in the hero; the panel is in its slot.
+      return (
+        <ShadecoRings className="pointer-events-none absolute -top-[28%] -right-[70%] aspect-square w-[175%] text-[#ff7425] [translate:calc(var(--px,0)*-12px)_calc(var(--py,0)*-12px)]" />
+      );
     case "hikes":
       return <HikesArt />;
+    default:
+      return null;
+  }
+}
+
+/**
+ * Art that has to stay clear of the title: drawn in the space between the
+ * card's top line and its title, not across the whole card.
+ */
+export function CardFigure({ project }: { project: Project }) {
+  switch (project.slug) {
+    case "quotebook":
+      return <QuotebookArt />;
     case "meshbox":
       return <MeshboxArt project={project} />;
     default:

@@ -26,3 +26,17 @@ draft: true # optional: shown in `make dev`, left out of production builds
 
 The build fails, naming the file, if a post's frontmatter is invalid or a
 published post is empty or points at a missing image.
+
+## Deploying
+
+On the Mac mini, `git pull` then `make up`: it rebuilds the container and marks
+Cloudflare's cached pages stale. That needs `CLOUDFLARE_API_TOKEN` (Zone >
+Cache Purge on wijck.me only) in `.env`.
+
+The home page shows HUB24's share price from the last close. Cloudflare holds
+pages until they're marked stale, so the Mac mini does that each weekday after
+the ASX closes. In `crontab -e` (the Mac mini is on Sydney time):
+
+```
+45 16 * * 1-5 cd /path/to/wijck.me && make invalidate >> /tmp/wijck-invalidate.log 2>&1
+```

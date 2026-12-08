@@ -87,7 +87,7 @@ export function HikesHero({ project }: { project: Project }) {
         </svg>
         <div className="mt-2 flex justify-between font-mono text-xs text-(--ink)">
           <span>0 km</span>
-          <span>Elevation, a big day out</span>
+          <span>Are we there yet?</span>
           <span>18 km</span>
         </div>
       </div>

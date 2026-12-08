@@ -6,34 +6,58 @@ export const metadata = pageMetadata({
   path: "/uses",
 });
 
-// DRAFT COPY: Cooper to fill in and correct.
 const groups: { name: string; items: { name: string; note: string }[] }[] = [
+  {
+    name: "Computer",
+    items: [{ name: 'MacBook Pro 16" (M1 Pro, 16 GB)', note: "My personal laptop." }],
+  },
+  {
+    name: "Code",
+    items: [
+      { name: "CodeEdit", note: "A native Mac editor." },
+      { name: "Ghostty", note: "Clean terminal." },
+      { name: "OrbStack", note: "Docker and Linux on Mac, on my laptop and my homelab." },
+      { name: "GitHub", note: "Code, CI and a preview build for every pull request." },
+    ],
+  },
+  {
+    name: "AI",
+    items: [{ name: "LM Studio", note: "Running models locally." }],
+  },
+  {
+    name: "Everyday",
+    items: [
+      { name: "Safari", note: "The browser." },
+      { name: "Apple's native apps", note: "Mail, Calendar, Notes and Reminders." },
+      { name: "Craft", note: "Longer notes and documents." },
+    ],
+  },
+  {
+    name: "Design and making",
+    items: [
+      { name: "Affinity", note: "Icons and artwork." },
+      { name: "FreeCAD", note: "The Meshbox case, driven by Claude over MCP." },
+      {
+        name: "Pangram Pangram",
+        note: "This site's type: Neue Montreal, Air Mono, Neue Gstaad and Kyoto.",
+      },
+    ],
+  },
   {
     name: "Homelab",
     items: [
-      { name: "Mac mini (M1)", note: "Runs this site and most of the house, in OrbStack." },
-      { name: "Raspberry Pi", note: "Caddy at the edge." },
-      { name: "UniFi Dream Machine Pro", note: "The network." },
-    ],
-  },
-  {
-    name: "Software",
-    items: [
-      { name: "Claude Code", note: "Most of my side-project hours." },
-      { name: "Cloudflare", note: "DNS, Workers, D1, R2." },
+      { name: "Mac mini (M1)", note: "Runs this site and my other services, in OrbStack." },
+      { name: "Raspberry Pi 4", note: "Caddy in front of everything, on its own DMZ." },
+      { name: "Cloudflare", note: "DNS and caching, plus Workers, D1 and R2." },
       { name: "Tailscale", note: "Getting home from anywhere." },
     ],
-  },
-  {
-    name: "Type",
-    items: [{ name: "Pangram Pangram", note: "Neue Montreal, Air Mono, Neue Gstaad, Kyoto." }],
   },
 ];
 
 export default function Page() {
   return (
     <section>
-      <PageHeader title="Uses">The kit, the software and the type.</PageHeader>
+      <PageHeader title="Uses">Stuff I use day to day.</PageHeader>
       <div className="space-y-16">
         {groups.map((group) => (
           <div key={group.name} className="grid gap-6 md:grid-cols-[14rem_1fr]">

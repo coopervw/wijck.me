@@ -334,7 +334,7 @@ h3 {
 /* The signature's stroke is dashed so it can be drawn in; signature.tsx
    drives the animation, so a hover loop can finish its stroke on leave. */
 .signature path {
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 0;
 }
 

@@ -61,7 +61,7 @@ export function SayHello() {
         onClick={copy}
         title="Copy address"
         aria-label={`Copy ${email}`}
-        className="group inline-flex min-w-0 items-center gap-2 rounded-full py-2.5 px-3.5 text-neutral-500 sm:px-4 transition-colors duration-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+        className="group inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-full py-2.5 px-3.5 text-neutral-500 sm:px-4 transition-colors duration-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
       >
         <span className="truncate">{email}</span>
         {/* The copy icon shrinks away and a tick draws itself in its place. */}
