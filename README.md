@@ -36,8 +36,23 @@ Cache Purge on wijck.me only) in `.env`. If the container isn't published on
 
 The home page shows HUB24's share price from the last close. Cloudflare holds
 pages until they're marked stale, so the Mac mini does that each weekday after
-the ASX closes. In `crontab -e` (the Mac mini is on Sydney time):
+the ASX closes, at 4:45 pm Sydney time, with a launchd agent (a run missed while
+asleep happens on wake). In `~/Library/LaunchAgents/me.wijck.invalidate.plist`,
+with one `StartCalendarInterval` entry for each of Weekday 1 to 5:
 
+```xml
+<key>Label</key><string>me.wijck.invalidate</string>
+<key>ProgramArguments</key>
+<array><string>/usr/bin/make</string><string>invalidate</string></array>
+<key>WorkingDirectory</key><string>/path/to/wijck.me</string>
+<key>StartCalendarInterval</key>
+<array>
+  <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>45</integer></dict>
+  <!-- … the same for Weekday 2 to 5 -->
+</array>
+<key>StandardOutPath</key><string>~/Library/Logs/wijck-invalidate.log</string>
+<key>StandardErrorPath</key><string>~/Library/Logs/wijck-invalidate.log</string>
 ```
-45 16 * * 1-5 cd /path/to/wijck.me && make invalidate >> /tmp/wijck-invalidate.log 2>&1
-```
+
+Load it with `launchctl bootstrap gui/$(id -u) <plist>`, and run it now with
+`launchctl kickstart gui/$(id -u)/me.wijck.invalidate`.
