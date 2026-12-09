@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ORANGE, surface, themeClass } from "./app-ui";
+import { ORANGE } from "./app-tokens";
+import { surface, themeClass } from "./app-ui";
 
 // A price table the shape the suppliers print them: width breaks across, drop
 // breaks down, a wholesale price in each cell. The figures are made up (real

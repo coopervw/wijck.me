@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
+/* The apps' palette classes are built from tokens, so Tailwind can't find them in source. */
+@source "./projects/showcase/app-ui-classes.txt";
+
 /*
  * Type system. Neue Montreal is the voice of the site; Air Mono carries specs,
  * dates and code; Neue Gstaad is display only; Kyoto breaks up the sans for

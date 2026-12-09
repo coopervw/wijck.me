@@ -120,7 +120,7 @@ export function ThermalTrace() {
                 y={BASE + 8}
                 width={step + 0.3}
                 height="8"
-                fill="#8a5cff"
+                className="fill-(--pa)"
                 opacity={c === "2" ? 1 : 0.45}
               />
             ),

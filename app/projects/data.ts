@@ -7,7 +7,24 @@
  */
 export type Spec = { label: string; value: string };
 
-export type Project = {
+/**
+ * How the OG card sets a project's name: a face the OG route loads (see FONTS
+ * there), whether it's italic, and its size in px. Pure data, so the route can
+ * read it without pulling in any component.
+ */
+export type OgFace = {
+  family: "Gstaad" | "Compressed" | "Kyoto" | "Bit";
+  style?: "italic";
+  size: number;
+};
+
+/**
+ * What a project is, as data. Its components (hero, showcase, card art) are
+ * registered in registry.tsx, keyed by the slug declared here, so adding a
+ * project is two edits: an entry below, then the one the compiler asks for in
+ * the registry.
+ */
+type ProjectInput = {
   slug: string;
   name: string;
   /** The one line under the name, like a product tagline. */
@@ -17,7 +34,7 @@ export type Project = {
   /** The day work began (first commit), YYYY-MM-DD. Projects list newest first by it. */
   started: string;
   status: string;
-  specs: Spec[];
+  specs: readonly Spec[];
   /** Each project has its own colours and display face; see the heroes. */
   /** `link` is the colour links and hovers take on the project page. */
   /** `ink` is for small type on `bg` (dates, status, taglines): at least 4.5:1. */
@@ -34,12 +51,17 @@ export type Project = {
    */
   layout: "steps" | "bento" | "sheet";
   /** Big numbers for the bento layout. */
-  stats?: { value: string; label: string }[];
+  stats?: readonly { value: string; label: string }[];
   /** Short feature panels under the hero. */
-  features: { title: string; body: string }[];
+  features: readonly { title: string; body: string }[];
+  /** The face and size of the name on the project's OG card. */
+  og: OgFace;
 };
 
-const all: Project[] = [
+/** Keeps each literal (the slugs above all) while checking the shape. */
+const defineProjects = <const T extends readonly ProjectInput[]>(list: T): T => list;
+
+const all = defineProjects([
   {
     slug: "hikes",
     name: "Hikes",
@@ -58,6 +80,7 @@ const all: Project[] = [
       link: "#4a664b",
       display: "font-display-compressed",
     },
+    og: { family: "Compressed", size: 300 },
     layout: "bento",
     stats: [
       { value: "4,900", label: "track sections from NPWS" },
@@ -107,6 +130,7 @@ const all: Project[] = [
       link: "#6236ff",
       display: "font-bit",
     },
+    og: { family: "Bit", size: 260 },
     layout: "sheet",
     specs: [
       { label: "Radio", value: "2 × NiceRF SA818S, 2 m and 70 cm, 1 W" },
@@ -151,6 +175,7 @@ const all: Project[] = [
       link: "#c84d04",
       display: "font-serif italic font-extrabold",
     },
+    og: { family: "Kyoto", style: "italic", size: 190 },
     layout: "steps",
     specs: [
       { label: "Frontend", value: "Next.js, React, Tailwind" },
@@ -176,10 +201,17 @@ const all: Project[] = [
       },
     ],
   },
-];
+]);
+
+/** Every project's slug, as a union: add a project and this grows. */
+export type ProjectSlug = (typeof all)[number]["slug"];
+
+export type Project = Omit<ProjectInput, "slug"> & { slug: ProjectSlug };
 
 /** Every project, newest first. */
-export const projects = all.toSorted((a, b) => b.started.localeCompare(a.started));
+export const projects: readonly Project[] = all.toSorted((a, b) =>
+  b.started.localeCompare(a.started),
+);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

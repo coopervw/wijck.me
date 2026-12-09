@@ -9,11 +9,10 @@ import {
   RecordScreen,
 } from "./hikes-screens";
 import { LiveMap } from "./live-map";
+import { body, heading } from "./prose";
 import { WalkTime } from "./walk-time";
 import { WeekendRater } from "./weekend-rater";
 
-const heading = "text-[clamp(2.25rem,5.5vw,4rem)] leading-[1.02] font-medium tracking-tight";
-const body = "mt-5 text-lg text-neutral-600 dark:text-neutral-400";
 const split =
   "mx-2 grid grid-cols-[minmax(0,1fr)] gap-10 pb-28 sm:mx-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:items-center lg:gap-14";
 // The same, with the demo on the left on wide screens. The words stay first in

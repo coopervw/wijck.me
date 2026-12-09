@@ -2,12 +2,9 @@ import { Phone } from "./app-ui";
 import { Harmonics } from "./harmonics";
 import { BoxScreen, MessagesScreen, RadioScreen } from "./meshbox-screens";
 import { PowerSchematic } from "./power-schematic";
+import { panelBody, panelHeading } from "./prose";
 import { SimTerminal } from "./sim-terminal";
 import { ThermalTrace } from "./thermal-trace";
-
-const heading =
-  "font-bit text-[clamp(2.75rem,6.5vw,5rem)] leading-[0.88] tracking-tight text-white";
-const body = "text-lg text-(--ink)";
 
 // A faint 32px grid, like engineering paper.
 const grid = {
@@ -42,8 +39,8 @@ function Panel({
         </div>
         <div className="px-6 pt-10 pb-8 sm:px-10 sm:pt-14 sm:pb-10">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 lg:items-end lg:gap-14">
-            <h2 className={heading}>{title}</h2>
-            {intro ? <p className={body}>{intro}</p> : null}
+            <h2 className={panelHeading}>{title}</h2>
+            {intro ? <p className={panelBody}>{intro}</p> : null}
           </div>
           <div className="mt-10 sm:mt-12">{children}</div>
         </div>

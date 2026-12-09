@@ -3,7 +3,7 @@ import path from "node:path";
 import { OG_IMAGE_SIZE, OG_TITLE_MAX } from "app/lib/metadata";
 import { SIGNATURE_PATH as SIGNATURE } from "app/lib/signature-path";
 import { ACCENT, siteName, siteOwner } from "app/lib/site";
-import { getProject } from "app/projects/data";
+import { getProject, type OgFace } from "app/projects/data";
 import { ImageResponse } from "next/og";
 
 // Pangram Pangram faces are trial-licensed and never committed, so they're
@@ -16,7 +16,12 @@ const FONTS = [
   { name: "Compressed", file: "PPNeueGstaad-CompressedBold.ttf", weight: 700 },
   { name: "Kyoto", file: "PPKyoto-ExtraboldItalic.ttf", weight: 800, style: "italic" },
   { name: "Bit", file: "PPNeueBit-Bold.ttf", weight: 700 },
-] as const;
+] as const satisfies readonly {
+  name: "Montreal" | "Mono" | OgFace["family"];
+  file: string;
+  weight: number;
+  style?: "italic";
+}[];
 
 async function loadFonts() {
   const dir = path.join(process.cwd(), "public", "fonts", "og");
@@ -32,13 +37,6 @@ async function loadFonts() {
   );
   return loaded.filter((f) => f !== null);
 }
-
-// Each project's card takes its hero's colours and its face for the name.
-const projectFace: Record<string, { family: string; style?: "italic"; size: number }> = {
-  quotebook: { family: "Kyoto", style: "italic", size: 190 },
-  hikes: { family: "Compressed", size: 300 },
-  meshbox: { family: "Bit", size: 260 },
-};
 
 // The card for a given URL never changes between deploys, and deploys
 // invalidate Cloudflare's copy, so browsers and the edge can keep it a day.
@@ -57,7 +55,8 @@ export async function GET(request: Request) {
   const mono = has("Mono") ? "Mono" : "monospace";
 
   if (project) {
-    const face = projectFace[project.slug] ?? { family: "Gstaad", size: 200 };
+    // Each project's card takes its hero's colours and the face its data names.
+    const face = project.og;
     return new ImageResponse(
       <div
         style={{ background: project.theme.bg, color: project.theme.fg, fontFamily: sans }}

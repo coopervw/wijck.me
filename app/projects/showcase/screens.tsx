@@ -20,7 +20,9 @@ import {
   LuSend,
 } from "react-icons/lu";
 import { QuoteTotals } from "../heroes/quote-totals";
-import { Chip, ORANGE, type Status, statusHex, surface } from "./app-ui";
+import { ORANGE, statusHex } from "./app-tokens";
+import { StatusChip, surface } from "./app-ui";
+import { days, jobs, line, nav, remotes, rows, visits } from "./screens-data";
 
 function TopBar() {
   return (
@@ -32,49 +34,6 @@ function TopBar() {
     </div>
   );
 }
-
-const days = [
-  ["SUN", 14],
-  ["MON", 15],
-  ["TUE", 16],
-  ["WED", 17],
-  ["THU", 18],
-  ["FRI", 19],
-  ["SAT", 20],
-] as const;
-
-const visits: {
-  name: string;
-  address: string;
-  time: string;
-  kind: string;
-  status: Status;
-  note?: string;
-}[] = [
-  {
-    name: "Coastal Interiors",
-    address: "340 Pittwater Rd, Collaroy NSW",
-    time: "8:30 AM – 11:00 AM",
-    kind: "Install",
-    status: "Install Scheduled",
-    note: "Side gate code 4821",
-  },
-  {
-    name: "Li Tan",
-    address: "14 Fitzroy St, Balgowlah NSW",
-    time: "1:00 PM – 1:45 PM",
-    kind: "Quote",
-    status: "Quote Scheduled",
-    note: "Two storey, bring the long ladder",
-  },
-  {
-    name: "Priya Patel",
-    address: "9 Garden Ct, Narrabeen NSW",
-    time: "3:30 PM – 4:00 PM",
-    kind: "Check Measure",
-    status: "Deposit Received",
-  },
-];
 
 /** The day's appointments: who, where, when, and Call, Directions, Open. */
 export function CalendarScreen() {
@@ -143,7 +102,7 @@ export function CalendarScreen() {
                       <span className="truncate">{visit.address}</span>
                     </p>
                   </div>
-                  <Chip status={visit.status} />
+                  <StatusChip status={visit.status} />
                 </div>
                 <p className="mt-2.5 flex items-center gap-1.5 text-[14px] font-medium">
                   <LuClock size={14} style={{ color: ORANGE }} />
@@ -177,21 +136,6 @@ export function CalendarScreen() {
     </>
   );
 }
-
-const line: Status[] = [
-  "Quote Scheduled",
-  "To Quote",
-  "Quoted",
-  "Accepted",
-  "Deposit Pending",
-  "Deposit Received",
-  "Ordered",
-  "Product Arrived",
-  "Install Scheduled",
-  "Installed",
-  "Invoiced",
-  "Complete",
-];
 
 /** A still of the tube map, at a given stop. The interactive one is below. */
 function TubeStill({ at }: { at: number }) {
@@ -242,7 +186,7 @@ export function JobScreen() {
             <span className="rounded-md bg-(--ui-raised) px-2 py-0.5 font-mono text-[12px] text-(--ui-muted) ring-1 ring-(--ui-border)">
               SQ-2026-047
             </span>
-            <Chip status="To Quote" />
+            <StatusChip status="To Quote" />
           </div>
         </div>
       </div>
@@ -323,14 +267,6 @@ function Field({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-
-const remotes: [string, string][] = [
-  ["Somfy Situo RTS 1-channel remote", "$68.70"],
-  ["Somfy Situo RTS 5-channel remote", "$103.40"],
-  ["Somfy TaHoma Switch hub", "$246.40"],
-  ["Somfy Smoove 1 wall switch", "$62.70"],
-  ["Somfy solar panel kit", "$155.10"],
-];
 
 /** Measuring on site. The pricelist decides what's offered. */
 export function MeasureScreen() {
@@ -416,21 +352,6 @@ export function TotalsScreen() {
   );
 }
 
-const jobs: { name: string; address: string; status: Status }[] = [
-  { name: "James Ng", address: "12 Barrenjoey Rd, Avalon Beach NSW", status: "To Quote" },
-  { name: "Priya Patel", address: "9 Garden Ct, Narrabeen NSW", status: "Deposit Received" },
-  {
-    name: "Coastal Interiors",
-    address: "340 Pittwater Rd, Collaroy NSW",
-    status: "Install Scheduled",
-  },
-  { name: "Sofia Rossi", address: "22 Via Roma, Mona Vale NSW", status: "Quoted" },
-  { name: "Noah Wilson", address: "77 Harbour Rd, Avalon Beach NSW", status: "Ordered" },
-  { name: "Emma Clarke", address: "12 Maple Ln, Brookvale NSW", status: "Complete" },
-  { name: "Derek Shaw", address: "77 Cedar Rd, Dee Why NSW", status: "Cancelled" },
-  { name: "Bright Homes Pty Ltd", address: "45 Pittwater Rd, Mona Vale NSW", status: "Invoiced" },
-];
-
 /** Every job, searchable, with a call and the job a tap away. */
 export function JobsScreen() {
   return (
@@ -461,7 +382,7 @@ export function JobsScreen() {
                   <LuMapPin size={12} className="shrink-0" />
                   <span className="truncate">{job.address}</span>
                 </p>
-                <Chip status={job.status} className="mt-2" />
+                <StatusChip status={job.status} className="mt-2" />
               </div>
               <span className="grid size-9 place-items-center rounded-full bg-(--ui-raised) ring-1 ring-(--ui-border)">
                 <LuPhone size={15} />
@@ -479,59 +400,6 @@ export function JobsScreen() {
     </>
   );
 }
-
-const nav = ["Quotebook", "Calendar", "Clients", "Pricing", "Settings"];
-const rows: { name: string; address: string; phone: string; total: string; status: Status }[] = [
-  {
-    name: "James Ng",
-    address: "12 Barrenjoey Rd, Avalon Beach",
-    phone: "02 9918 1001",
-    total: "—",
-    status: "To Quote",
-  },
-  {
-    name: "Sofia Rossi",
-    address: "22 Via Roma, Mona Vale",
-    phone: "0417 987 654",
-    total: "$3,480.00",
-    status: "Quoted",
-  },
-  {
-    name: "Priya Patel",
-    address: "9 Garden Ct, Narrabeen",
-    phone: "0422 111 222",
-    total: "$5,056.00",
-    status: "Deposit Received",
-  },
-  {
-    name: "Noah Wilson",
-    address: "77 Harbour Rd, Avalon Beach",
-    phone: "02 9976 6655",
-    total: "$1,912.50",
-    status: "Ordered",
-  },
-  {
-    name: "Coastal Interiors",
-    address: "340 Pittwater Rd, Collaroy",
-    phone: "02 9971 4400",
-    total: "$12,640.00",
-    status: "Install Scheduled",
-  },
-  {
-    name: "Bright Homes Pty Ltd",
-    address: "45 Pittwater Rd, Mona Vale",
-    phone: "02 9948 2000",
-    total: "$7,215.00",
-    status: "Invoiced",
-  },
-  {
-    name: "Emma Clarke",
-    address: "12 Maple Ln, Brookvale",
-    phone: "0414 555 666",
-    total: "$1,262.42",
-    status: "Complete",
-  },
-];
 
 /** The office's view: every job in one table, filterable by stage. */
 export function DesktopJobs() {
@@ -598,7 +466,7 @@ export function DesktopJobs() {
                     {row.total}
                   </td>
                   <td className="px-3 py-3">
-                    <Chip status={row.status} />
+                    <StatusChip status={row.status} />
                   </td>
                   <td className="pr-3 text-(--ui-muted)">
                     <LuEllipsisVertical size={15} />

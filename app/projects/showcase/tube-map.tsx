@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { LuCalendarPlus, LuMail } from "react-icons/lu";
-import { type Status, statusHex, surface, themeClass } from "./app-ui";
+import { type Status, statusHex } from "./app-tokens";
+import { surface, themeClass } from "./app-ui";
 
 // The standard job's line, with each stop's description and the action it
 // puts in front of the office, as the backend's lifecycle serves them.

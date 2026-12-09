@@ -157,7 +157,7 @@ export function PowerSchematic() {
                   key={w.d}
                   d={w.d}
                   fill="none"
-                  stroke={live ? "#8a5cff" : "rgba(255,255,255,0.14)"}
+                  style={{ stroke: live ? "var(--pa)" : "rgba(255,255,255,0.14)" }}
                   strokeWidth={live ? 2 : 1.25}
                   className="transition-[stroke] duration-300"
                 />
@@ -178,7 +178,9 @@ export function PowerSchematic() {
                     fill={
                       sending ? "rgba(255,92,92,0.16)" : live ? "rgba(138,92,255,0.16)" : "#0b0b0b"
                     }
-                    stroke={sending ? "#ff5c5c" : live ? "#8a5cff" : "rgba(255,255,255,0.3)"}
+                    style={{
+                      stroke: sending ? "#ff5c5c" : live ? "var(--pa)" : "rgba(255,255,255,0.3)",
+                    }}
                     strokeWidth={live ? 1.5 : 1}
                   >
                     {sending ? (
