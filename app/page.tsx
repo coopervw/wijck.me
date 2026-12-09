@@ -30,7 +30,7 @@ export default function Page() {
         {/* One heading, the name in it from the first byte; only the look is typed. */}
         <h1 className="flex flex-col font-medium">
           <span className="text-[clamp(2.75rem,13vw,8.5rem)] leading-[0.95] tracking-tighter">
-            Hi, my name&apos;s
+            Hi, my name is
           </span>{" "}
           <TypedText className="min-h-[1.15em] font-mono text-[clamp(2.75rem,13vw,8.5rem)] leading-[1.1] font-normal tracking-[-0.08em] text-accent">
             Cooper.
