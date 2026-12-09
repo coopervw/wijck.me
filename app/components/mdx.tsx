@@ -1,3 +1,4 @@
+import { publicImageSize } from "app/lib/image-size";
 import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
 import { type MDXComponents, MDXRemote, type MDXRemoteProps } from "next-mdx-remote-client/rsc";
@@ -59,6 +60,26 @@ function RoundedImage(props: ImageProps) {
   return <Image className="rounded-lg" {...props} alt={props.alt} />;
 }
 
+/**
+ * A markdown image. Ones in public/ go through next/image at their real size,
+ * so the browser reserves the space and gets resized, lazy-loaded files. Any
+ * other URL (next/image only fetches hosts the config allows) is a plain
+ * lazy <img>, and so is a local file we can't measure.
+ */
+export function MarkdownImage({ src, alt, title }: ComponentPropsWithoutRef<"img">) {
+  if (typeof src !== "string") {
+    return null;
+  }
+  const size = src.startsWith("/") && !src.startsWith("//") ? publicImageSize(src) : undefined;
+  if (size) {
+    return (
+      <Image src={src} alt={alt ?? ""} title={title} width={size.width} height={size.height} />
+    );
+  }
+  // biome-ignore lint/performance/noImgElement: the source can't go through next/image, see above
+  return <img src={src} alt={alt ?? ""} title={title} loading="lazy" decoding="async" />;
+}
+
 function Code({ children, ...props }: ComponentPropsWithoutRef<"code">) {
   const codeHTML = highlight(textContent(children));
   // biome-ignore lint/security/noDangerouslySetInnerHtml: sugar-high escapes the source and only adds <span>s
@@ -113,6 +134,7 @@ const components: MDXComponents = {
   h5: (props: HeadingProps) => <Heading level={5} {...props} />,
   h6: (props: HeadingProps) => <Heading level={6} {...props} />,
   Image: RoundedImage,
+  img: MarkdownImage,
   a: CustomLink,
   code: Code,
   Table,

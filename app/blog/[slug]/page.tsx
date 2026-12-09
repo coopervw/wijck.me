@@ -32,12 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata | un
   });
   return {
     ...base,
+    authors: [{ name: siteOwner, url: baseUrl }],
     openGraph: {
       ...base.openGraph,
       type: "article",
       publishedTime: publishedAt,
       modifiedTime: updated ?? publishedAt,
-      authors: [baseUrl],
+      authors: [siteOwner],
     },
   };
 }

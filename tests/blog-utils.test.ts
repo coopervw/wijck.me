@@ -1,5 +1,7 @@
+import fs from "node:fs";
 import path from "node:path";
 import {
+  clearPostCache,
   formatDate,
   getBlogPost,
   getBlogPosts,
@@ -8,6 +10,7 @@ import {
   parsePost,
   sortPosts,
 } from "app/blog/utils";
+import { projects } from "app/projects/data";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const fixtures = path.join(import.meta.dirname, "fixtures");
@@ -183,5 +186,62 @@ describe("formatDate", () => {
 
   it("omits the relative part by default", () => {
     expect(formatDate("2024-08-02", false, at(2025, 1, 1))).toBe("2 August 2024");
+  });
+});
+
+describe("frontmatter project", () => {
+  const slug = projects[0].slug;
+
+  it("accepts the slug of a real project", () => {
+    expect(parse(post(`${valid}\nproject: ${slug}`)).metadata.project).toBe(slug);
+  });
+
+  it("rejects a project that doesn't exist, naming the file and the options", () => {
+    expect(() => parse(post(`${valid}\nproject: not-a-project`), "posts/typo.mdx")).toThrow(
+      new RegExp(`Invalid blog post posts/typo\\.mdx:[\\s\\S]*project[\\s\\S]*${slug}`),
+    );
+  });
+});
+
+describe("getBlogPosts in production", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    clearPostCache();
+  });
+
+  it("reads and parses every post once per process, however often it is asked", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    clearPostCache();
+    const read = vi.spyOn(fs, "readFileSync");
+    const files = fs.readdirSync(dir).filter((name) => name.endsWith(".mdx"));
+
+    for (let i = 0; i < 5; i++) {
+      getBlogPosts({ dir, publicDir });
+      getBlogPost("older-post", { dir, publicDir });
+    }
+
+    const postReads = read.mock.calls.filter(([file]) => String(file).startsWith(dir));
+    expect(postReads).toHaveLength(files.length);
+    expect(getBlogPosts({ dir, publicDir }).some((p) => p.metadata.draft)).toBe(false);
+  });
+
+  it("hands back a fresh array, so a caller can't corrupt the cache", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    clearPostCache();
+    getBlogPosts({ dir, publicDir }).length = 0;
+    expect(getBlogPosts({ dir, publicDir }).length).toBeGreaterThan(0);
+  });
+
+  it("re-reads on every call in development, so edits show up", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const read = vi.spyOn(fs, "readFileSync");
+    const files = fs.readdirSync(dir).filter((name) => name.endsWith(".mdx"));
+
+    getBlogPosts({ dir, publicDir });
+    getBlogPosts({ dir, publicDir });
+
+    const postReads = read.mock.calls.filter(([file]) => String(file).startsWith(dir));
+    expect(postReads).toHaveLength(files.length * 2);
   });
 });

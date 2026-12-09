@@ -1,3 +1,4 @@
+import { parseDate } from "app/blog/dates";
 import type { Post } from "app/blog/utils";
 import { baseUrl, siteOwner } from "app/lib/site";
 
@@ -13,10 +14,6 @@ export function escapeXml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => XML_ESCAPES[char]);
 }
 
-function publishedDate(publishedAt: string): Date {
-  return new Date(publishedAt.includes("T") ? publishedAt : `${publishedAt}T00:00:00Z`);
-}
-
 /** RSS 2.0 feed for the given posts, in the order given. */
 export function buildRssFeed(posts: readonly Post[]): string {
   const items = posts
@@ -27,7 +24,7 @@ export function buildRssFeed(posts: readonly Post[]): string {
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <description>${escapeXml(post.metadata.summary)}</description>
-      <pubDate>${publishedDate(post.metadata.publishedAt).toUTCString()}</pubDate>
+      <pubDate>${parseDate(post.metadata.publishedAt).toUTCString()}</pubDate>
     </item>`;
     })
     .join("\n");

@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { projects } from "app/projects/data";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import { z } from "zod";
+import { calendarDay, type Day, isTimestamp, parseDate } from "./dates";
 
 export const POSTS_DIR = path.join(process.cwd(), "app", "blog", "posts");
 const PUBLIC_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public");
@@ -30,7 +32,19 @@ export const metadataSchema = z.strictObject({
     .optional(),
   draft: z.boolean().default(false),
   /** Slug of the project this post writes up, shown on its product page. */
-  project: z.string().optional(),
+  project: z
+    .string()
+    // Checked lazily, at parse time, so a cycle between this module and the
+    // project data can never see an unfinished `projects`.
+    .superRefine((slug, ctx) => {
+      if (!projects.some((project) => project.slug === slug)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `is not a project. Use one of: ${projects.map((project) => project.slug).join(", ")}`,
+        });
+      }
+    })
+    .optional(),
   /** Posts in a series share a name and are ordered by part. */
   series: z.string().optional(),
   part: z.number().int().positive().optional(),
@@ -116,47 +130,66 @@ type GetBlogPostsOptions = {
   includeDrafts?: boolean;
 };
 
+/**
+ * Production reads and parses the posts once per process: they only change on
+ * deploy. Development re-reads every call so edits and new posts show up
+ * without a restart.
+ */
+const postCache = new Map<string, readonly Post[]>();
+
+/** Forget the production cache. Only tests need this. */
+export function clearPostCache(): void {
+  postCache.clear();
+}
+
+function readPosts(dir: string, publicDir: string): readonly Post[] {
+  // The posts directory is shipped via outputFileTracingIncludes in next.config.ts,
+  // so these reads are excluded from Turbopack's (whole-project) tracing.
+  return fs
+    .readdirSync(/*turbopackIgnore: true*/ dir)
+    .filter((name) => path.extname(name) === ".mdx")
+    .map((name) => {
+      const file = path.join(/*turbopackIgnore: true*/ dir, name);
+      return parsePost(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf-8"), file, publicDir);
+    });
+}
+
 /** Every post in the posts directory, validated and sorted newest first. */
 export function getBlogPosts({
   dir = POSTS_DIR,
   publicDir = PUBLIC_DIR,
   includeDrafts = process.env.NODE_ENV !== "production",
 }: GetBlogPostsOptions = {}): Post[] {
-  // The posts directory is shipped via outputFileTracingIncludes in next.config.ts,
-  // so these reads are excluded from Turbopack's (whole-project) tracing.
-  const posts = fs
-    .readdirSync(/*turbopackIgnore: true*/ dir)
-    .filter((name) => path.extname(name) === ".mdx")
-    .map((name) => {
-      const file = path.join(/*turbopackIgnore: true*/ dir, name);
-      return parsePost(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf-8"), file, publicDir);
-    })
-    .filter((post) => includeDrafts || !post.metadata.draft);
+  const key = JSON.stringify([dir, publicDir]);
+  const production = process.env.NODE_ENV === "production";
+  let all = production ? postCache.get(key) : undefined;
+  if (!all) {
+    all = readPosts(dir, publicDir);
+    if (production) {
+      postCache.set(key, all);
+    }
+  }
 
-  return sortPosts(posts);
+  return sortPosts(all.filter((post) => includeDrafts || !post.metadata.draft));
 }
 
 export function getBlogPost(slug: string, options?: GetBlogPostsOptions): Post | undefined {
   return getBlogPosts(options).find((post) => post.slug === slug);
 }
 
-/** Date-only strings are read as local midnight, so the calendar day never shifts. */
-function parseDate(date: string): Date {
-  return new Date(date.includes("T") ? date : `${date}T00:00:00`);
-}
-
 /** Whole calendar days/months/years between two dates, ignoring time of day. */
-function relativeDate(target: Date, now: Date): string {
-  const dayNumber = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000;
-  const days = dayNumber(now) - dayNumber(target);
+function relativeDate(target: Day, now: Date): string {
+  const dayNumber = (d: Day) => Date.UTC(d.year, d.month, d.date) / 86_400_000;
+  const today: Day = { year: now.getFullYear(), month: now.getMonth(), date: now.getDate() };
+  const days = dayNumber(today) - dayNumber(target);
   if (days <= 0) {
     return "Today";
   }
 
   const months =
-    (now.getFullYear() - target.getFullYear()) * 12 +
-    (now.getMonth() - target.getMonth()) -
-    (now.getDate() < target.getDate() ? 1 : 0);
+    (today.year - target.year) * 12 +
+    (today.month - target.month) -
+    (today.date < target.date ? 1 : 0);
   const years = Math.floor(months / 12);
 
   if (years > 0) {
@@ -169,16 +202,17 @@ function relativeDate(target: Date, now: Date): string {
 }
 
 export function formatDate(date: string, includeRelative = false, now = new Date()): string {
-  const target = parseDate(date);
-  const fullDate = target.toLocaleDateString("en-AU", {
+  const fullDate = parseDate(date).toLocaleDateString("en-AU", {
     day: "numeric",
     month: "long",
     year: "numeric",
+    // A date-only string names a calendar day, which must not shift with the viewer's zone.
+    timeZone: isTimestamp(date) ? undefined : "UTC",
   });
 
   if (!includeRelative) {
     return fullDate;
   }
 
-  return `${fullDate} (${relativeDate(target, now)})`;
+  return `${fullDate} (${relativeDate(calendarDay(date), now)})`;
 }
