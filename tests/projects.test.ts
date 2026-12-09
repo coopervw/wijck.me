@@ -18,13 +18,13 @@ describe("project registry", () => {
     expect(Object.keys(registry).sort()).toEqual(projects.map((p) => p.slug).sort());
   });
 
-  it.each(projects.map((p) => p.slug))("%s has a hero and card art", (slug) => {
+  it.each(projects.map((p) => p.slug))("%s has a hero and card art", async (slug) => {
     const entry = registry[slug];
-    expect(typeof entry.hero).toBe("function");
+    expect(typeof (await entry.hero())).toBe("function");
     // At least one of the card's two kinds of art.
     expect(typeof (entry.card.art ?? entry.card.figure)).toBe("function");
-    // The showcase is the one optional piece: absent, or a component.
-    expect(["undefined", "function"]).toContain(typeof entry.showcase);
+    // The showcase is the one optional piece: absent, or it loads a component.
+    if (entry.showcase) expect(typeof (await entry.showcase())).toBe("function");
   });
 
   it.each(projects)("$slug has an OG face", ({ og }) => {

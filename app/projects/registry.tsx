@@ -9,20 +9,18 @@ import {
   QuotebookCardArt,
   QuotebookCardFigure,
 } from "./heroes/card-art";
-import { HikesHero } from "./heroes/hikes";
-import { MeshboxHero } from "./heroes/meshbox";
-import { QuotebookHero } from "./heroes/quotebook";
-import { HikesShowcase } from "./showcase/hikes";
-import { MeshboxShowcase } from "./showcase/meshbox";
-import { QuotebookShowcase } from "./showcase/quotebook";
 
 type Piece = (props: { project: Project }) => React.ReactNode;
 
+// Heroes and showcases are loaded when a project's own page renders, so the
+// home page's cards, which only need the card art, don't pull them in.
+type Load<T> = () => Promise<T>;
+
 type Registration = {
   /** The product bit at the top of the project's page. */
-  hero: Piece;
+  hero: Load<Piece>;
   /** More of the product, under its features. Not every project has one. */
-  showcase?: () => React.ReactNode;
+  showcase?: Load<() => React.ReactNode>;
   /**
    * The home page card's art, and at least one of two kinds: `art` fills the
    * whole card, behind everything; `figure` is drawn in the slot between the
@@ -33,18 +31,18 @@ type Registration = {
 
 export const registry: Record<ProjectSlug, Registration> = {
   hikes: {
-    hero: HikesHero,
-    showcase: HikesShowcase,
+    hero: () => import("./heroes/hikes").then((m) => m.HikesHero),
+    showcase: () => import("./showcase/hikes").then((m) => m.HikesShowcase),
     card: { art: HikesCardArt },
   },
   meshbox: {
-    hero: MeshboxHero,
-    showcase: MeshboxShowcase,
+    hero: () => import("./heroes/meshbox").then((m) => m.MeshboxHero),
+    showcase: () => import("./showcase/meshbox").then((m) => m.MeshboxShowcase),
     card: { figure: MeshboxCardFigure },
   },
   quotebook: {
-    hero: QuotebookHero,
-    showcase: QuotebookShowcase,
+    hero: () => import("./heroes/quotebook").then((m) => m.QuotebookHero),
+    showcase: () => import("./showcase/quotebook").then((m) => m.QuotebookShowcase),
     card: { art: QuotebookCardArt, figure: QuotebookCardFigure },
   },
 };
