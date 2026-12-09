@@ -29,8 +29,7 @@ export default async function Page({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   // The hero, and the showcase under the features for the projects that have one.
-  const entry = registry[project.slug];
-  const [Hero, Showcase] = await Promise.all([entry.hero(), entry.showcase?.()]);
+  const { hero: Hero, showcase: Showcase } = registry[project.slug];
   const { bg, fg, ink, accent, link } = project.theme;
 
   const writeUps = getBlogPosts()

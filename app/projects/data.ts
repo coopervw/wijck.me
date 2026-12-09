@@ -19,10 +19,9 @@ export type OgFace = {
 };
 
 /**
- * What a project is, as data. Its components (hero, showcase, card art) are
- * registered in registry.tsx, keyed by the slug declared here, so adding a
- * project is two edits: an entry below, then the one the compiler asks for in
- * the registry.
+ * What a project is, as data. Its components are registered by the slug declared here, in registry.tsx (hero,
+ * showcase) and card-registry.tsx (card art), so adding a project is an entry
+ * below, then the edits the compiler asks for in those two.
  */
 type ProjectInput = {
   slug: string;

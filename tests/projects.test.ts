@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { cardRegistry } from "app/projects/card-registry";
 import { projects } from "app/projects/data";
 import { registry } from "app/projects/registry";
 import { paletteClasses } from "app/projects/showcase/app-tokens";
@@ -15,16 +16,19 @@ describe("project registry", () => {
   });
 
   it("registers exactly the projects in the data, no more", () => {
-    expect(Object.keys(registry).sort()).toEqual(projects.map((p) => p.slug).sort());
+    const slugs = projects.map((p) => p.slug).sort();
+    expect(Object.keys(registry).sort()).toEqual(slugs);
+    expect(Object.keys(cardRegistry).sort()).toEqual(slugs);
   });
 
-  it.each(projects.map((p) => p.slug))("%s has a hero and card art", async (slug) => {
+  it.each(projects.map((p) => p.slug))("%s has a hero and card art", (slug) => {
     const entry = registry[slug];
-    expect(typeof (await entry.hero())).toBe("function");
+    expect(typeof entry.hero).toBe("function");
     // At least one of the card's two kinds of art.
-    expect(typeof (entry.card.art ?? entry.card.figure)).toBe("function");
-    // The showcase is the one optional piece: absent, or it loads a component.
-    if (entry.showcase) expect(typeof (await entry.showcase())).toBe("function");
+    const card = cardRegistry[slug];
+    expect(typeof (card.art ?? card.figure)).toBe("function");
+    // The showcase is the one optional piece: absent, or a component.
+    expect(["undefined", "function"]).toContain(typeof entry.showcase);
   });
 
   it.each(projects)("$slug has an OG face", ({ og }) => {
