@@ -8,8 +8,8 @@ See the site here: [wijck.me](https://wijck.me)
 
 ## Development
 
-Needs Node 26 and pnpm (via corepack). Run `make` to list every command; the
-usual ones are `make dev`, `make check` (typecheck, lint, unit tests) and
+Needs the Node version in `.node-version` and pnpm (via corepack). Run `make`
+to list every command; the usual ones are `make dev`, `make check` (typecheck, lint, unit tests) and
 `make ci` (everything CI runs, including the Playwright smoke tests).
 
 Posts live in `app/blog/posts/*.mdx` with frontmatter:
@@ -21,11 +21,28 @@ publishedAt: "2026-01-28"
 summary: "One line for cards, RSS and link previews."
 image: "/images/cover.webp" # optional, must exist in public/
 draft: true # optional: shown in `make dev`, left out of production builds
+project: meshbox # optional: also list it under that project; must be a real slug
+series: "Building Meshbox" # optional, with part: 1, 2, … to order a series
 ---
 ```
 
-The build fails, naming the file, if a post's frontmatter is invalid or a
-published post is empty or points at a missing image.
+That's all a post needs: /blog, the home page, RSS, the sitemap, its project
+page and the tests all pick it up. The build fails, naming the file, if a
+post's frontmatter is invalid (an unknown `project` included), or a published
+post is empty or points at a missing image. Markdown images under `public/`
+are sized and optimised by next/image.
+
+A project is an entry in `app/projects/data.ts` (copy, theme, specs and the
+`og` face for its link preview) plus one line in each of two registries, and
+TypeScript fails until both are in:
+
+- `app/projects/registry.tsx`: its hero, and optionally a showcase.
+- `app/projects/card-registry.tsx`: its card art, a full-card `art` or a
+  `figure` (or both).
+
+Everything else (the /projects list, its page, the sitemap, the OG image and
+the tests, the e2e loop included) follows from the data. Site-wide values (name,
+URL, email, profiles, page list) live in `app/lib/site.ts`.
 
 ## Deploying
 
