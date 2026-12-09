@@ -9,6 +9,7 @@ const posts: Post[] = [
       title: "Tools & <Tricks>",
       publishedAt: "2025-03-04",
       summary: `What's "new" & improved`,
+      updated: "2025-06-01",
       draft: false,
     },
   },
@@ -23,7 +24,8 @@ const getBlogPosts = vi.fn(() => posts);
 vi.mock("app/blog/utils", () => ({ getBlogPosts: () => getBlogPosts() }));
 
 const { default: sitemap } = await import("app/sitemap");
-const { baseUrl } = await import("app/lib/site");
+const { baseUrl, pages } = await import("app/lib/site");
+const { projects } = await import("app/projects/data");
 const { default: robots } = await import("app/robots");
 const { buildRssFeed, escapeXml } = await import("app/rss/feed");
 const { GET: rss } = await import("app/rss/route");
@@ -33,24 +35,42 @@ beforeEach(() => {
 });
 
 describe("sitemap", () => {
-  it("lists every page, every project and every post, all on https://wijck.me", () => {
+  it("lists the home page, every page, every project, then every post, all on https://wijck.me", () => {
     const entries = sitemap();
 
     expect(baseUrl).toBe("https://wijck.me");
+    // Derived from the sources, so a new page or project doesn't break this;
+    // the order (home, pages, projects, posts) and the exact set still do.
     expect(entries.map((e) => e.url)).toEqual([
-      "https://wijck.me",
-      "https://wijck.me/blog",
-      "https://wijck.me/projects",
-      "https://wijck.me/now",
-      "https://wijck.me/uses",
-      "https://wijck.me/projects/meshbox",
-      "https://wijck.me/projects/hikes",
-      "https://wijck.me/projects/quotebook",
-      "https://wijck.me/blog/tools-and-tricks",
-      "https://wijck.me/blog/hello",
+      baseUrl,
+      ...pages.map((page) => `${baseUrl}${page.href}`),
+      ...projects.map((project) => `${baseUrl}/projects/${project.slug}`),
+      ...posts.map((post) => `${baseUrl}/blog/${post.slug}`),
     ]);
-    expect(entries.every((e) => e.url.startsWith("https://wijck.me"))).toBe(true);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
+    expect(entries.every((e) => e.url === baseUrl || e.url.startsWith(`${baseUrl}/`))).toBe(true);
+  });
+
+  it("dates only the posts: the day it changed, else the day it was published", () => {
+    const entries = sitemap();
+    const postUrls = new Set(posts.map((post) => `${baseUrl}/blog/${post.slug}`));
+
     expect(entries.find((e) => e.url.endsWith("/hello"))?.lastModified).toBe("2024-08-02");
+    expect(entries.find((e) => e.url.endsWith("/tools-and-tricks"))?.lastModified).toBe(
+      "2025-06-01",
+    );
+    for (const entry of entries.filter((e) => !postUrls.has(e.url))) {
+      expect(entry.lastModified, entry.url).toBeUndefined();
+    }
+  });
+
+  it("lists every project exactly once, newest first as the projects page does", () => {
+    const urls = sitemap()
+      .map((e) => e.url)
+      .filter((url) => url.includes("/projects/"));
+
+    expect(urls).toEqual(projects.map((project) => `${baseUrl}/projects/${project.slug}`));
+    expect(urls.length).toBeGreaterThan(0);
   });
 });
 

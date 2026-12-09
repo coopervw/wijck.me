@@ -1,6 +1,15 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
+import { getBlogPosts } from "../app/blog/utils";
+import { jobTitle, pages, baseUrl as SITE, siteOwner } from "../app/lib/site";
+import { projects } from "../app/projects/data";
 
-const SITE = "https://wijck.me";
+// Everything the site should serve, derived from the same sources the app
+// builds from, so a new post, project or page is covered without editing here.
+const postPaths = getBlogPosts({ includeDrafts: false }).map((post) => `/blog/${post.slug}`);
+const projectPaths = projects.map((project) => `/projects/${project.slug}`);
+const pagePaths: string[] = pages.map((page) => page.href);
 
 async function sitemapUrls(request: APIRequestContext): Promise<string[]> {
   const res = await request.get("/sitemap.xml");
@@ -8,33 +17,49 @@ async function sitemapUrls(request: APIRequestContext): Promise<string[]> {
   return [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 
-/** Local paths of every post, discovered from the sitemap. */
-async function postPaths(request: APIRequestContext): Promise<string[]> {
-  const paths = (await sitemapUrls(request))
-    .map((url) => new URL(url).pathname)
-    .filter((path) => path.startsWith("/blog/"));
-  expect(paths.length).toBeGreaterThan(0);
-  return paths;
+/** The sitemap's URLs as local paths ("/" for the home page). */
+async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
+  return (await sitemapUrls(request)).map((url) => (url === SITE ? "/" : new URL(url).pathname));
 }
 
-/** Fail the test on any console error or uncaught exception on the page. */
+/**
+ * Fail the test on any console error, uncaught exception or failed request on
+ * the page. The Pangram Pangram fonts are licensed and gitignored, so on a
+ * checkout without them (CI) their requests 404 by design; any other failed
+ * request is still an error.
+ */
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+    // The console line for a failed request carries no URL; the response
+    // listener below reports those, with it.
+    if (msg.type() === "error" && !msg.text().startsWith("Failed to load resource")) {
+      errors.push(`console: ${msg.text()}`);
+    }
   });
   page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+  page.on("response", (res) => {
+    const { pathname } = new URL(res.url());
+    if (res.status() >= 400 && !pathname.startsWith("/fonts/")) {
+      errors.push(`${res.status()}: ${pathname}`);
+    }
+  });
   return errors;
 }
 
-test("home page renders the intro and the blog list", async ({ page }) => {
+test("home page renders the intro, the projects and the blog list", async ({ page }) => {
   const errors = trackErrors(page);
   const res = await page.goto("/");
 
   expect(res?.status()).toBe(200);
-  await expect(page).toHaveTitle("Home | Cooper van Wijck");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hi, my name");
-  await expect(page.getByText("Cooper.")).toBeVisible();
+  await expect(page).toHaveTitle(`${siteOwner}, ${jobTitle}`);
+  // The name is in the heading from the first byte; only its look is typed.
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("Hi, my name");
+  await expect(heading).toContainText(`${siteOwner.split(" ")[0]}.`);
+  for (const path of projectPaths) {
+    await expect(page.locator(`main a[href="${path}"]`), path).toBeVisible();
+  }
   await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
   await expect(page.locator('main a[href^="/blog/"]').first()).toBeVisible();
   await expect(page.getByRole("navigation").getByRole("link", { name: "Home" })).toHaveAttribute(
@@ -49,16 +74,24 @@ test.describe("with reduced motion", () => {
 
   test("the name is shown straight away instead of being typed out", async ({ page }) => {
     await page.goto("/");
-    const intro = page.locator("h1 + div");
-    await expect(intro).toHaveText("Cooper.");
-    await expect(intro.locator("[data-typeit-id]")).toHaveCount(0);
+    const letters = page.locator("h1 .typed-letter");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Cooper.");
+    await expect(letters).toHaveText([..."Cooper."]);
+    // Typed out, each letter starts at font-size 0; with reduced motion none does.
+    const sizes = await letters.evaluateAll((els) =>
+      els.map((el) => Number.parseFloat(getComputedStyle(el).fontSize)),
+    );
+    expect(sizes.every((size) => size > 0)).toBe(true);
+    await expect(page.locator("h1 .prompt-cursor")).toHaveCSS("animation-name", "none");
   });
 });
 
 test("every post in the sitemap returns 200 and has a heading", async ({ page, request }) => {
   const errors = trackErrors(page);
+  expect(postPaths.length).toBeGreaterThan(0);
+  expect(await sitemapPaths(request)).toEqual(expect.arrayContaining(postPaths));
 
-  for (const path of await postPaths(request)) {
+  for (const path of postPaths) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.getByRole("heading", { level: 1 }), path).not.toBeEmpty();
@@ -69,7 +102,7 @@ test("every post in the sitemap returns 200 and has a heading", async ({ page, r
 
 test("/blog lists exactly the posts in the sitemap", async ({ page, request }) => {
   const errors = trackErrors(page);
-  const expected = (await postPaths(request)).sort();
+  const inSitemap = (await sitemapPaths(request)).filter((path) => path.startsWith("/blog/"));
 
   await page.goto("/blog");
   await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
@@ -77,15 +110,26 @@ test("/blog lists exactly the posts in the sitemap", async ({ page, request }) =
     .locator('main a[href^="/blog/"]')
     .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 
-  expect(listed.sort()).toEqual(expected);
+  expect(listed.sort()).toEqual([...inSitemap].sort());
+  expect(listed.sort()).toEqual([...postPaths].sort());
   expect(errors).toEqual([]);
+});
+
+test("the sitemap lists the home page, every page, every project and every post", async ({
+  request,
+}) => {
+  const paths = await sitemapPaths(request);
+
+  expect([...paths].sort()).toEqual(["/", ...pagePaths, ...projectPaths, ...postPaths].sort());
 });
 
 test("sitemap only lists https://wijck.me URLs", async ({ request }) => {
   const urls = await sitemapUrls(request);
 
   expect(urls).toContain(SITE);
-  expect(urls).toContain(`${SITE}/blog`);
+  for (const path of pagePaths) {
+    expect(urls).toContain(`${SITE}${path}`);
+  }
   for (const url of urls) {
     expect(url.startsWith(`${SITE}/`) || url === SITE, url).toBe(true);
   }
@@ -100,18 +144,18 @@ test("robots.txt and the RSS feed point at the live site", async ({ request }) =
   expect(rss.headers()["content-type"]).toContain("xml");
   const body = await rss.text();
   expect(body).toContain("<rss");
-  for (const path of await postPaths(request)) {
+  for (const path of postPaths) {
     expect(body).toContain(`<link>${SITE}${path}</link>`);
   }
 });
 
 test("unknown pages return a 404 with a proper title", async ({ page, request }) => {
-  for (const path of ["/does-not-exist", "/blog/does-not-exist"]) {
+  for (const path of ["/does-not-exist", "/blog/does-not-exist", "/projects/does-not-exist"]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 
   await page.goto("/does-not-exist");
-  await expect(page).toHaveTitle("Page not found | Cooper van Wijck");
+  await expect(page).toHaveTitle(`Page not found | ${siteOwner}`);
   await expect(page.getByRole("heading", { level: 1, name: "404" })).toBeVisible();
 });
 
@@ -125,10 +169,55 @@ test("responses carry the security headers", async ({ request }) => {
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 
-test("link previews have an Open Graph image", async ({ page, request }) => {
-  for (const path of ["/", "/blog", ...(await postPaths(request))]) {
+test("link previews have an Open Graph image", async ({ page }) => {
+  for (const path of ["/", ...pagePaths, ...projectPaths, ...postPaths]) {
     await page.goto(path);
     const image = page.locator('meta[property="og:image"]');
-    await expect(image, path).toHaveAttribute("content", /^https:\/\/wijck\.me\//);
+    await expect(image, path).toHaveAttribute("content", new RegExp(`^${SITE}/`));
+  }
+});
+
+test("the link-preview image route serves a PNG for the site, a title and every project", async ({
+  request,
+}) => {
+  // The route needs at least one font and the licensed ones are gitignored, so
+  // without them (CI) it crashes instead of falling back as its comment says;
+  // rendering is covered by tests/og-render.test.ts with a font supplied.
+  test.skip(
+    !existsSync(path.join(process.cwd(), "public", "fonts", "og", "PPNeueMontreal-Medium.ttf")),
+    "the licensed OG fonts are not on this checkout",
+  );
+  const queries = ["", "?title=Hello", ...projects.map((p) => `?project=${p.slug}`)];
+  for (const query of queries) {
+    const res = await request.get(`/og${query}`);
+    expect(res.status(), query).toBe(200);
+    expect(res.headers()["content-type"], query).toBe("image/png");
+    expect(res.headers()["cache-control"], query).toContain("max-age=");
+  }
+});
+
+test.describe("project pages", () => {
+  for (const project of projects) {
+    test(`/projects/${project.slug} renders ${project.name}`, async ({ page }) => {
+      const errors = trackErrors(page);
+      const res = await page.goto(`/projects/${project.slug}`);
+
+      expect(res?.status()).toBe(200);
+      await expect(page).toHaveTitle(`${project.name} | ${siteOwner}`);
+      // Some heroes set the name in their own case (Meshbox is "meshbox").
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        new RegExp(`^${project.name}$`, "i"),
+      );
+      await expect(page.getByText(project.tagline).first()).toBeVisible();
+      for (const feature of project.features) {
+        await expect(page.getByRole("heading", { name: feature.title })).toBeVisible();
+      }
+      await expect(page.getByRole("heading", { name: "Tech specs" })).toBeVisible();
+      for (const spec of project.specs) {
+        await expect(page.getByText(spec.value, { exact: true })).toBeVisible();
+      }
+      await expect(page.getByRole("heading", { name: "More on this idea" })).toBeVisible();
+      expect(errors).toEqual([]);
+    });
   }
 });
