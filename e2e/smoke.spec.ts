@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
 import { getBlogPosts } from "../app/blog/utils";
 import { jobTitle, pages, baseUrl as SITE, siteOwner } from "../app/lib/site";
@@ -180,13 +178,6 @@ test("link previews have an Open Graph image", async ({ page }) => {
 test("the link-preview image route serves a PNG for the site, a title and every project", async ({
   request,
 }) => {
-  // The route needs at least one font and the licensed ones are gitignored, so
-  // without them (CI) it crashes instead of falling back as its comment says;
-  // rendering is covered by tests/og-render.test.ts with a font supplied.
-  test.skip(
-    !existsSync(path.join(process.cwd(), "public", "fonts", "og", "PPNeueMontreal-Medium.ttf")),
-    "the licensed OG fonts are not on this checkout",
-  );
   const queries = ["", "?title=Hello", ...projects.map((p) => `?project=${p.slug}`)];
   for (const query of queries) {
     const res = await request.get(`/og${query}`);

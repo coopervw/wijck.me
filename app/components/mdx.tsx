@@ -41,7 +41,8 @@ function Table({ data }: TableProps) {
 function CustomLink(props: ComponentPropsWithoutRef<"a">) {
   const href = props.href ?? "";
 
-  if (href.startsWith("/")) {
+  // "//host/x" leaves the site, so it's external like any other host.
+  if (href.startsWith("/") && !href.startsWith("//")) {
     return (
       <Link href={href} {...props}>
         {props.children}

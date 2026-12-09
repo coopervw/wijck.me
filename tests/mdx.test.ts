@@ -117,9 +117,13 @@ describe("links", () => {
     expect(attrs.rel).toBe("noopener noreferrer");
   });
 
-  // CustomLink tests only for a leading "/", so "//host/x" (which leaves the
-  // site) goes through next/link as if internal. MarkdownImage does guard "//".
-  it.todo("treats a protocol-relative link as external");
+  it("treats a protocol-relative link as external", async () => {
+    const html = await mdx("[Elsewhere](//example.com/x)\n");
+    const attrs = attrsOf(html, /<a [^>]*href="\/\/example\.com\/x"[^>]*>/);
+
+    expect(attrs.target).toBe("_blank");
+    expect(attrs.rel).toBe("noopener noreferrer");
+  });
 });
 
 describe("markdown images", () => {

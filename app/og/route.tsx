@@ -7,8 +7,9 @@ import { getProject, type OgFace } from "app/projects/data";
 import { ImageResponse } from "next/og";
 
 // Pangram Pangram faces are trial-licensed and never committed, so they're
-// only here on a machine that has them; without them the card falls back to
-// the renderer's own sans and still reads fine.
+// only here on a machine that has them. The renderer needs at least one font,
+// so without them (CI, a fresh clone) the card is set in the Geist face Next
+// ships with its image renderer, which the standalone build also carries.
 const FONTS = [
   { name: "Montreal", file: "PPNeueMontreal-Medium.ttf", weight: 500 },
   { name: "Mono", file: "PPNeueMontrealMono-Book.ttf", weight: 400 },
@@ -35,7 +36,19 @@ async function loadFonts() {
       }
     }),
   );
-  return loaded.filter((f) => f !== null);
+  const fonts = loaded.filter((f) => f !== null);
+  if (fonts.length > 0) return fonts;
+  const geist = path.join(
+    process.cwd(),
+    "node_modules",
+    "next",
+    "dist",
+    "compiled",
+    "@vercel",
+    "og",
+    "Geist-Regular.ttf",
+  );
+  return [{ name: "Geist", data: await readFile(geist), weight: 400, style: "normal" } as const];
 }
 
 // The card for a given URL never changes between deploys, and deploys
