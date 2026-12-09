@@ -1,8 +1,5 @@
-import { baseUrl } from "app/sitemap";
 import type { Metadata } from "next";
-
-export const siteOwner = "Cooper van Wijck";
-export const jobTitle = "AI Engineering Team Lead";
+import { baseUrl, employer, jobTitle, profiles, siteName, siteOwner } from "./site";
 
 /** One id for the person, so every page's structured data points at the same Cooper. */
 export const personId = `${baseUrl}/#person`;
@@ -18,19 +15,19 @@ export const siteGraph = {
       url: baseUrl,
       image: `${baseUrl}/apple-icon.png`,
       jobTitle,
-      worksFor: { "@type": "Organization", name: "HUB24", url: "https://hub24.com.au" },
+      worksFor: { "@type": "Organization", name: employer.name, url: employer.url },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "UNSW Sydney",
         url: "https://www.unsw.edu.au",
       },
       knowsAbout: ["Artificial intelligence", "Software engineering", "Law"],
-      sameAs: ["https://www.linkedin.com/in/cooper-van-wijck/", "https://github.com/coopervw"],
+      sameAs: [profiles.linkedin, profiles.github],
     },
     {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
-      name: "wijck.me",
+      name: siteName,
       url: baseUrl,
       inLanguage: "en-AU",
       author: { "@id": personId },
@@ -78,7 +75,7 @@ export function pageMetadata({
   absoluteTitle = false,
 }: {
   title: string;
-  /** Use the title as is, without the site's " | Cooper van Wijck" suffix. */
+  /** Use the title as is, without the site's " | <owner name>" suffix. */
   absoluteTitle?: boolean;
   description: string;
   path: string;
@@ -92,7 +89,7 @@ export function pageMetadata({
       title,
       description,
       url: `${baseUrl}${path}`,
-      siteName: "wijck.me",
+      siteName,
       locale: "en_AU",
       type: "website",
       images: [{ url: image, ...OG_IMAGE_SIZE, alt: title }],

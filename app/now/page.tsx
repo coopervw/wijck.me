@@ -1,8 +1,9 @@
 import { PageHeader } from "app/components/page-header";
 import { pageMetadata } from "app/lib/metadata";
+import { siteOwner } from "app/lib/site";
 export const metadata = pageMetadata({
   title: "Now",
-  description: "What Cooper van Wijck is doing now.",
+  description: `What ${siteOwner} is doing now.`,
   path: "/now",
 });
 

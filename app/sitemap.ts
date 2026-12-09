@@ -1,8 +1,7 @@
 import { getBlogPosts } from "app/blog/utils";
+import { baseUrl, pages } from "app/lib/site";
 import { projects } from "app/projects/data";
 import type { MetadataRoute } from "next";
-
-export const baseUrl = "https://wijck.me";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getBlogPosts().map((post) => ({
@@ -12,10 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     "",
-    "/blog",
-    "/projects",
-    "/now",
-    "/uses",
+    ...pages.map((p) => p.href),
     ...projects.map((p) => `/projects/${p.slug}`),
     // No lastModified: these pages have no honest date, and a date that is
     // always today teaches crawlers to ignore the field.

@@ -1,5 +1,7 @@
-# Keep in step with "engines" in package.json and node-version in CI.
-FROM node:26-alpine AS base
+# Node major: keep in step with .node-version (checked by tests/infra.test.ts).
+ARG NODE_VERSION=26
+
+FROM node:${NODE_VERSION}-alpine AS base
 
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
@@ -33,7 +35,7 @@ RUN --mount=type=cache,id=next-cache,target=/app/.next/cache \
   pnpm build
 
 # Production image, copy all the files and run next
-FROM node:26-alpine AS runner
+FROM node:${NODE_VERSION}-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production

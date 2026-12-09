@@ -1,11 +1,12 @@
 import { PageHeader } from "app/components/page-header";
 import { ProjectCard } from "app/components/project-card";
 import { pageMetadata } from "app/lib/metadata";
+import { siteOwner } from "app/lib/site";
 import { projects } from "./data";
 
 export const metadata = pageMetadata({
   title: "Projects",
-  description: "Things Cooper van Wijck has built outside work.",
+  description: `Things ${siteOwner} has built outside work.`,
   path: "/projects",
 });
 

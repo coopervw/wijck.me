@@ -1,8 +1,7 @@
 "use client";
 
+import { contactEmail as email } from "app/lib/site";
 import { useEffect, useState } from "react";
-
-const email = "cooper@vanwijck.me";
 
 const icon = {
   arrow: "M3 8h9M8.5 4l4 4-4 4",

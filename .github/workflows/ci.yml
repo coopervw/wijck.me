@@ -29,31 +29,17 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          # Keep in step with the Dockerfile and "engines" in package.json.
-          node-version: 26
+          node-version-file: .node-version
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Lint and format check
-        run: pnpm lint
-
-      - name: Unit tests
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
-
       - name: Install Playwright browser
         run: pnpm test:e2e:install
 
-      - name: Smoke tests against the production build
-        run: pnpm test:e2e
-        env:
-          E2E_SKIP_BUILD: 1
+      # One definition of the pipeline: typecheck, lint, unit tests, build, smoke tests.
+      - name: Run make ci
+        run: make ci
 
       - name: Upload Playwright report
         if: failure()

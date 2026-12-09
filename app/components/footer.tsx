@@ -1,3 +1,4 @@
+import { contactEmail, profiles } from "app/lib/site";
 import { IoIosMail, IoLogoRss } from "react-icons/io";
 import { SiGithub } from "react-icons/si";
 import { Clocks } from "./clocks";
@@ -23,19 +24,19 @@ function LinkedInIcon({ size = 22 }: { size?: number }) {
 // the drawn marks match (~19px); the mail and RSS glyphs carry inner padding.
 const links = [
   {
-    href: "https://www.linkedin.com/in/cooper-van-wijck/",
+    href: profiles.linkedin,
     label: "LinkedIn",
     hover: "hover:text-[#0a66c2]",
     icon: <LinkedInIcon size={19} />,
   },
   {
-    href: "https://github.com/coopervw",
+    href: profiles.github,
     label: "GitHub",
     hover: "hover:text-[#2da44e]",
     icon: <SiGithub size={19} aria-hidden="true" />,
   },
   {
-    href: "mailto:cooper@vanwijck.me",
+    href: `mailto:${contactEmail}`,
     label: "Email",
     hover: "hover:text-[#ff3b30]",
     icon: <IoIosMail size={27} aria-hidden="true" />,

@@ -50,7 +50,7 @@ test-docker: ## Smoke tests against the running container (make up first)
 
 check: typecheck lint test ## Fast gate: typecheck, lint, unit tests
 
-ci: check build ## Everything CI runs: check, build, then smoke tests on that build
+ci: check build ## Everything CI runs (make ci is the only pipeline definition): check, build, smoke tests
 	E2E_SKIP_BUILD=1 pnpm test:e2e
 
 # ── Docker (as deployed on the Mac mini, behind Caddy) ───────────────────────

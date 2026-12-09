@@ -22,7 +22,8 @@ const posts: Post[] = [
 const getBlogPosts = vi.fn(() => posts);
 vi.mock("app/blog/utils", () => ({ getBlogPosts: () => getBlogPosts() }));
 
-const { default: sitemap, baseUrl } = await import("app/sitemap");
+const { default: sitemap } = await import("app/sitemap");
+const { baseUrl } = await import("app/lib/site");
 const { default: robots } = await import("app/robots");
 const { buildRssFeed, escapeXml } = await import("app/rss/feed");
 const { GET: rss } = await import("app/rss/route");

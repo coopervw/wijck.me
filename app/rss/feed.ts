@@ -1,5 +1,5 @@
 import type { Post } from "app/blog/utils";
-import { baseUrl } from "app/sitemap";
+import { baseUrl, siteOwner } from "app/lib/site";
 
 const XML_ESCAPES: Record<string, string> = {
   "&": "&amp;",
@@ -35,9 +35,9 @@ export function buildRssFeed(posts: readonly Post[]): string {
   return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Cooper van Wijck</title>
+    <title>${siteOwner}</title>
     <link>${baseUrl}</link>
-    <description>Writing by Cooper van Wijck on AI, engineering, law and the things I build.</description>
+    <description>Writing by ${siteOwner} on AI, engineering, law and the things I build.</description>
     <language>en-au</language>
     <atom:link href="${baseUrl}/rss" rel="self" type="application/rss+xml" />
 ${items}

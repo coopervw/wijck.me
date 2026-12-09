@@ -2,10 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { OG_IMAGE_SIZE, OG_TITLE_MAX } from "app/lib/metadata";
 import { SIGNATURE_PATH as SIGNATURE } from "app/lib/signature-path";
+import { ACCENT, siteName, siteOwner } from "app/lib/site";
 import { getProject } from "app/projects/data";
 import { ImageResponse } from "next/og";
-
-const ACCENT = "#0a50ff";
 
 // Pangram Pangram faces are trial-licensed and never committed, so they're
 // only here on a machine that has them; without them the card falls back to
@@ -66,7 +65,7 @@ export async function GET(request: Request) {
       >
         <div style={{ fontFamily: mono }} tw="flex justify-between text-2xl opacity-70">
           <span>{project.year}</span>
-          <span>wijck.me/projects</span>
+          <span>{`${siteName}/projects`}</span>
         </div>
         <div tw="flex flex-col">
           <div
@@ -111,10 +110,10 @@ export async function GET(request: Request) {
           }}
           tw="flex text-black"
         >
-          {title ?? "Cooper van Wijck"}
+          {title ?? siteOwner}
         </div>
         <div style={{ fontFamily: mono }} tw="flex items-center mt-8 text-3xl text-neutral-500">
-          <span>wijck.me</span>
+          <span>{siteName}</span>
           <span style={{ background: ACCENT }} tw="ml-3 w-5 h-8" />
         </div>
       </div>

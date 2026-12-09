@@ -6,15 +6,16 @@ import { BlogPosts } from "app/components/posts";
 import { ProjectCard } from "app/components/project-card";
 import { SayHello } from "app/components/say-hello";
 import { TypedText } from "app/components/typed";
-import { jobTitle, ogImageUrl, pageMetadata, siteGraph, siteOwner } from "app/lib/metadata";
+import { ogImageUrl, pageMetadata, siteGraph } from "app/lib/metadata";
 import { preloadFonts } from "app/lib/preload-fonts";
+import { employer, jobTitle, siteOwner } from "app/lib/site";
 import { projects } from "app/projects/data";
 import Link from "next/link";
 
 export const metadata = pageMetadata({
   title: `${siteOwner}, ${jobTitle}`,
   absoluteTitle: true,
-  description: `${siteOwner} is an ${jobTitle} at HUB24 with degrees in computer science and law from UNSW. Projects, writing, and what's on now.`,
+  description: `${siteOwner} is an ${jobTitle} at ${employer.name} with degrees in computer science and law from UNSW. Projects, writing, and what's on now.`,
   path: "/",
   image: ogImageUrl(),
 });

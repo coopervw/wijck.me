@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!pnpm-lock.yaml", "!tests/fixtures"]
+    "includes": ["**", "!pnpm-lock.yaml", "!tests/fixtures", "!.claude"]
   },
   "formatter": {
     "enabled": true,

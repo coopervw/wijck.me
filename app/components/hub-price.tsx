@@ -1,4 +1,5 @@
 import { getSharePrice } from "app/lib/share-price";
+import { employer } from "app/lib/site";
 
 const day = new Intl.DateTimeFormat("en-AU", {
   timeZone: "Australia/Sydney",
@@ -19,17 +20,11 @@ const time = new Intl.DateTimeFormat("en-AU", {
 export async function HubPrice() {
   const quote = await getSharePrice();
   const link = (children: React.ReactNode, title?: string) => (
-    <a
-      href="https://hub24.com.au"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="link"
-      title={title}
-    >
+    <a href={employer.url} target="_blank" rel="noopener noreferrer" className="link" title={title}>
       {children}
     </a>
   );
-  if (!quote) return link("HUB24");
+  if (!quote) return link(employer.name);
 
   const move = Math.round(quote.changePercent * 100) / 100;
   const shown = `${move > 0 ? "+" : move < 0 ? "−" : ""}${Math.abs(move).toFixed(2)}%`;
@@ -45,7 +40,8 @@ export async function HubPrice() {
 
   return link(
     <>
-      HUB24 <span className={tone}>({shown})</span>
+      {`${employer.name} `}
+      <span className={tone}>({shown})</span>
     </>,
     `ASX: HUB $${quote.price.toFixed(2)} (${when})`,
   );

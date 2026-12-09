@@ -5,23 +5,23 @@ import Footer from "./components/footer";
 import { Navbar } from "./components/nav";
 import { OG_IMAGE_SIZE, ogImageUrl } from "./lib/metadata";
 import { preloadFonts } from "./lib/preload-fonts";
-import { baseUrl } from "./sitemap";
+import { baseUrl, siteName, siteOwner } from "./lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "wijck.me | Cooper van Wijck's Portfolio and Blog",
-    template: "%s | Cooper van Wijck",
+    default: `${siteName} | ${siteOwner}'s Portfolio and Blog`,
+    template: `%s | ${siteOwner}`,
   },
   description: blurb,
   openGraph: {
-    title: "Cooper van Wijck",
+    title: siteOwner,
     description: blurb,
     url: baseUrl,
-    siteName: "wijck.me",
+    siteName,
     locale: "en_AU",
     type: "website",
-    images: [{ url: ogImageUrl(), ...OG_IMAGE_SIZE, alt: "Cooper van Wijck" }],
+    images: [{ url: ogImageUrl(), ...OG_IMAGE_SIZE, alt: siteOwner }],
   },
   twitter: {
     card: "summary_large_image",

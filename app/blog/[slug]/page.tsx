@@ -1,8 +1,8 @@
 import { formatDate, getBlogPost, getBlogPosts } from "app/blog/utils";
 import { JsonLd } from "app/components/json-ld";
 import { CustomMDX } from "app/components/mdx";
-import { pageMetadata, personId, postImageUrl, siteOwner } from "app/lib/metadata";
-import { baseUrl } from "app/sitemap";
+import { pageMetadata, personId, postImageUrl } from "app/lib/metadata";
+import { baseUrl, siteOwner } from "app/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -71,7 +71,8 @@ export default async function Blog({ params }: Props) {
           {post.metadata.title}
         </h1>
         <p className="mt-4 font-mono text-sm text-neutral-500 dark:text-neutral-400">
-          {formatDate(post.metadata.publishedAt)} · Cooper van Wijck
+          {formatDate(post.metadata.publishedAt)}
+          {` · ${siteOwner}`}
         </p>
       </header>
       <article className="prose">

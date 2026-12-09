@@ -1,16 +1,10 @@
 "use client";
 
+import { navPages, siteName } from "app/lib/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 import { PenDivider, Signature } from "./signature";
-
-const navItems = [
-  { href: "/projects", name: "Projects" },
-  { href: "/blog", name: "Blog" },
-  { href: "/now", name: "Now" },
-  { href: "/uses", name: "Uses" },
-];
 
 type Pill = { left: number; width: number; visible: boolean };
 
@@ -25,7 +19,7 @@ export function Navbar() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pill, setPill] = useState<Pill>({ left: 0, width: 0, visible: false });
 
-  const active = navItems.find(({ href }) => pathname.startsWith(href))?.href ?? null;
+  const active = navPages.find(({ href }) => pathname.startsWith(href))?.href ?? null;
   const target = hovered ?? active;
 
   useLayoutEffect(() => {
@@ -52,7 +46,7 @@ export function Navbar() {
           <Signature className="h-6 w-auto sm:h-7" />
           <PenDivider className="hidden h-5 w-auto text-neutral-300 sm:block dark:text-neutral-700" />
           <span className="hidden font-bit text-2xl leading-none tracking-tight text-neutral-600 transition-interactive dark:text-neutral-400 group-hover:text-accent sm:inline">
-            wijck.me
+            {siteName}
           </span>
         </Link>
         <ul
@@ -71,7 +65,7 @@ export function Navbar() {
                 "left var(--duration-slow) var(--ease-smooth), width var(--duration-slow) var(--ease-smooth), opacity var(--duration-base) var(--ease-fade)",
             }}
           />
-          {navItems.map(({ href, name }) => {
+          {navPages.map(({ href, name }) => {
             const isActive = href === active;
             return (
               <li key={href}>

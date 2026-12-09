@@ -1,6 +1,7 @@
 "use client";
 
 import { SIGNATURE_PATH } from "app/lib/signature-path";
+import { siteOwner } from "app/lib/site";
 import { useEffect, useRef } from "react";
 
 // The pen starts slow and picks up speed, then lands rather than stopping dead.
@@ -110,7 +111,7 @@ export function Signature({ className = "" }: { className?: string }) {
       viewBox="19 186 460 130"
       fill="none"
       role="img"
-      aria-label="Cooper van Wijck"
+      aria-label={siteOwner}
       className={`signature ${className}`}
     >
       <path
