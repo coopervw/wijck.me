@@ -140,7 +140,7 @@ export function Harmonics() {
           ))}
           {spikes.map((s) => {
             const colour =
-              s.n === 1 ? "#fff" : s.hit ? (s.hit.off ? "#ffb84d" : "#ff5c5c") : "#8a5cff";
+              s.n === 1 ? "#fff" : s.hit ? (s.hit.off ? "#ffb84d" : "#ff5c5c") : "var(--pa)";
             return (
               <g key={s.n}>
                 <line
@@ -148,12 +148,18 @@ export function Harmonics() {
                   x2={x(s.f)}
                   y1={BASE}
                   y2={y(s.db)}
-                  stroke={colour}
+                  style={{ stroke: colour }}
                   strokeWidth={s.n === 1 ? 2.5 : 2}
                 />
-                <circle cx={x(s.f)} cy={y(s.db)} r="2.5" fill={colour} />
+                <circle cx={x(s.f)} cy={y(s.db)} r="2.5" style={{ fill: colour }} />
                 {s.n <= 6 || s.hit ? (
-                  <text x={x(s.f)} y={y(s.db) - 7} fontSize="9.5" fill={colour} textAnchor="middle">
+                  <text
+                    x={x(s.f)}
+                    y={y(s.db) - 7}
+                    fontSize="9.5"
+                    style={{ fill: colour }}
+                    textAnchor="middle"
+                  >
                     {s.n === 1 ? "tx" : `×${s.n}`}
                   </text>
                 ) : null}
@@ -178,7 +184,7 @@ export function Harmonics() {
               width={x(modules[k].hi) - x(modules[k].lo)}
               height="6"
               rx="3"
-              fill={k === mod ? "#8a5cff" : "rgba(255,255,255,0.14)"}
+              style={{ fill: k === mod ? "var(--pa)" : "rgba(255,255,255,0.14)" }}
             />
           ))}
           <text x={L} y={BASE + 52} fontSize="9.5" fill="#7a7a7a">

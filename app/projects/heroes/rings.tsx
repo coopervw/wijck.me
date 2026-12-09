@@ -11,6 +11,9 @@ const centres: [number, number][] = [
   [385.74, 382.86],
 ];
 
+/** The Shadeco ring orange (a Tailwind text colour), for the hero's rings and the card's alike. */
+export const RING_ORANGE = "text-[#ff7425]";
+
 /**
  * The rings, drawn in currentColor. Sized and placed by the caller; the hero
  * blows them up past its edges so only their arcs cross it.

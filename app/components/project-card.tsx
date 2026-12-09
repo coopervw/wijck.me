@@ -1,5 +1,5 @@
+import { CardArt, CardFigure } from "app/projects/card-registry";
 import type { Project } from "app/projects/data";
-import { CardArt, CardFigure } from "app/projects/heroes/card-art";
 import { PointerVars } from "app/projects/heroes/pointer-vars";
 import Link from "next/link";
 import type { CSSProperties } from "react";

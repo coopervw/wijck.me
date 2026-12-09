@@ -1,6 +1,7 @@
 import { Browser, Phone } from "./app-ui";
 import { Carousel } from "./carousel";
 import { PriceGrid } from "./price-grid";
+import { body, heading } from "./prose";
 import {
   CalendarScreen,
   DesktopJobs,
@@ -10,9 +11,6 @@ import {
   TotalsScreen,
 } from "./screens";
 import { TubeMap } from "./tube-map";
-
-const heading = "text-[clamp(2.25rem,5.5vw,4rem)] leading-[1.02] font-medium tracking-tight";
-const body = "mt-5 text-lg text-neutral-600 dark:text-neutral-400";
 
 const slides: { screen: React.ReactNode; dark?: boolean; caption: string }[] = [
   { screen: <CalendarScreen />, caption: "The day's jobs, each a tap from a call or directions." },

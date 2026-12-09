@@ -1,32 +1,14 @@
 import { getBlogPosts } from "app/blog/utils";
 import { BlogPosts } from "app/components/posts";
 import { ogImageUrl, pageMetadata } from "app/lib/metadata";
-import { getProject, type Project, projects } from "app/projects/data";
-import { HikesHero } from "app/projects/heroes/hikes";
-import { MeshboxHero } from "app/projects/heroes/meshbox";
-import { QuotebookHero } from "app/projects/heroes/quotebook";
+import { getProject, projects } from "app/projects/data";
 import { Features } from "app/projects/layouts";
-import { HikesShowcase } from "app/projects/showcase/hikes";
-import { MeshboxShowcase } from "app/projects/showcase/meshbox";
-import { QuotebookShowcase } from "app/projects/showcase/quotebook";
+import { registry } from "app/projects/registry";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 
 type Props = { params: Promise<{ slug: string }> };
-
-const heroes: Record<string, (props: { project: Project }) => React.ReactNode> = {
-  quotebook: QuotebookHero,
-  hikes: HikesHero,
-  meshbox: MeshboxHero,
-};
-
-// More of the product, under its features, for the projects that have it.
-const showcases: Record<string, () => React.ReactNode> = {
-  hikes: HikesShowcase,
-  meshbox: MeshboxShowcase,
-  quotebook: QuotebookShowcase,
-};
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -46,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
-  const Hero = heroes[project.slug];
-  const Showcase = showcases[project.slug];
+  // The hero, and the showcase under the features for the projects that have one.
+  const { hero: Hero, showcase: Showcase } = registry[project.slug];
   const { bg, fg, ink, accent, link } = project.theme;
 
   const writeUps = getBlogPosts()
@@ -63,7 +45,7 @@ export default async function Page({ params }: Props) {
       }
     >
       {/* The product bit. */}
-      {Hero ? <Hero project={project} /> : null}
+      <Hero project={project} />
 
       <section className="mx-2 py-20 sm:mx-0 sm:py-28">
         <p className="max-w-4xl text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.1] font-medium tracking-tight">

@@ -33,7 +33,7 @@ function NavBar({ title, right }: { title: string; right?: React.ReactNode }) {
   );
 }
 
-function Chip({ children, color }: { children: React.ReactNode; color: string }) {
+function TintChip({ children, color }: { children: React.ReactNode; color: string }) {
   return (
     <span
       className="inline-flex items-center gap-[4px] rounded-full px-[8px] py-[4px] text-[12px] font-medium"
@@ -107,13 +107,13 @@ export function BoxScreen() {
               Connected · syncing log
             </div>
             <div className="mt-[10px] flex flex-wrap gap-[6px]">
-              <Chip color="#409cff">
+              <TintChip color="#409cff">
                 <LuMapPin size={12} /> 9 sats
-              </Chip>
-              <Chip color="#bf7af0">3 nearby</Chip>
-              <Chip color="#ff6961">
+              </TintChip>
+              <TintChip color="#bf7af0">3 nearby</TintChip>
+              <TintChip color="#ff6961">
                 <LuAntenna size={12} /> Radio on
-              </Chip>
+              </TintChip>
             </div>
           </div>
           <svg viewBox="0 0 64 64" className="size-[64px]" aria-hidden="true">
