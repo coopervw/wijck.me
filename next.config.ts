@@ -31,10 +31,14 @@ const nextConfig: NextConfig = {
     const keep = (seconds: number) => [
       { key: "Cache-Control", value: `public, max-age=${seconds}, stale-while-revalidate=604800` },
     ];
+    // The email signature (email-signature/) loads the fonts from here, and
+    // a font from another origin is only used if the response allows it.
+    const anyOrigin = { key: "Access-Control-Allow-Origin", value: "*" };
     return [
       { source: "/:path*", headers: securityHeaders },
-      { source: "/fonts/:path*", headers: keep(2592000) },
+      { source: "/fonts/:path*", headers: [...keep(2592000), anyOrigin] },
       { source: "/images/:path*", headers: keep(86400) },
+      { source: "/email/:path*", headers: keep(86400) },
     ];
   },
 };

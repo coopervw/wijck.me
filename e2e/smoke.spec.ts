@@ -167,6 +167,18 @@ test("responses carry the security headers", async ({ request }) => {
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 
+test("the email signature's image and fonts can be loaded from mail", async ({ request }) => {
+  const mark = await request.get("/email/mark@3x.png");
+  expect(mark.status()).toBe(200);
+  expect(mark.headers()["content-type"]).toBe("image/png");
+
+  // The fonts are gitignored, so CI has none to fetch: only check the header
+  // where the file is there.
+  const font = await request.get("/fonts/PPNeueMontreal-Book.woff2");
+  test.skip(font.status() === 404, "no licensed fonts in this checkout");
+  expect(font.headers()["access-control-allow-origin"]).toBe("*");
+});
+
 test("link previews have an Open Graph image", async ({ page }) => {
   for (const path of ["/", ...pagePaths, ...projectPaths, ...postPaths]) {
     await page.goto(path);
