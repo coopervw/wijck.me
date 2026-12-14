@@ -48,3 +48,6 @@ public/fonts/
 
 # Claude Code worktrees
 .claude/worktrees/
+
+# Originals saved by email-signature/install.sh
+email-signature/backups/
