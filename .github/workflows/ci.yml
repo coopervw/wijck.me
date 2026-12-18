@@ -78,10 +78,13 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      # Only the grouped minor-and-patch PR merges itself. Dependabot puts
+      # anything it treats as breaking in its own PR, including 0.x bumps
+      # like 0.42 -> 0.48, which fetch-metadata still calls semver-minor.
       - id: meta
         uses: dependabot/fetch-metadata@v2
       - name: Merge
-        if: steps.meta.outputs.update-type == 'version-update:semver-minor' || steps.meta.outputs.update-type == 'version-update:semver-patch'
+        if: steps.meta.outputs.dependency-group == 'minor-and-patch' && (steps.meta.outputs.update-type == 'version-update:semver-minor' || steps.meta.outputs.update-type == 'version-update:semver-patch')
         run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --delete-branch
         env:
           PR: ${{ github.event.pull_request.number }}
