@@ -1,0 +1,33 @@
+# Dependency updates, merged and deployed without a human (see
+# .github/workflows/ci.yml, job "automerge"):
+#  - Minor and patch updates are grouped into one PR per ecosystem. CI runs on
+#    it and, when every check passes, the automerge job squash-merges it.
+#  - Major updates come as one PR each and wait: they are reviewed weekly and
+#    merged by hand.
+# Package ecosystems are checked daily so security fixes land within a day.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "01:00"
+      timezone: "Australia/Sydney"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "deps"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      time: "01:00"
+      timezone: "Australia/Sydney"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "deps"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
