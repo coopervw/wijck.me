@@ -1,5 +1,6 @@
 import type { Project } from "../data";
 import { Enclosure } from "./enclosure";
+import still from "./enclosure-hero.webp";
 
 /**
  * Black panel, the name in NeueBit like a radio's LCD, and the real enclosure
@@ -19,7 +20,12 @@ export function MeshboxHero({ project }: { project: Project }) {
       </div>
 
       <h1 className={`${title} z-0`}>meshbox</h1>
-      <Enclosure color={project.theme.accent} className="absolute inset-0 z-10" />
+      <Enclosure
+        color={project.theme.accent}
+        still={still.src}
+        priority
+        className="absolute inset-0 z-10"
+      />
       <p
         className={`${title} z-20 text-transparent [-webkit-text-stroke:1.5px_var(--fg)]`}
         aria-hidden="true"

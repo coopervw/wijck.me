@@ -44,6 +44,16 @@ Everything else (the /projects list, its page, the sitemap, the OG image and
 the tests, the e2e loop included) follows from the data. Site-wide values (name,
 URL, email, profiles, page list) live in `app/lib/site.ts`.
 
+The Meshbox model on the site is packed from the CAD exports in
+`public/models/`, and its pages open with a still picture of it while the 3D
+loads. After a new export, or a change to its colour, lights or angle:
+
+```sh
+node scripts/pack-enclosure.mjs            # the STLs into enclosure-mesh.json
+pnpm build && pnpm start:standalone        # then, in another terminal:
+node scripts/render-enclosure-stills.mjs   # redraw the two stills
+```
+
 ## Deploying
 
 On the Mac mini, `git pull` then `make up`: it rebuilds the container and marks

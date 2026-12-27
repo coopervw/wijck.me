@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!pnpm-lock.yaml", "!tests/fixtures", "!.claude"]
+    "includes": ["**", "!pnpm-lock.yaml", "!tests/fixtures", "!.claude", "!**/enclosure-mesh.json"]
   },
   "formatter": {
     "enabled": true,
