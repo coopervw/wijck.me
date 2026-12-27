@@ -224,3 +224,55 @@ test.describe("project pages", () => {
     });
   }
 });
+
+test.describe("the Meshbox model", () => {
+  const places = [
+    { path: "/", host: 'main a[href="/projects/meshbox"]' },
+    { path: "/projects/meshbox", host: "article > section:first-child" },
+  ];
+  const picture = 'img[src*="enclosure-"]';
+
+  for (const { path, host } of places) {
+    test(`on ${path} opens with a still picture, then the 3D takes its place`, async ({ page }) => {
+      // Hold the 3D back, as a slow connection would.
+      let release = () => {};
+      const held = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await page.route("**/_next/static/chunks/**", async (route) => {
+        const response = await route.fetch();
+        const body = await response.text();
+        if (body.includes("WebGLRenderer")) await held;
+        await route.fulfill({ response, body });
+      });
+
+      await page.goto(path, { waitUntil: "commit" });
+      const still = page.locator(host).locator(picture);
+      await expect(still).toBeVisible();
+      await expect
+        .poll(() => still.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(100);
+      await expect(page.locator(host).locator("canvas")).toHaveCount(0);
+
+      release();
+      await expect(page.locator(host).locator("canvas")).toBeVisible();
+      await expect(still).toHaveCount(0);
+    });
+
+    test(`on ${path} keeps the picture where the browser can't do 3D`, async ({ page }) => {
+      await page.addInitScript(() => {
+        HTMLCanvasElement.prototype.getContext = () => null;
+      });
+      const uncaught: string[] = [];
+      page.on("pageerror", (error) => uncaught.push(error.message));
+      const warned = page.waitForEvent("console", (msg) =>
+        msg.text().startsWith("Meshbox model: keeping the still picture."),
+      );
+      await page.goto(path);
+      await warned;
+      await expect(page.locator(host).locator(picture)).toBeVisible();
+      await expect(page.locator(host).locator("canvas")).toHaveCount(0);
+      expect(uncaught).toEqual([]);
+    });
+  }
+});

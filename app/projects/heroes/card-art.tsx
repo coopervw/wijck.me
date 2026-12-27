@@ -1,5 +1,6 @@
 import type { Project } from "../data";
 import { Enclosure } from "./enclosure";
+import enclosureStill from "./enclosure-card.webp";
 import { ContourLines, ElevationLine } from "./hikes-art";
 import { QuoteTotals } from "./quote-totals";
 import { RING_ORANGE, ShadecoRings } from "./rings";
@@ -63,6 +64,7 @@ export function MeshboxCardFigure({ project }: { project: Project }) {
   return (
     <Enclosure
       color={project.theme.accent}
+      still={enclosureStill.src}
       spin={false}
       frame="fill"
       className="absolute inset-0"
