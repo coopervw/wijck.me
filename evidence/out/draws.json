@@ -1,0 +1,18 @@
+{
+  "before": {
+    "project page, model in view, 5 s": 50,
+    "project page, scrolled past it, 5 s": 64,
+    "things you tap that zoom on a double tap": 27,
+    "home page, card in view and still, 5 s": 122,
+    "project page, reduced motion, 5 s": 66
+  },
+  "after": {
+    "project page, model in view, 5 s": 66,
+    "project page, scrolled past it, 5 s": 0,
+    "things you tap that zoom on a double tap": 0,
+    "home page, card in view and still, 5 s": 0,
+    "project page, reduced motion, 5 s": 0
+  },
+  "fonts": 8,
+  "fontsMissing": 0
+}
