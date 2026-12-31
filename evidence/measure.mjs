@@ -24,19 +24,26 @@ for (const [name, base] of Object.entries(sites)) {
     return page;
   };
   const wide = { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch: false, deviceScaleFactor: 1 };
-  const panel = async (page, heading, file) => {
-    await page.evaluate((h) => { const p = [...document.querySelectorAll("h2")].find((x) => x.textContent === h).closest("section"); scrollTo(0, p.getBoundingClientRect().top + scrollY - 70); }, heading);
-    await page.waitForTimeout(1800);
+  const panel = async (page, heading, file, extra) => {
+    // Phone: the diagram and what's just around it. Computer: the whole panel.
     const el = page.locator("section", { has: page.getByRole("heading", { name: heading }) }).last();
-    await el.screenshot({ path: `${out}/${file}-${name}.png` });
+    const box = await el.boundingBox();
+    const at = extra(box.height);
+    await page.setViewportSize({ width: page.viewportSize().width, height: 1500 });
+    await page.addStyleTag({ content: "header, nav { visibility: hidden !important }" });
+    await page.evaluate(([h, skip]) => { const p = [...document.querySelectorAll("h2")].find((x) => x.textContent === h).closest("section"); scrollTo(0, p.getBoundingClientRect().top + scrollY + skip); }, [heading, at.skip]);
+    await page.waitForTimeout(1800);
+    const w = page.viewportSize().width;
+    await page.screenshot({ path: `${out}/${file}-${name}.png`, clip: { x: 0, y: 0, width: w, height: at.height } });
   };
+  const crop = (size, skip, height) => (h) => size === "phone" ? { skip, height } : { skip: 0, height: Math.min(1400, Math.round(h)) };
   for (const [size, extra] of [["phone", {}], ["desktop", wide]]) {
     const page = await open("/projects/meshbox", extra);
     await page.getByRole("button", { name: "Talking" }).click();
-    await panel(page, "Two halves, one box.", `power-${size}`);
-    await panel(page, "Where the harmonics land.", `harmonics-${size}`);
+    await panel(page, "Two halves, one box.", `power-${size}`, crop(size, 300, 1050));
+    await panel(page, "Where the harmonics land.", `harmonics-${size}`, crop(size, 340, 720));
     await page.getByRole("button", { name: "firmware limits" }).click();
-    await panel(page, "Thermal design", `thermal-${size}`);
+    await panel(page, "Thermal design", `thermal-${size}`, crop(size, 300, 660));
     await page.context().close();
   }
   for (const [size, extra] of [["phone", {}], ["desktop", wide]]) for (const path of ["/", "/projects/hikes"]) {
@@ -55,7 +62,7 @@ for (const [name, base] of Object.entries(sites)) {
 }
 const uri = (f) => "data:image/png;base64," + readFileSync(`${out}/${f}.png`).toString("base64");
 const pair = async (file, key, w) => {
-  const page = await browser.newPage({ viewport: { width: w * 2 + 72, height: 600 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: w * 2 + 72, height: 1500 }, deviceScaleFactor: 2 });
   const fig = (t, f) => `<figure><figcaption>${t}</figcaption><img src="${uri(f)}" width="${w}"></figure>`;
   await page.setContent(`<style>body{margin:0;padding:24px;display:flex;align-items:start;gap:24px;background:#f2f2f2;font:600 18px system-ui;width:max-content}figure{margin:0}figcaption{margin:0 0 12px}img{display:block;border-radius:16px}</style>${fig("Before", key + "-before")}${fig("After", key + "-after")}`);
   await page.waitForTimeout(300);
