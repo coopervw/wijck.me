@@ -1,0 +1,85 @@
+{
+  "before": {
+    "/ on a phone, before any scrolling": {
+      "kb": 1772,
+      "biggest": [
+        " 181 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB",
+        "0een1e72jxiyo.js 165 KB",
+        "08cx0374f-zzc.js 540 KB",
+        "hikes 206 KB"
+      ]
+    },
+    "/projects/hikes on a phone, before any scrolling": {
+      "kb": 1694,
+      "biggest": [
+        "hikes 389 KB",
+        "hikes-topo.webp 479 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB"
+      ]
+    },
+    "/ on a desktop, before any scrolling": {
+      "kb": 2087,
+      "biggest": [
+        " 181 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB",
+        "0een1e72jxiyo.js 165 KB",
+        "08cx0374f-zzc.js 540 KB",
+        "hikes 206 KB"
+      ]
+    },
+    "/projects/hikes on a desktop, before any scrolling": {
+      "kb": 1694,
+      "biggest": [
+        "hikes 389 KB",
+        "hikes-topo.webp 479 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB"
+      ]
+    }
+  },
+  "after": {
+    "/ on a phone, before any scrolling": {
+      "kb": 1071,
+      "biggest": [
+        " 181 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB",
+        "hikes 206 KB"
+      ]
+    },
+    "/projects/hikes on a phone, before any scrolling": {
+      "kb": 1217,
+      "biggest": [
+        "hikes 388 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB",
+        "hikes-topo.webp 479 KB",
+        "hikes-topo.webp 479 KB",
+        "hikes-topo.webp 479 KB"
+      ]
+    },
+    "/ on a desktop, before any scrolling": {
+      "kb": 2090,
+      "biggest": [
+        " 181 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB",
+        "0een1e72jxiyo.js 165 KB",
+        "1p-8debjo0t59.js 540 KB",
+        "hikes 206 KB"
+      ]
+    },
+    "/projects/hikes on a desktop, before any scrolling": {
+      "kb": 1217,
+      "biggest": [
+        "hikes 388 KB",
+        "3ozftcoed9b03.js 167 KB",
+        "3hx2wux_l_ag8.js 224 KB"
+      ]
+    }
+  }
+}
