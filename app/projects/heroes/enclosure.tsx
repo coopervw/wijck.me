@@ -1,5 +1,6 @@
 "use client";
 
+import { useNear } from "app/lib/use-near";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -7,9 +8,11 @@ import { useEffect, useRef, useState } from "react";
  * toward the pointer while it's over its panel, easing rather than snapping.
  *
  * The page arrives with a still picture of it, drawn from the same model at the
- * same angle. The 3D (enclosure-scene.ts) is imported on mount and takes the
- * picture's place once its first frame is drawn. If it never is, because the
- * browser can't do WebGL or the connection drops, the picture stays.
+ * same angle. The 3D (enclosure-scene.ts) is fetched as it comes near the
+ * screen, and takes the picture's place once its first frame is drawn. If it
+ * never is, because the browser can't do WebGL or the connection drops, the
+ * picture stays. It also stays where the 3D would look the same: one that
+ * doesn't spin only moves for a mouse, which a phone hasn't got.
  */
 export function Enclosure({
   color,
@@ -36,10 +39,12 @@ export function Enclosure({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [drawn, setDrawn] = useState(false);
+  const near = useNear(ref);
 
   useEffect(() => {
     const host = ref.current;
-    if (!host) return;
+    if (!host || !near) return;
+    if (!spinning && !window.matchMedia("(any-hover: hover)").matches) return;
     let disposed = false;
     let cleanup = () => {};
 
@@ -60,7 +65,7 @@ export function Enclosure({
       cleanup();
       setDrawn(false);
     };
-  }, [color, spinning, framing]);
+  }, [color, spinning, framing, near]);
 
   return (
     <div ref={ref} className={className} aria-hidden="true">

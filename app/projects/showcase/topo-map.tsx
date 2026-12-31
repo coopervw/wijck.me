@@ -1,5 +1,6 @@
 import { pathOf } from "./hikes-data";
-import { TOPO, TURN, track } from "./topo-track";
+import { TopoImage } from "./topo-image";
+import { TURN, track } from "./topo-track";
 
 // MapPalette's light colours: the hike's track, and a recorded walk.
 export const TRACK = "#c2552f";
@@ -36,7 +37,7 @@ export function TopoMap({
       className="block size-full bg-[#f3f1e4]"
       aria-hidden="true"
     >
-      <image href={TOPO.src} width={TOPO.w} height={TOPO.h} />
+      <TopoImage />
       <path
         d={pathOf(track)}
         fill="none"

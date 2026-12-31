@@ -249,6 +249,7 @@ test.describe("the Meshbox model", () => {
       await page.goto(path, { waitUntil: "commit" });
       const still = page.locator(host).locator(picture);
       await expect(still).toBeVisible();
+      await still.scrollIntoViewIfNeeded(); // the 3D isn't fetched until it's close
       await expect
         .poll(() => still.evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBeGreaterThan(100);
@@ -269,6 +270,7 @@ test.describe("the Meshbox model", () => {
         msg.text().startsWith("Meshbox model: keeping the still picture."),
       );
       await page.goto(path);
+      await page.locator(host).scrollIntoViewIfNeeded();
       await warned;
       await expect(page.locator(host).locator(picture)).toBeVisible();
       await expect(page.locator(host).locator("canvas")).toHaveCount(0);
@@ -359,6 +361,28 @@ test.describe("the Meshbox model", () => {
   });
 });
 
+test("the Hikes page fetches its big map once you're near it", async ({ page }) => {
+  const maps: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("hikes-topo")) maps.push(request.url());
+  });
+  await page.goto("/projects/hikes", { waitUntil: "networkidle" });
+  expect(maps).toEqual([]);
+  await page.locator("svg image").first().scrollIntoViewIfNeeded();
+  await expect.poll(() => maps.length).toBeGreaterThan(0);
+});
+
+test("the power diagram's pulse stops for reduced motion", async ({ page }) => {
+  await page.goto("/projects/meshbox");
+  await page.getByRole("button", { name: "Talking" }).click();
+  const pulse = page.locator(".mbx-sending:visible").first();
+  const running = () =>
+    pulse.evaluate((el) => el.getAnimations().filter((a) => a.playState === "running").length);
+  await expect.poll(running).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(running).toBe(0);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -374,6 +398,40 @@ test.describe("on a phone", () => {
         );
       expect(zooms, path).toEqual([]);
     }
+  });
+
+  test("nothing on the Meshbox page is wider than the screen, but the phones you swipe", async ({
+    page,
+  }) => {
+    await page.goto("/projects/meshbox");
+    const wider = await page.locator("main *").evaluateAll((els) =>
+      els
+        .filter((el) => el.checkVisibility() && el.scrollWidth > el.clientWidth + 1)
+        .filter((el) => /auto|scroll/.test(getComputedStyle(el).overflowX))
+        .filter((el) => !el.querySelector("figure"))
+        .map((el) => el.outerHTML.slice(0, 120)),
+    );
+    expect(wider).toEqual([]);
+    for (const name of [/^Block diagram/, /^Harmonics of/, /^Module temperature/]) {
+      const box = await page.getByRole("img", { name }).boundingBox();
+      expect(box?.x, String(name)).toBeGreaterThanOrEqual(0);
+      expect(box && box.x + box.width, String(name)).toBeLessThanOrEqual(390);
+    }
+  });
+
+  test("the home page doesn't fetch the 3D, which only moves for a mouse", async ({ page }) => {
+    let fetched = false;
+    page.on("response", async (response) => {
+      if (!response.url().includes("/_next/static/chunks/")) return;
+      const body = await response.text().catch(() => "");
+      if (body.includes("WebGLRenderer")) fetched = true;
+    });
+    await page.goto("/");
+    const card = page.locator('main a[href="/projects/meshbox"]');
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+    await expect(card.locator('img[src*="enclosure-"]')).toBeVisible();
+    expect(fetched).toBe(false);
   });
 
   test("the temperature chart and its figures sit above the buttons that change them", async ({
