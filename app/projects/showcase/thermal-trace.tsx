@@ -52,12 +52,7 @@ export function ThermalTrace() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
-        {toggle("Air temperature", hot, setHot, "25 °C shade", "40 °C shade")}
-        {toggle("Firmware limits", limit, setLimit, "no limits", "firmware limits")}
-      </div>
-
-      <div className="-mx-6 mt-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
+      <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
         <svg
           viewBox="0 0 720 250"
           className="w-full min-w-[36rem] font-mono"
@@ -158,6 +153,12 @@ export function ThermalTrace() {
           </div>
         ))}
       </dl>
+
+      {/* Below what they change, so a thumb on them never covers it. */}
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
+        {toggle("Air temperature", hot, setHot, "25 °C shade", "40 °C shade")}
+        {toggle("Firmware limits", limit, setLimit, "no limits", "firmware limits")}
+      </div>
     </div>
   );
 }

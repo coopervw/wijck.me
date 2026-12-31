@@ -189,6 +189,22 @@ html {
 }
 
 /*
+ * Two quick taps on something you press are two presses, not a double-tap to
+ * zoom. Pinching still zooms. Spelled out rather than `manipulation`, which
+ * should mean the same but stops Safari telling the page when a press has
+ * turned into a scroll (bugs.webkit.org/show_bug.cgi?id=240917).
+ */
+@layer base {
+  a,
+  button,
+  summary,
+  label,
+  select {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+}
+
+/*
  * Reduced motion: visitors who ask for less motion get none of the decorative
  * kind, site-wide, without each component re-checking the media query. The
  * typing intro reads the same preference via useReducedMotion().
