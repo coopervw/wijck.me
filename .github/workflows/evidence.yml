@@ -1,0 +1,35 @@
+# Only on this branch, never merged: before and after pictures for a pull request.
+name: Evidence
+on:
+  push:
+    branches: [pr-evidence/phone-and-battery-fixes]
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: main, path: before }
+      - uses: actions/checkout@v7
+        with: { ref: claude/phone-and-battery-fixes, path: after }
+      - uses: pnpm/action-setup@v6
+        with: { package_json_file: after/package.json }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: after/.node-version }
+      - run: |
+          for d in before after; do (cd $d && pnpm install --frozen-lockfile && pnpm build) & done; wait
+          cd after && pnpm exec playwright install --with-deps chromium
+      - run: |
+          (cd before && PORT=4001 node scripts/start-standalone.mjs &) ; (cd after && PORT=4002 node scripts/start-standalone.mjs &)
+          for p in 4001 4002; do curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:$p; done
+          node evidence/measure.mjs
+      - run: |
+          echo "before $(git -C before rev-parse --short HEAD), after $(git -C after rev-parse --short HEAD)" > evidence/out/commits.txt
+          rm -rf before after
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f evidence/out && git commit -qm "Pictures" && git push -q
