@@ -60,7 +60,6 @@ const layouts = {
       { d: "M246 170H346V205H380", needs: ["esp"] },
       { d: "M176 264V292H352V265H380", needs: ["sw"] },
     ] as Wire[],
-    sub: 10,
     className: "hidden md:block",
   },
   tall: {
@@ -79,7 +78,6 @@ const layouts = {
       { d: "M260 170H354V503H200", needs: ["esp"] },
       { d: "M190 264V292H21V571H40", needs: ["sw"] },
     ] as Wire[],
-    sub: 11,
     className: "mx-auto max-w-[26rem] md:hidden",
   },
 } as const;
@@ -222,7 +220,7 @@ function Diagram({
                     <text x={b.x + 10} y={b.y + 17} fontSize="12.5" fill="#fff">
                       {b.label}
                     </text>
-                    <text x={b.x + 10} y={b.y + 31} fontSize={layout.sub} fill="#b6b6b6">
+                    <text x={b.x + 10} y={b.y + 31} fontSize="10" fill="#b6b6b6">
                       {b.sub}
                     </text>
                   </g>
