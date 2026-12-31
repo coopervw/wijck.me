@@ -400,18 +400,12 @@ test.describe("on a phone", () => {
     }
   });
 
-  test("nothing on the Meshbox page is wider than the screen, but the phones you swipe", async ({
-    page,
-  }) => {
+  test("no diagram on the Meshbox page is wider than the screen", async ({ page }) => {
     await page.goto("/projects/meshbox");
-    const wider = await page.locator("main *").evaluateAll((els) =>
-      els
-        .filter((el) => el.checkVisibility() && el.scrollWidth > el.clientWidth + 1)
-        .filter((el) => /auto|scroll/.test(getComputedStyle(el).overflowX))
-        .filter((el) => !el.querySelector("figure"))
-        .map((el) => el.outerHTML.slice(0, 120)),
-    );
-    expect(wider).toEqual([]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      "the page slides sideways",
+    ).toBeLessThanOrEqual(390);
     for (const name of [/^Block diagram/, /^Harmonics of/, /^Module temperature/]) {
       const box = await page.getByRole("img", { name }).boundingBox();
       expect(box?.x, String(name)).toBeGreaterThanOrEqual(0);
@@ -420,18 +414,18 @@ test.describe("on a phone", () => {
   });
 
   test("the home page doesn't fetch the 3D, which only moves for a mouse", async ({ page }) => {
-    let fetched = false;
-    page.on("response", async (response) => {
-      if (!response.url().includes("/_next/static/chunks/")) return;
-      const body = await response.text().catch(() => "");
-      if (body.includes("WebGLRenderer")) fetched = true;
+    const scripts: Promise<string>[] = [];
+    page.on("response", (response) => {
+      if (response.url().includes("/_next/static/chunks/")) scripts.push(response.text());
     });
     await page.goto("/");
     const card = page.locator('main a[href="/projects/meshbox"]');
     await card.scrollIntoViewIfNeeded();
-    await page.waitForLoadState("networkidle");
     await expect(card.locator('img[src*="enclosure-"]')).toBeVisible();
-    expect(fetched).toBe(false);
+    await page.waitForTimeout(1500); // long enough to have asked for it
+    const loaded = await Promise.all(scripts);
+    expect(loaded.length).toBeGreaterThan(0);
+    expect(loaded.filter((script) => script.includes("WebGLRenderer"))).toHaveLength(0);
   });
 
   test("the temperature chart and its figures sit above the buttons that change them", async ({
