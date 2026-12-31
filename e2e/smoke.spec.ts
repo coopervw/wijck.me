@@ -294,19 +294,21 @@ test.describe("the Meshbox model", () => {
     await page.waitForTimeout(ms);
     return (await draws(page)) - before;
   };
+  const turns = (page: Page) =>
+    expect.poll(() => drawnIn(page, 500), { timeout: 15_000 }).toBeGreaterThan(3);
   const still = (page: Page) => expect.poll(() => drawnIn(page, 300), { timeout: 15_000 }).toBe(0);
 
   test("on its own page turns while you can see it, and stops when you can't", async ({ page }) => {
     await countDraws(page);
     await page.goto("/projects/meshbox");
     await expect(page.locator("article > section:first-child canvas")).toBeVisible();
-    await expect.poll(() => drawnIn(page, 500)).toBeGreaterThan(3);
+    await turns(page);
 
     await page.getByRole("heading", { name: "Tech specs" }).scrollIntoViewIfNeeded();
     await still(page);
 
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect.poll(() => drawnIn(page, 500)).toBeGreaterThan(3);
+    await turns(page);
   });
 
   test("on the home page draws only when the pointer moves it", async ({ page }) => {

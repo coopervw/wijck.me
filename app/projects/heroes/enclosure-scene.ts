@@ -184,9 +184,11 @@ export function mountEnclosure(
   renderer.domElement.addEventListener("webglcontextrestored", wake);
 
   return () => {
+    onScreen = false; // so nothing still to come can wake it
     cancelAnimationFrame(frame);
     observer.disconnect();
     sight.disconnect();
+    renderer.domElement.removeEventListener("webglcontextrestored", wake);
     panel.removeEventListener("pointermove", onMove);
     panel.removeEventListener("pointerleave", onLeave);
     geometry.dispose();
