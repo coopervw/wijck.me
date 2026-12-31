@@ -24,8 +24,8 @@ importers:
         specifier: 5.7.0
         version: 5.7.0(react@19.3.1)
       sugar-high:
-        specifier: 2.9.0
-        version: 2.9.0
+        specifier: 2.9.1
+        version: 2.9.1
       three:
         specifier: 0.188.0
         version: 0.188.0
@@ -1435,8 +1435,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.9.0:
-    resolution: {integrity: sha512-Irxc/QbNPuLoAuv1wzwKx0wEsCm8o2f5PknefM0cOlu0iW9HQbh/wJ/+x7i9/ByR22jlxILvqDzx/IVKp6Zspg==}
+  sugar-high@2.9.1:
+    resolution: {integrity: sha512-x38wGmPheIxfPT6Yg4ZQnUUxH13rcN8NEX5FsxTuxQaaNKO7aAKwcfOwgTHpnfazFwYdDH0ujWYuuhNmBJdv5w==}
 
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
@@ -2992,7 +2992,7 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  sugar-high@2.9.0: {}
+  sugar-high@2.9.1: {}
 
   tagged-tag@1.0.0: {}
 
