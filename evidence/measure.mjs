@@ -40,10 +40,10 @@ for (const [name, base] of Object.entries(sites)) {
   for (const [size, extra] of [["phone", {}], ["desktop", wide]]) {
     const page = await open("/projects/meshbox", extra);
     await page.getByRole("button", { name: "Talking" }).click();
-    await panel(page, "Two halves, one box.", `power-${size}`, crop(size, 300, 1050));
-    await panel(page, "Where the harmonics land.", `harmonics-${size}`, crop(size, 340, 720));
+    await panel(page, "Two halves, one box.", `power-${size}`, crop(size, 310, 830));
+    await panel(page, "Where the harmonics land.", `harmonics-${size}`, crop(size, 350, 350));
     await page.getByRole("button", { name: "firmware limits" }).click();
-    await panel(page, "Thermal design", `thermal-${size}`, crop(size, 300, 660));
+    await panel(page, "Thermal design", `thermal-${size}`, crop(size, 270, 520));
     await page.context().close();
   }
   for (const [size, extra] of [["phone", {}], ["desktop", wide]]) for (const path of ["/", "/projects/hikes"]) {
@@ -62,11 +62,11 @@ for (const [name, base] of Object.entries(sites)) {
 }
 const uri = (f) => "data:image/png;base64," + readFileSync(`${out}/${f}.png`).toString("base64");
 const pair = async (file, key, w) => {
-  const page = await browser.newPage({ viewport: { width: w * 2 + 72, height: 1500 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: w * 2 + 72, height: 100 }, deviceScaleFactor: 2 });
   const fig = (t, f) => `<figure><figcaption>${t}</figcaption><img src="${uri(f)}" width="${w}"></figure>`;
   await page.setContent(`<style>body{margin:0;padding:24px;display:flex;align-items:start;gap:24px;background:#f2f2f2;font:600 18px system-ui;width:max-content}figure{margin:0}figcaption{margin:0 0 12px}img{display:block;border-radius:16px}</style>${fig("Before", key + "-before")}${fig("After", key + "-after")}`);
   await page.waitForTimeout(300);
-  await page.locator("body").screenshot({ path: `${out}/${file}.png` });
+  await page.screenshot({ path: `${out}/${file}.png`, fullPage: true });
   await page.close();
 };
 for (const [k, n] of [["power", "Power diagram"], ["harmonics", "Harmonics"], ["thermal", "Temperature chart"]]) { await pair(`${n} on a phone`, `${k}-phone`, 390); await pair(`${n} on a computer`, `${k}-desktop`, 720); }
