@@ -25,11 +25,15 @@ import { unpackEnclosure } from "./enclosure-mesh";
 const REST_TILT = -Math.PI / 2 + 0.45;
 const REST_SPIN = -0.7;
 const LEAN = { x: 0.3, y: 0.2 };
+// Closer than this to where it's heading, in radians, and it has arrived: the
+// last step is under a tenth of a pixel.
+const STILL = 0.0002;
 
 /**
- * Draws the enclosure into `host` and keeps it moving. `onDrawn` is called once
- * the first frame is on the canvas. Returns the clean-up. Throws if the browser
- * can't do WebGL, leaving `host` as it was.
+ * Draws the enclosure into `host` and keeps it moving, but only while there is
+ * something to see: it stops when it's off the screen, and once it's holding
+ * still. `onDrawn` is called once the first frame is on the canvas. Returns the
+ * clean-up. Throws if the browser can't do WebGL, leaving `host` as it was.
  */
 export function mountEnclosure(
   host: HTMLElement,
@@ -134,34 +138,57 @@ export function mountEnclosure(
   // steers it; anywhere else on the page, it eases back to rest.
   const panel = host.closest<HTMLElement>("a, section") ?? host;
   const target = { x: 0, y: 0 };
+  const turning = spinning && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let spin = REST_SPIN;
+  let onScreen = false;
+  let frame = 0;
+  const tick = () => {
+    frame = 0;
+    if (turning) spin += 0.0035;
+    // Ease toward the pointer: close a little of the gap each frame.
+    const toZ = spin + target.x - pivot.rotation.z;
+    const toX = REST_TILT + target.y - pivot.rotation.x;
+    const arrived = Math.abs(toZ) < STILL && Math.abs(toX) < STILL;
+    pivot.rotation.z += arrived ? toZ : toZ * 0.08;
+    pivot.rotation.x += arrived ? toX : toX * 0.08;
+    renderer.render(scene, camera);
+    if (turning || !arrived) wake();
+  };
+  /** Draw from the next frame on, until it's still or off the screen. */
+  const wake = () => {
+    if (onScreen && !frame) frame = requestAnimationFrame(tick);
+  };
+  const sight = new IntersectionObserver((entries) => {
+    onScreen = entries[entries.length - 1].isIntersecting;
+    if (onScreen) return wake();
+    cancelAnimationFrame(frame);
+    frame = 0;
+  });
+  sight.observe(host);
+
   const onMove = (e: PointerEvent) => {
     const r = panel.getBoundingClientRect();
     target.x = ((e.clientX - r.left) / r.width - 0.5) * 2 * LEAN.x;
     target.y = ((e.clientY - r.top) / r.height - 0.5) * 2 * LEAN.y;
+    wake();
   };
   const onLeave = () => {
     target.x = 0;
     target.y = 0;
+    wake();
   };
   panel.addEventListener("pointermove", onMove);
   panel.addEventListener("pointerleave", onLeave);
-
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let spin = REST_SPIN;
-  let frame = 0;
-  const tick = () => {
-    if (spinning && !still) spin += 0.0035;
-    // Ease toward the pointer: close a tenth of the gap each frame.
-    pivot.rotation.z += (spin + target.x - pivot.rotation.z) * 0.08;
-    pivot.rotation.x += (REST_TILT + target.y - pivot.rotation.x) * 0.08;
-    renderer.render(scene, camera);
-    frame = requestAnimationFrame(tick);
-  };
-  tick();
+  // A phone can take the canvas's memory back while the page is away. three.js
+  // sets it up again, but blank, and a model at rest has no next frame coming.
+  renderer.domElement.addEventListener("webglcontextrestored", wake);
 
   return () => {
+    onScreen = false; // so nothing still to come can wake it
     cancelAnimationFrame(frame);
     observer.disconnect();
+    sight.disconnect();
+    renderer.domElement.removeEventListener("webglcontextrestored", wake);
     panel.removeEventListener("pointermove", onMove);
     panel.removeEventListener("pointerleave", onLeave);
     geometry.dispose();

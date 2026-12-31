@@ -275,4 +275,121 @@ test.describe("the Meshbox model", () => {
       expect(uncaught).toEqual([]);
     });
   }
+
+  /** Counts what the page draws in 3D: read it with drawnIn(). */
+  const countDraws = (page: Page) =>
+    page.addInitScript(() => {
+      const counted = window as unknown as { draws: number };
+      counted.draws = 0;
+      const draw = WebGL2RenderingContext.prototype.drawElements;
+      WebGL2RenderingContext.prototype.drawElements = function (...args) {
+        counted.draws++;
+        return draw.apply(this, args);
+      };
+    });
+  const draws = (page: Page) => page.evaluate(() => (window as unknown as { draws: number }).draws);
+  /** How many pictures were drawn over the next while. */
+  const drawnIn = async (page: Page, ms: number) => {
+    const before = await draws(page);
+    await page.waitForTimeout(ms);
+    return (await draws(page)) - before;
+  };
+  const turns = (page: Page) =>
+    expect.poll(() => drawnIn(page, 500), { timeout: 15_000 }).toBeGreaterThan(3);
+  const still = (page: Page) => expect.poll(() => drawnIn(page, 300), { timeout: 15_000 }).toBe(0);
+
+  test("on its own page turns while you can see it, and stops when you can't", async ({ page }) => {
+    await countDraws(page);
+    await page.goto("/projects/meshbox");
+    await expect(page.locator("article > section:first-child canvas")).toBeVisible();
+    await turns(page);
+
+    await page.getByRole("heading", { name: "Tech specs" }).scrollIntoViewIfNeeded();
+    await still(page);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await turns(page);
+  });
+
+  test("on the home page draws only when the pointer moves it", async ({ page }) => {
+    await countDraws(page);
+    await page.goto("/");
+    const card = page.locator('main a[href="/projects/meshbox"]');
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator("canvas")).toBeVisible();
+    await still(page);
+    expect(await draws(page)).toBeGreaterThan(0);
+
+    const box = await card.boundingBox();
+    if (!box) throw new Error("the card has no size");
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await expect.poll(() => drawnIn(page, 300)).toBeGreaterThan(0);
+    // It gets to where it's going, and rests there.
+    await still(page);
+  });
+
+  test("comes back after the browser drops its canvas", async ({ page }) => {
+    await countDraws(page);
+    await page.goto("/");
+    const card = page.locator('main a[href="/projects/meshbox"]');
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator("canvas")).toBeVisible();
+    await still(page);
+
+    const before = await draws(page);
+    await card.locator("canvas").evaluate(async (canvas: HTMLCanvasElement) => {
+      const lose = canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context");
+      if (!lose) throw new Error("this browser can't drop a canvas on purpose");
+      lose.loseContext();
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      lose.restoreContext();
+    });
+    await expect.poll(() => draws(page)).toBeGreaterThan(before);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("holds still, and draws nothing while it does", async ({ page }) => {
+      await countDraws(page);
+      await page.goto("/projects/meshbox");
+      await expect(page.locator("article > section:first-child canvas")).toBeVisible();
+      await still(page);
+    });
+  });
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("two quick taps on a button or a link never zoom the page", async ({ page }) => {
+    for (const path of ["/", ...pagePaths, ...projectPaths, ...postPaths]) {
+      await page.goto(path);
+      const zooms = await page
+        .locator("a, button, summary, label, select")
+        .evaluateAll((els) =>
+          els
+            .filter((el) => /auto|double-tap-zoom/.test(getComputedStyle(el).touchAction))
+            .map((el) => el.outerHTML.slice(0, 120)),
+        );
+      expect(zooms, path).toEqual([]);
+    }
+  });
+
+  test("the temperature chart and its figures sit above the buttons that change them", async ({
+    page,
+  }) => {
+    await page.goto("/projects/meshbox");
+    const chart = page.getByRole("img", { name: /^Module temperature/ });
+    const button = page.getByRole("button", { name: "40 °C shade" });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(chart).toHaveAccessibleName("Module temperature, peak 90.1 °C");
+
+    const top = (await button.boundingBox())?.y ?? 0;
+    for (const above of [chart, page.getByText("over 70 °C", { exact: true })]) {
+      const box = await above.boundingBox();
+      expect(box && box.y + box.height).toBeLessThan(top);
+    }
+  });
 });
