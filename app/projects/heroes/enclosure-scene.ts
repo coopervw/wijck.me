@@ -17,7 +17,7 @@ import {
 } from "three";
 import { unpackEnclosure } from "./enclosure-mesh";
 
-// The 3D half of enclosure.tsx, which imports this file on mount: three.js and
+// The 3D half of enclosure.tsx, which imports this file when it's needed: three.js and
 // the model arrive together in one request that no other page pays for.
 
 // Where it rests (CAD is Z-up, so stood upright and tipped toward the viewer)
@@ -45,7 +45,6 @@ export function mountEnclosure(
   }: { color: string; spinning: boolean; framing: "box" | "fill"; onDrawn: () => void },
 ): () => void {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   host.appendChild(renderer.domElement);
 
   const scene = new Scene();
@@ -103,6 +102,8 @@ export function mountEnclosure(
 
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host;
+    // Here, not once: zooming the page changes how sharp the screen is.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";

@@ -105,7 +105,7 @@ export function SimTerminal() {
             setShown(0);
             setPlaying(true);
           }}
-          className="w-[4.75rem] rounded py-0.5 text-center text-(--ink) ring-1 ring-white/15 hover:text-white"
+          className="w-[4.75rem] rounded py-0.5 text-center pointer-coarse:py-2 text-(--ink) ring-1 ring-white/15 hover:text-white"
         >
           {done ? "replay" : playing ? "playing" : "play"}
         </button>

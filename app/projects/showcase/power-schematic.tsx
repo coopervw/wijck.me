@@ -20,22 +20,67 @@ const blocks: Block[] = [
   { id: "sw", x: 380, y: 246, w: 120, h: 38, label: "load switch", sub: "soft start" },
 ];
 
+type Wire = { d: string; needs: string[] };
+
 // Wires, each live when every block it joins is.
-const wires: { d: string; needs: string[] }[] = [
+const wires: Wire[] = [
   { d: "M78 98V154H106", needs: ["gnss"] },
   { d: "M176 98V140", needs: ["env"] },
   { d: "M274 98V154H246", needs: ["motion"] },
   { d: "M78 226V184H106", needs: ["flash"] },
   { d: "M176 226V196", needs: ["cell"] },
   { d: "M274 226V184H246", needs: ["lora"] },
-  { d: "M246 170H346V205H380", needs: ["esp"] },
-  { d: "M176 264V292H352V265H380", needs: ["sw"] },
   { d: "M440 246V222", needs: ["sw", "esp"] },
   { d: "M380 197H368V79H380", needs: ["v"] },
   { d: "M440 172V150", needs: ["u"] },
   { d: "M500 79H530V105H560", needs: ["v", "dip"] },
   { d: "M500 131H530V105", needs: ["u", "dip"] },
 ];
+
+const isRadio = (x: number) => x >= 356;
+
+/**
+ * The two halves side by side, or one above the other on a phone, where side
+ * by side is twice as wide as the screen. Only the wires between them differ.
+ */
+const layouts = {
+  wide: {
+    size: "0 0 720 310",
+    halves: [
+      { id: "always", title: "always on", at: [0, 0], frame: [16, 320], titleX: 18 },
+      {
+        id: "radio",
+        title: "radio side · off unless in use",
+        at: [0, 0],
+        frame: [356, 348],
+        titleX: 358,
+      },
+    ],
+    between: [
+      { d: "M246 170H346V205H380", needs: ["esp"] },
+      { d: "M176 264V292H352V265H380", needs: ["sw"] },
+    ] as Wire[],
+    className: "hidden md:block",
+  },
+  tall: {
+    size: "10 8 360 610",
+    halves: [
+      { id: "always", title: "always on", at: [14, 0], frame: [2, 348], titleX: 30 },
+      {
+        id: "radio",
+        title: "radio side · off unless in use",
+        at: [-340, 306],
+        frame: [356, 348],
+        titleX: 384,
+      },
+    ],
+    between: [
+      { d: "M260 170H354V503H200", needs: ["esp"] },
+      { d: "M190 264V292H21V571H40", needs: ["sw"] },
+    ] as Wire[],
+    className: "mx-auto max-w-[26rem] md:hidden",
+  },
+} as const;
 
 const always = ["cell", "rak", "gnss", "env", "motion", "flash"];
 const listen = [...always, "lora", "sw", "esp", "v", "dip"];
@@ -84,6 +129,110 @@ const modes = [
   },
 ] as const;
 
+function Diagram({
+  layout,
+  mode,
+}: {
+  layout: (typeof layouts)[keyof typeof layouts];
+  mode: (typeof modes)[number];
+}) {
+  const on = new Set<string>(mode.on);
+  const tx = "tx" in mode && mode.tx;
+  const wire = (w: Wire) => {
+    const live = w.needs.every((n) => on.has(n));
+    return (
+      <path
+        key={w.d}
+        d={w.d}
+        fill="none"
+        style={{ stroke: live ? "var(--pa)" : "rgba(255,255,255,0.14)" }}
+        strokeWidth={live ? 2 : 1.25}
+        className="transition-[stroke] duration-300"
+      />
+    );
+  };
+
+  return (
+    <svg
+      viewBox={layout.size}
+      className={`w-full font-mono ${layout.className}`}
+      role="img"
+      aria-label={`Block diagram, ${mode.label} mode: ${[...on].join(", ")} powered`}
+    >
+      <style>{`
+        .mbx-sending { animation: mbx-sending 1.2s linear infinite; }
+        @keyframes mbx-sending { 50% { stroke-opacity: 0.3; } }
+      `}</style>
+      {layout.halves.map((half) => (
+        <g key={half.id} transform={`translate(${half.at.join(" ")})`}>
+          <rect
+            x={half.frame[0]}
+            y="36"
+            width={half.frame[1]}
+            height="270"
+            rx="14"
+            fill="none"
+            stroke="rgba(255,255,255,0.18)"
+            strokeDasharray="4 5"
+          />
+          <text x={half.titleX} y="24" fontSize="12" fill="#b6b6b6">
+            {half.title}
+          </text>
+        </g>
+      ))}
+      {layout.between.map(wire)}
+
+      {layout.halves.map((half) => {
+        const radio = half.id === "radio";
+        return (
+          <g key={half.id} transform={`translate(${half.at.join(" ")})`}>
+            {wires.filter((w) => isRadio(Number.parseFloat(w.d.slice(1))) === radio).map(wire)}
+            {blocks
+              .filter((b) => isRadio(b.x) === radio)
+              .map((b) => {
+                const live = on.has(b.id);
+                const sending = tx && (b.id === "v" || b.id === "dip");
+                return (
+                  <g
+                    key={b.id}
+                    className="transition-opacity duration-300"
+                    opacity={live ? 1 : 0.38}
+                  >
+                    <rect
+                      x={b.x}
+                      y={b.y}
+                      width={b.w}
+                      height={b.h}
+                      rx="7"
+                      className={sending ? "mbx-sending" : undefined}
+                      fill={
+                        sending
+                          ? "rgba(255,92,92,0.16)"
+                          : live
+                            ? "rgba(138,92,255,0.16)"
+                            : "#0b0b0b"
+                      }
+                      style={{
+                        stroke: sending ? "#ff5c5c" : live ? "var(--pa)" : "rgba(255,255,255,0.3)",
+                      }}
+                      strokeWidth={live ? 1.5 : 1}
+                    />
+                    <text x={b.x + 10} y={b.y + 17} fontSize="12.5" fill="#fff">
+                      {b.label}
+                    </text>
+                    <text x={b.x + 10} y={b.y + 31} fontSize="10" fill="#b6b6b6">
+                      {b.sub}
+                    </text>
+                  </g>
+                );
+              })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /**
  * Which parts of the box are powered in each mode, and what that costs from
  * one 5000 mAh cell. The figures are SPEC §9's estimates.
@@ -91,8 +240,6 @@ const modes = [
 export function PowerSchematic() {
   const [m, setM] = useState(1);
   const mode = modes[m];
-  const on = new Set<string>(mode.on);
-  const tx = "tx" in mode && mode.tx;
 
   return (
     <div>
@@ -104,7 +251,7 @@ export function PowerSchematic() {
             type="button"
             aria-pressed={i === m}
             onClick={() => setM(i)}
-            className={`rounded-full px-3.5 py-1.5 font-mono text-sm transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 font-mono text-sm transition-colors pointer-coarse:py-2 ${
               i === m
                 ? "bg-(--pa) text-white"
                 : "text-(--ink) ring-1 ring-white/20 hover:text-white hover:ring-white/40"
@@ -116,92 +263,9 @@ export function PowerSchematic() {
       </fieldset>
 
       <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-center">
-        <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
-          <svg
-            viewBox="0 0 720 310"
-            className="w-full min-w-[38rem] font-mono"
-            role="img"
-            aria-label={`Block diagram, ${mode.label} mode: ${[...on].join(", ")} powered`}
-          >
-            <rect
-              x="16"
-              y="36"
-              width="320"
-              height="270"
-              rx="14"
-              fill="none"
-              stroke="rgba(255,255,255,0.18)"
-              strokeDasharray="4 5"
-            />
-            <rect
-              x="356"
-              y="36"
-              width="348"
-              height="270"
-              rx="14"
-              fill="none"
-              stroke="rgba(255,255,255,0.18)"
-              strokeDasharray="4 5"
-            />
-            <text x="18" y="24" fontSize="12" fill="#b6b6b6">
-              always on
-            </text>
-            <text x="358" y="24" fontSize="12" fill="#b6b6b6">
-              radio side · off unless in use
-            </text>
-
-            {wires.map((w) => {
-              const live = w.needs.every((n) => on.has(n));
-              return (
-                <path
-                  key={w.d}
-                  d={w.d}
-                  fill="none"
-                  style={{ stroke: live ? "var(--pa)" : "rgba(255,255,255,0.14)" }}
-                  strokeWidth={live ? 2 : 1.25}
-                  className="transition-[stroke] duration-300"
-                />
-              );
-            })}
-
-            {blocks.map((b) => {
-              const live = on.has(b.id);
-              const sending = tx && (b.id === "v" || b.id === "dip");
-              return (
-                <g key={b.id} className="transition-opacity duration-300" opacity={live ? 1 : 0.38}>
-                  <rect
-                    x={b.x}
-                    y={b.y}
-                    width={b.w}
-                    height={b.h}
-                    rx="7"
-                    fill={
-                      sending ? "rgba(255,92,92,0.16)" : live ? "rgba(138,92,255,0.16)" : "#0b0b0b"
-                    }
-                    style={{
-                      stroke: sending ? "#ff5c5c" : live ? "var(--pa)" : "rgba(255,255,255,0.3)",
-                    }}
-                    strokeWidth={live ? 1.5 : 1}
-                  >
-                    {sending ? (
-                      <animate
-                        attributeName="stroke-opacity"
-                        values="1;0.3;1"
-                        dur="1.2s"
-                        repeatCount="indefinite"
-                      />
-                    ) : null}
-                  </rect>
-                  <text x={b.x + 10} y={b.y + 17} fontSize="12.5" fill="#fff">
-                    {b.label}
-                  </text>
-                  <text x={b.x + 10} y={b.y + 31} fontSize="10" fill="#b6b6b6">
-                    {b.sub}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+        <div>
+          <Diagram layout={layouts.wide} mode={mode} />
+          <Diagram layout={layouts.tall} mode={mode} />
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
